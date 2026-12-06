@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6e1d36">
+<title>סידורי הושבה</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: חגיגי ומדויק — כמו מעצבת אירועים שמגישה תוכנית אולם ללקוחות.
+   IDEA: תוכנית אולם של אדריכל על רצפת פרקט, וכל שולחן הוא צלחת פורצלן; הכיסאות נצבעים לפי מי שיושב בהם.
+   PICTURE: האולם עצמו — קירות, כניסה, רחבה ושולחנות שזזים ביד, עם מעבר למבט תלת-ממדי.
+   COLOUR and TYPE: בורדו יין כשטח מוביל, פורצלן כרקע, ורד/טורקיז/חרדל לצדדים. Bellefair (אותיות הזמנה) לכותרות ומספרים, IBM Plex Sans Hebrew לממשק.
+   LAYOUT: פס בורדו עליון עם שם האירוע, מונים ופעולות; מימין רשימת המוזמנים, משמאל האולם; לשונית מפתח נפרדת. */
+:root{color-scheme:light dark;
+--paper:light-dark(#f4efed,#131012);--card:light-dark(#fffdfc,#1d1719);--ink:light-dark(#22151a,#f4eaec);--mute:light-dark(#7a676d,#b3a1a7);
+--line:light-dark(#e5dad7,#33282b);--wine:light-dark(#6e1d36,#d9789a);--band:light-dark(#6e1d36,#2a0f19);--onband:#fbf0f3;
+--bride:light-dark(#cf4f7b,#f07fa5);--groom:light-dark(#127c86,#5cc8cf);--both:light-dark(#b07d14,#e3b450);--warn:light-dark(#c2410c,#ff8a5c);
+--floor:light-dark(#ede5e1,#0d0a0b);--grain:light-dark(#6e1d3612,#ffffff07);--wall:light-dark(#d6c7c3,#2e2326);
+--p1:light-dark(#ffffff,#3b2c31);--p2:light-dark(#eee5e2,#211a1c);--sh:light-dark(#3c0f1f38,#000000a0);
+--d:'Bellefair','Frank Ruhl Libre',Georgia,serif;--b:'IBM Plex Sans Hebrew','Assistant','Segoe UI',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.5 var(--b);overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 15px;min-height:42px;font-weight:600}
+button:hover{border-color:var(--wine)}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+button.pri{background:var(--wine);color:light-dark(#fff,#1b0a10);border-color:transparent}
+button.ghost{background:transparent}button:disabled{opacity:.4;cursor:default}
+input,select,textarea{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;font-size:16px;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-tab="hall" data-view="plan">
+
+<style>
+.app{display:flex;flex-direction:column;height:100dvh}
+header.band{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;padding:16px max(2.2vw,14px) 14px;background:var(--band);color:var(--onband);position:relative}
+header.band::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--bride) 0 33.3%,var(--both) 33.3% 66.6%,var(--groom) 66.6%)}
+.brand{flex:1 1 320px;display:flex;gap:14px;align-items:center}
+.logo{width:48px;height:48px;flex:none;border-radius:13px;box-shadow:0 6px 16px #0004}
+.ev{display:flex;flex-direction:column;gap:2px;flex:1}
+.evrow{display:flex;gap:10px;align-items:center}
+#evName{font:400 clamp(28px,3.2vw,40px)/1.05 var(--d);border:0;background:none;padding:0;min-height:0;color:var(--onband)}
+.sub{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;opacity:.85}
+#evDate{border:0;background:none;padding:0;min-height:0;width:auto;font-size:13px;color:var(--onband);color-scheme:dark}
+.sub a{color:inherit}
+.sync{display:inline-flex;align-items:center;gap:6px}.sync i{width:7px;height:7px;border-radius:50%;background:#9be3b0}.sync.off i{background:#ffb08a}.sync.wait i{background:#f5d27a}
+.bb{background:transparent;color:var(--onband);border-color:#ffffff40}
+.bb:hover{border-color:#fff}
+.bb.solid{background:var(--onband);color:#6e1d36;border-color:transparent}
+.evbtn{min-height:32px;padding:3px 11px;font-size:13px;white-space:nowrap;flex:none}
+.stats{display:flex;gap:24px;flex-wrap:wrap}
+.st b{display:block;font:400 32px/1 var(--d)}.st span{font-size:12.5px;opacity:.8}
+.st.w b{color:#ffc2a6}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.views{display:flex;gap:4px;background:#00000026;padding:4px;border-radius:14px}
+.views button{background:transparent;border:0;color:var(--onband);min-height:36px;padding:4px 14px;border-radius:10px;opacity:.8}
+.views button[aria-pressed=true]{background:var(--onband);color:#6e1d36;opacity:1}
+.note{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:6px max(2.2vw,14px);font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);background:var(--card)}
+.note button{min-height:32px;padding:4px 10px;font-size:13px}
+.tabs{display:none}
+#clientPill{position:fixed;z-index:40;bottom:14px;left:14px;display:flex;gap:10px;align-items:center;padding:6px 6px 6px 14px;border-radius:99px;background:var(--ink);color:var(--paper);font-size:13px;box-shadow:0 8px 24px #0004}
+#clientPill button{min-height:32px;padding:2px 12px;border-radius:99px;font-size:13px;background:var(--paper);color:var(--ink);border:0}
+</style>
+<div class="app">
+<header class="band">
+  <div class="brand">
+    <img class="logo" src="icon.svg" alt="" width="48" height="48">
+    <div class="ev">
+      <div class="evrow"><input id="evName" aria-label="שם האירוע"><button class="bb evbtn" id="bEvents" hidden>האירועים שלי</button></div>
+      <div class="sub"><input id="evDate" type="date" aria-label="תאריך האירוע"><span id="who"></span><span class="sync" id="sync" hidden><i></i><span></span></span></div>
+    </div>
+  </div>
+  <nav class="views" id="views" hidden><button data-v="plan">סידור ההושבה</button><button data-v="dev">מפתח</button></nav>
+  <div class="stats" id="stats"></div>
+  <div class="acts">
+    <button class="bb" id="bShare" hidden>שיתוף</button>
+    <button class="bb" id="bLog" hidden>מי שינה מה</button>
+    <button class="bb solid" id="bExport">ייצוא לאקסל</button>
+    <button class="bb" id="bUndo" title="ביטול פעולה (Ctrl+Z)">ביטול</button>
+    <button class="bb" id="bRedo" title="חזרה (Ctrl+Shift+Z)">חזרה</button>
+    <button class="bb" id="bSettings">הגדרות</button>
+  </div>
+</header>
+<div class="note" id="sampleNote" hidden><span>מוצגים נתוני דוגמה כדי לראות איך זה עובד.</span><button id="bFresh">להתחיל אירוע חדש</button></div>
+<div class="tabs" id="tabs"><button data-t="guests">מוזמנים</button><button data-t="hall">אולם</button><button data-t="dev" id="tabDev" hidden>מפתח</button></div>
+
+<style>
+main{flex:1;display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);min-height:0}
+body[data-view=dev] main{display:none}
+#guests{border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--card)}
+.gtools{padding:14px;display:grid;gap:9px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:34px;padding:4px 13px;border-radius:99px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px}.chk input{width:20px;min-height:20px;accent-color:var(--wine)}
+#glist{overflow:auto;flex:1;padding:2px 0 90px;overscroll-behavior:contain}
+.sd h3{margin:0;position:sticky;top:0;z-index:2;background:var(--card);padding:14px 16px 7px;font:400 25px/1.1 var(--d);display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--sc)}
+.sd h3 small{font:500 12.5px var(--b);color:var(--mute)}
+.s-bride{--sc:var(--bride)}.s-groom{--sc:var(--groom)}.s-both{--sc:var(--both)}
+.grp h4{margin:0;padding:12px 16px 3px;font:400 18px var(--d);display:flex;justify-content:space-between;align-items:baseline}
+.grp h4 span+span{font:500 12.5px var(--b);color:var(--mute)}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) auto auto 34px;align-items:center;gap:10px;padding:7px 16px;cursor:grab;user-select:none;-webkit-user-select:none;border-inline-start:3px solid var(--sc);touch-action:pan-y;-webkit-touch-callout:none}
+.gr:hover{background:var(--paper)}
+.gr.on{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--wine)}
+.gr .gn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.gr .gc{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.tp{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--wine);display:grid;place-items:center;font:400 19px/1 var(--d);color:var(--wine);background:var(--card)}
+.tp.no{width:auto;height:26px;border-radius:99px;padding:0 9px;border:1.5px dashed var(--warn);color:var(--warn);font:600 11.5px var(--b)}
+.gr .ed{min-height:32px;width:32px;padding:0;border:0;background:none;color:var(--mute);display:grid;place-items:center}
+.pips{display:inline-flex;gap:2px;margin-inline-start:7px;vertical-align:middle}.pips i{width:4px;height:10px;border-radius:2px;background:var(--line)}.pips i.f{background:var(--sc)}
+.empty{padding:30px 20px;color:var(--mute);text-align:center}
+.gfoot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--card)}
+.gfoot button{flex:1}
+</style>
+<main>
+<section id="guests" aria-label="רשימת מוזמנים">
+  <div class="gtools">
+    <input id="q" type="search" placeholder="חיפוש לפי שם, שיוך או טלפון">
+    <div class="chips" id="sideF"></div>
+    <label class="chk"><input type="checkbox" id="onlyFree"> רק מי שעדיין לא הושב</label>
+  </div>
+  <div id="glist"></div>
+  <div class="gfoot"><button class="pri" id="bAddG">מוזמן חדש</button><button id="bBulk">הדבקה / ייבוא</button></div>
+</section>
+
+<style>
+#hallWrap{display:flex;flex-direction:column;min-height:0}
+.htools{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card);align-items:center}
+.htools .sp{flex:1}
+.zoom{display:flex;gap:4px;align-items:center}.zoom button{min-width:42px;padding:0}
+#bTilt[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#hallScroll{flex:1;overflow:auto;direction:ltr;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 0,light-dark(#fff,#221a1d) 0,transparent 70%),var(--paper)}
+#hallSize{position:relative}
+#hall{position:absolute;top:28px;left:28px;transform-origin:0 0;background:repeating-linear-gradient(45deg,transparent 0 26px,var(--grain) 26px 27px),repeating-linear-gradient(-45deg,transparent 0 26px,var(--grain) 26px 27px),var(--floor);
+ border:9px solid var(--wall);border-radius:40px;box-shadow:0 40px 80px -40px var(--sh),inset 0 0 60px light-dark(#6e1d3610,#0008);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.entry{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);width:150px;height:9px;background:var(--floor)}
+.entry span{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:400 16px var(--d);color:var(--mute);direction:rtl;white-space:nowrap}
+.decor{position:absolute;border:1.5px solid var(--wine);border-radius:22px;display:grid;place-items:center;color:var(--wine);font:400 22px var(--d);direction:rtl;cursor:grab;touch-action:pan-x pan-y;
+ background:repeating-linear-gradient(90deg,transparent 0 30px,light-dark(#6e1d360d,#ffffff08) 30px 31px),light-dark(#f7f1ef,#1a1416)}
+.tb{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:6px;border-radius:20px}
+.tb svg{display:block;overflow:visible}
+.tb .cloth{fill:url(#plate);filter:drop-shadow(0 7px 7px var(--sh))}
+.tb .rim{fill:none;stroke:var(--wine);stroke-opacity:.25}
+.tb .tn{font:400 30px var(--d);fill:var(--wine);text-anchor:middle;dominant-baseline:middle}
+.tb .tc{font:600 11.5px var(--b);fill:var(--mute);text-anchor:middle;dominant-baseline:middle}
+.ch{fill:var(--card);stroke:var(--wall);stroke-width:1.3}
+.ch.s-bride{fill:var(--bride);stroke:none}.ch.s-groom{fill:var(--groom);stroke:none}.ch.s-both{fill:var(--both);stroke:none}
+.tb.full .rim{stroke-opacity:.7;stroke-width:1.6}
+.tb.over .rim{stroke:var(--warn);stroke-opacity:1;stroke-width:2.4}.tb.over .tc{fill:var(--warn)}
+.tb.hot{background:light-dark(#6e1d3614,#ffffff10);box-shadow:0 0 0 2px var(--wine)}
+.tb.moving{opacity:.85;cursor:grabbing;z-index:5}
+.cap{direction:rtl;text-align:center;width:100%;margin-top:5px;display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.cap b{width:100%;font:400 17px/1.2 var(--d);color:var(--ink)}
+.pc{-webkit-touch-callout:none;font-size:12px;line-height:1.35;padding:2px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--sc);cursor:grab;white-space:nowrap}
+body.nonames .cap .pc{display:none}
+#hall.tilt .tb .cloth{filter:drop-shadow(0 16px 9px var(--sh))}
+.ghost{position:fixed;z-index:50;pointer-events:none;padding:8px 15px;border-radius:99px;background:var(--wine);color:#fff;font-weight:600;box-shadow:0 12px 30px #0006;transform:translate(-50%,-130%);white-space:nowrap}
+body.dragging,body.dragging *{cursor:grabbing!important}
+#selBar{position:fixed;inset-inline:12px;bottom:12px;z-index:30;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:var(--ink);color:var(--paper);box-shadow:0 12px 40px #0005;max-width:640px;margin-inline:auto}
+#selBar button{min-height:36px;padding:4px 12px;background:transparent;color:inherit;border-color:currentColor}
+#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-180%);z-index:60;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:14px;transition:transform .25s;max-width:92vw;font-weight:500}
+#toast.on{transform:translate(-50%,0)}
+</style>
+<section id="hallWrap" aria-label="מפת האולם">
+  <div class="htools">
+    <button class="pri" id="bAddT">הוספת שולחנות</button>
+    <button id="bAuto">הושבה אוטומטית</button>
+    <button id="bArrange">יישור השולחנות</button>
+    <button id="bTilt" aria-pressed="false">מבט תלת-ממד</button>
+    <label class="chk"><input type="checkbox" id="showNames" checked> שמות ליד השולחן</label>
+    <span class="sp"></span>
+    <div class="zoom"><button id="zOut" aria-label="הקטנה">−</button><button id="zFit">התאמה</button><button id="zIn" aria-label="הגדלה">+</button></div>
+  </div>
+  <div id="hallScroll"><div id="hallSize"><div id="hall"></div></div></div>
+</section>
+</main>
+
+<style>
+#devView{flex:1;overflow:auto;padding:clamp(18px,3vw,36px) max(2.2vw,14px) 60px}
+body:not([data-view=dev]) #devView{display:none}
+.devhead{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.devhead h2{margin:0;font:400 44px/1.05 var(--d)}
+.devhead p{margin:4px 0 0;color:var(--mute)}
+.seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:14px}
+.seg button{border:0;min-height:38px;border-radius:10px;background:transparent}
+.seg button[aria-pressed=true]{background:var(--wine);color:#fff}
+.devgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:12px;align-content:start}
+.dcard.wide{grid-column:1/-1}
+.dcard h3{margin:0;font:400 24px var(--d)}
+dl.kv{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:14px}dl.kv dt{color:var(--mute)}dl.kv dd{margin:0;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+.t th{text-align:start;font-weight:600;color:var(--mute);font-size:12.5px;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.t td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.t td.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t button{min-height:32px;padding:2px 10px;font-size:13px}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:420px;overflow:auto}
+.feed li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;background:hsl(var(--h) 45% 42%)}
+.feed small{display:block;color:var(--mute);font-size:12.5px}
+pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.devnote{font-size:14px;color:var(--mute);margin:0}
+@media(max-width:900px){
+ body{overflow:visible;overflow-x:clip}html,body{height:auto}
+ .app{height:auto;min-height:100dvh}
+ main{display:block}
+ #glist{overflow:visible;flex:none;padding-bottom:20px}
+ #guests{min-height:calc(100dvh - 58px)}
+ .gfoot{position:sticky;bottom:0;z-index:3}
+ .sd h3{top:58px}
+ #hallWrap{height:calc(100dvh - 58px)}
+ .tabs{display:flex;gap:6px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;height:58px}
+ .tabs button{flex:1}.tabs button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:transparent}
+ body[data-tab=hall] #guests,body[data-tab=dev] #guests{display:none}body[data-tab=guests] #hallWrap{display:none}
+ #guests{border:0}
+ .views{display:none}
+ header.band{gap:10px 14px;padding:12px}
+ .logo{width:40px;height:40px}
+ .stats{order:3;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.st b{font-size:25px}.st span{font-size:11.5px;line-height:1.2;display:block}
+ #evName{font-size:26px}
+ .acts{order:4;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}.acts button{min-height:38px;padding:5px 10px;font-size:13.5px;flex:none}
+ .htools{flex-wrap:nowrap;overflow-x:auto}.htools>*{flex:none}.htools .sp{display:none}
+ .note{padding:4px 12px}
+ #devView{padding-top:18px}
+}
+</style>
+<section id="devView" aria-label="לוח מפתח">
+  <div class="devhead">
+    <div><h2>לוח מפתח</h2><p>רק המייל שלך רואה את הלשונית הזו.</p></div>
+    <div class="seg" id="asSeg"><button data-as="dev">תצוגת מפתח</button><button data-as="client">תצוגת לקוח</button></div>
+  </div>
+  <div class="devgrid">
+    <article class="dcard"><h3>מצב המערכת</h3><dl class="kv" id="dvStatus"></dl><div class="row"><button id="dvCheck">בדיקת עדכון עכשיו</button><button id="dvReload">טעינה מחדש</button></div></article>
+    <article class="dcard"><h3>פעילות אחרונה במערכת</h3><ol class="feed" id="dvLog"></ol></article>
+    <article class="dcard wide"><h3>כל האירועים במערכת</h3><div class="scroll" id="dvEvents"></div></article>
+    <article class="dcard wide"><h3>נתוני האירוע הפתוח</h3><div class="row" style="max-width:520px"><button id="dvCopy">העתקת הנתונים</button><button id="dvClear">ניקוי מטמון במכשיר</button></div><pre class="json" id="dvJson"></pre></article>
+  </div>
+</section>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="plate" cx="42%" cy="34%" r="72%"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></radialGradient>
+</defs></svg>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:0;width:min(540px,94vw);max-height:90dvh;box-shadow:0 30px 80px #0005}
+dialog::backdrop{background:#2a0a1580;backdrop-filter:blur(4px)}
+dialog form,.dlg{padding:22px;display:grid;gap:12px}
+dialog h2{margin:0;font:400 32px/1.05 var(--d)}
+dialog label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.btns .sp{flex:1}
+.danger{color:var(--warn);border-color:currentColor;background:transparent}
+.tlist{display:grid;gap:6px;max-height:36dvh;overflow:auto}
+.tl{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:12px;background:var(--paper);border-inline-start:3px solid var(--sc)}
+.tl span{flex:1}.tl button{min-height:32px;padding:2px 10px;font-size:13px}
+.hint{font-size:13.5px;color:var(--mute);margin:0}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;margin:0}
+legend{font-weight:600;padding:0 6px}
+#dLog{width:min(460px,96vw);margin-inline-start:auto;margin-inline-end:0;height:100dvh;max-height:100dvh;border-radius:0;border-block:0}
+#updBar{position:fixed;bottom:12px;left:12px;z-index:70;background:var(--wine);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600}
+.mem{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.mem span{flex:1;overflow-wrap:anywhere}.mem small{color:var(--mute)}
+.mem button{min-height:32px;padding:2px 10px;font-size:13px}
+.evl{display:grid;gap:8px;max-height:50dvh;overflow:auto}
+.evi{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
+.evi.cur{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+.evi div{flex:1}.evi b{font:400 21px var(--d);display:block}.evi small{color:var(--mute)}
+</style>
+
+<dialog id="dGuest"><form method="dialog" id="fGuest">
+  <h2 id="gTitle">מוזמן חדש</h2>
+  <label>שם (או שם המשפחה / הזוג)<input id="gName" required autocomplete="off"></label>
+  <div class="row"><label>כמה נפשות<input id="gCount" type="number" min="1" max="40" value="1" inputmode="numeric"></label>
+  <label>צד<select id="gSide"></select></label></div>
+  <label>שיוך / קבוצה<input id="gGroup" list="groupsDL" placeholder="למשל: משפחת לוי, חברים מהצבא" autocomplete="off"></label>
+  <label>קירבה<select id="gClose"></select></label>
+  <div class="row"><label>טלפון<input id="gPhone" type="tel" inputmode="tel"></label>
+  <label>שולחן<select id="gTable"></select></label></div>
+  <label>הערות<input id="gNote" placeholder="כיסא תינוק, צמחוני, נגישות…"></label>
+  <div class="btns"><button class="pri" value="save">שמירה</button><button value="cancel" formnovalidate class="ghost">סגירה</button><span class="sp"></span><button type="button" class="danger" id="gDel">מחיקה</button></div>
+</form></dialog>
+<datalist id="groupsDL"></datalist>
+
+<dialog id="dTable"><div class="dlg">
+  <h2 id="tTitle">שולחן</h2>
+  <div class="row"><label>שם השולחן<input id="tName" placeholder="למשל: משפחת הכלה"></label>
+  <label>מספר<input id="tNum" type="number" min="1" inputmode="numeric"></label></div>
+  <div class="row"><label>כיסאות<input id="tSeats" type="number" min="1" max="60" inputmode="numeric"></label>
+  <label>צורה<select id="tShape"><option value="round">עגול</option><option value="rect">אבירים (מלבני)</option></select></label></div>
+  <p class="hint" id="tInfo"></p>
+  <div class="tlist" id="tList"></div>
+  <label>הושבת מוזמן בשולחן הזה<select id="tAdd"></select></label>
+  <div class="btns"><button class="pri" id="tClose">סגירה</button><span class="sp"></span><button class="danger" id="tDel">מחיקת השולחן</button></div>
+</div></dialog>
+
+<dialog id="dAdd"><form method="dialog" id="fAdd">
+  <h2>הוספת שולחנות</h2>
+  <p class="hint">הגדירו לפי מה שהאולם נותן — למשל 12 או 24 כיסאות לשולחן. השולחנות החדשים יסתדרו לבד במקום פנוי.</p>
+  <div class="row"><label>כמה שולחנות<input id="aCount" type="number" min="1" max="80" value="1" inputmode="numeric"></label>
+  <label>כיסאות בכל שולחן<input id="aSeats" type="number" min="1" max="60" value="12" inputmode="numeric"></label></div>
+  <div class="chips" id="aPresets"><button type="button" data-s="10">10</button><button type="button" data-s="12">12</button><button type="button" data-s="14">14</button><button type="button" data-s="18">18</button><button type="button" data-s="24">24</button></div>
+  <label>צורה<select id="aShape"><option value="round">עגול</option><option value="rect">אבירים (מלבני)</option></select></label>
+  <label>או אזור באולם (רחבה, במה, בר)<input id="aDecor" placeholder="השאירו ריק כדי להוסיף שולחנות"></label>
+  <div class="btns"><button class="pri" value="ok">הוספה</button><button value="cancel" formnovalidate class="ghost">ביטול</button></div>
+</form></dialog>
+
+<dialog id="dDecor"><form method="dialog" id="fDecor">
+  <h2>אזור באולם</h2>
+  <label>שם<input id="dLabel"></label>
+  <div class="row"><label>רוחב<input id="dW" type="number" min="60" max="1600" step="10"></label><label>גובה<input id="dH" type="number" min="40" max="1200" step="10"></label></div>
+  <div class="btns"><button class="pri" value="ok">שמירה</button><button value="cancel" formnovalidate class="ghost">ביטול</button><span class="sp"></span><button type="button" class="danger" id="dDel">הסרה</button></div>
+</form></dialog>
+
+<dialog id="dBulk"><form method="dialog" id="fBulk">
+  <h2>הוספת רשימה</h2>
+  <p class="hint">שורה לכל מוזמן: שם, נפשות, שיוך. אפשר להדביק ישר מאקסל או מוואטסאפ.</p>
+  <textarea id="bText" rows="7" placeholder="משפחת אברהם, 4, שכנים&#10;דנה ורועי, 2, חברים מהעבודה&#10;סבתא רחל"></textarea>
+  <div class="row"><label>צד<select id="bSide"></select></label><label>קירבה<select id="bClose"></select></label></div>
+  <label>שיוך ברירת מחדל<input id="bGroup" list="groupsDL" placeholder="אם לא נכתב בשורה"></label>
+  <div class="btns"><button class="pri" value="ok">הוספה לרשימה</button><button value="cancel" formnovalidate class="ghost">ביטול</button></div>
+  <fieldset><legend>ייבוא מקובץ אקסל</legend>
+    <p class="hint">עמודות מזוהות לפי הכותרת: שם, נפשות, צד, שיוך, קירבה, טלפון, הערות, שולחן. גם קובץ שיוצא מכאן נקלט חזרה.</p>
+    <input type="file" id="bFile" accept=".xlsx">
+  </fieldset>
+</form></dialog>
+
+<dialog id="dSet"><div class="dlg">
+  <h2>הגדרות</h2>
+  <fieldset><legend>שמות הצדדים</legend>
+    <div class="row"><label>צד 1<input id="sn_bride"></label><label>צד 2<input id="sn_groom"></label><label>משותף<input id="sn_both"></label></div>
+  </fieldset>
+  <fieldset><legend>גיבוי</legend>
+    <div class="row"><button id="bBackup">שמירת קובץ גיבוי</button><label style="display:block"><input type="file" id="bRestore" accept=".json" hidden><span style="display:grid;place-items:center;min-height:42px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;color:var(--ink)">שחזור מגיבוי</span></label></div>
+  </fieldset>
+  <p class="hint" id="setMode"></p>
+  <div class="btns"><button class="pri" id="sClose">סגירה</button><span class="sp"></span><button class="danger" id="sWipe">מחיקת כל המוזמנים והשולחנות</button></div>
+</div></dialog>
+
+<dialog id="dShare"><div class="dlg">
+  <h2>שיתוף האירוע</h2>
+  <p class="hint">מי שמופיע כאן מנהל את האירוע איתך: רואה ועורך הכל, וכל שינוי נרשם עם השם שלו. השותף נכנס לאותה כתובת, מתחבר עם המייל שלו (קוד חד-פעמי שמגיע למייל) והאירוע מופיע אצלו.</p>
+  <div id="shList"></div>
+  <form id="fShare" class="row" style="padding:0;gap:8px"><input id="shEmail" type="email" inputmode="email" placeholder="המייל של השותף" autocomplete="off" required><button class="pri" style="flex:0 0 auto">הוספה</button></form>
+  <div class="btns"><button id="shClose">סגירה</button></div>
+</div></dialog>
+
+<dialog id="dEvents"><div class="dlg">
+  <h2>האירועים שלי</h2>
+  <div class="evl" id="evList"></div>
+  <div class="btns"><button class="pri" id="evNew">אירוע חדש</button><button id="evClose" class="ghost">סגירה</button></div>
+</div></dialog>
+
+<dialog id="dLog"><div class="dlg">
+  <div class="btns" style="margin:0;align-items:center"><h2 style="flex:1">מי שינה מה</h2><button id="lgClose">סגירה</button></div>
+  <ol class="feed" id="lgList" style="max-height:none"></ol>
+</div></dialog>
+
+<div id="clientPill" hidden><span>זו תצוגת הלקוח</span><button id="bBackDev">חזרה לתצוגת מפתח</button></div>
+<div id="selBar" hidden></div>
+<div id="toast" role="status"></div>
+<div id="updBar" hidden>גרסה חדשה הותקנה — מרענן…</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const KEY='seating.v1';
+const CLOSE=['','משפחה מדרגה ראשונה','משפחה קרובה','משפחה מורחבת','חברים קרובים','חברים ומכרים'];
+const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const short=e=>String(e||'').split('@')[0];
+const hue=e=>[...String(e)].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
+function ago(t){if(!t)return '';const s=(Date.now()-t)/1000;if(s<45)return 'עכשיו';if(s<3600)return `לפני ${Math.round(s/60)} דק׳`;if(s<86400)return `לפני ${Math.round(s/3600)} שע׳`;return new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' '+new Date(t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}
+
+/* ---------- נתונים ---------- */
+function sample(){
+  const L=[
+  ['רינה ושמואל לוי (הורי הכלה)',2,'bride','הורי הכלה ואחים',1],['יעל ותומר לוי',2,'bride','הורי הכלה ואחים',1],['אורי לוי',1,'bride','הורי הכלה ואחים',1],
+  ['סבתא אסתר לוי',1,'bride','משפחת לוי – צד אבא',2],['משפחת לוי מחיפה',4,'bride','משפחת לוי – צד אבא',2],['דודה מיכל וגיל',2,'bride','משפחת לוי – צד אבא',3],['בני דודים – משפחת שגיא',5,'bride','משפחת לוי – צד אבא',3],
+  ['משפחת מזרחי',4,'bride','משפחת מזרחי – צד אמא',2],['דוד ניסים ושולה',2,'bride','משפחת מזרחי – צד אמא',2],['משפחת עזרא',3,'bride','משפחת מזרחי – צד אמא',3],
+  ['מאיה ואלון',2,'bride','חברות מהתיכון',4],['שירה',1,'bride','חברות מהתיכון',4],['טל ועומר',2,'bride','חברות מהתיכון',4],['נוי',1,'bride','חברות מהתיכון',4],['הדס ויונתן',2,'bride','חברות מהתיכון',4],
+  ['עו"ד רונן כץ ורעייתו',2,'bride','עבודה – משרד עורכי הדין',5],['קרן',1,'bride','עבודה – משרד עורכי הדין',5],['ליאת ואסף',2,'bride','עבודה – משרד עורכי הדין',5],
+  ['חנה ודוד כהן (הורי החתן)',2,'groom','הורי החתן ואחים',1],['נועם ושני כהן',2,'groom','הורי החתן ואחים',1],['אביגיל כהן',1,'groom','הורי החתן ואחים',1],
+  ['סבא יוסף וסבתא מרים',2,'groom','משפחת כהן',2],['משפחת כהן מבאר שבע',5,'groom','משפחת כהן',2],['דוד אבי ורונית',2,'groom','משפחת כהן',3],['משפחת פרץ',4,'groom','משפחת כהן',3],
+  ['איתמר',1,'groom','חברים מהצבא',4],['גלעד ומור',2,'groom','חברים מהצבא',4],['אסף',1,'groom','חברים מהצבא',4],['עידו וליה',2,'groom','חברים מהצבא',4],['ברק',1,'groom','חברים מהצבא',4],['רועי ודנה',2,'groom','חברים מהצבא',4],
+  ['יובל ונטע',2,'groom','חברים מהאוניברסיטה',5],['אלעד',1,'groom','חברים מהאוניברסיטה',5],['ספיר ומתן',2,'groom','חברים מהאוניברסיטה',5],
+  ['משפחת גולן',4,'both','שכנים מהבניין',5],['אילנה ושלמה ברק',2,'both','שכנים מהבניין',5],['הרב ורעייתו',2,'both','מכרים',5]];
+  const T=[],mk=(num,seats,shape,name='')=>T.push({id:uid(),num,seats,shape,x:0,y:0,name});
+  mk(1,24,'rect','משפחה קרובה');for(let n=2;n<=9;n++)mk(n,12,'round');
+  const G=L.map(([name,count,side,group,close])=>({id:uid(),name,count,side,group,close,phone:'',note:'',table:null}));
+  const by=(g,n)=>{const t=T.find(t=>t.num===n);G.filter(x=>x.group===g).forEach(x=>x.table=t.id)};
+  by('הורי הכלה ואחים',1);by('הורי החתן ואחים',1);by('משפחת לוי – צד אבא',2);by('משפחת כהן',3);by('חברים מהצבא',4);
+  G.filter(g=>/^סב(א|תא) /.test(g.name)).forEach(g=>g.table=T[0].id);G.find(g=>g.name==='משפחת פרץ').table=null;
+  return {v:2,event:{name:'החתונה של נועה ואיתי',date:'2027-03-18',sample:true},settings:{sideNames:{bride:'צד הכלה',groom:'צד החתן',both:'משותף'}},
+    guests:G,tables:T,decor:[{id:uid(),label:'רחבת ריקודים',x:520,y:40,w:420,h:210},{id:uid(),label:'במה',x:990,y:60,w:170,h:130}],updatedAt:0};
+}
+const blank=()=>({v:2,event:{name:'אירוע חדש',date:''},settings:{sideNames:{bride:'צד הכלה',groom:'צד החתן',both:'משותף'}},guests:[],tables:[],decor:[{id:uid(),label:'רחבת ריקודים',x:480,y:40,w:400,h:200}],updatedAt:0});
+function fix(s){s.decor??=[];s.guests??=[];s.tables??=[];s.settings??={};s.settings.sideNames??={bride:'צד הכלה',groom:'צד החתן',both:'משותף'};s.event??={name:'האירוע שלנו',date:''};return s}
+function load(){try{const s=JSON.parse(ls(KEY));if(s&&s.guests)return fix(s)}catch(e){}return null}
+let S=load(),fresh0=!S;if(!S)S=sample();
+let hist=[],fut=[],sel=null,ui={q:'',side:'all',onlyFree:false,zoom:1,tilt:false};
+const C={mode:'local',email:null,dev:false,as:'dev',events:[],id:null,ver:0,base:null,meta:null,dirty:false,seq:0,busy:false,labels:[],log:[],logMax:0,synced:0,appVer:null,setup:false};
+const sideName=s=>S.settings.sideNames[s]||s;
+const devUI=()=>C.dev&&C.as==='dev';
+
+/* ---------- שמירה, היסטוריה ויומן ---------- */
+function saveLocal(){try{localStorage.setItem(C.mode==='cloud'&&C.id?KEY+'.'+C.id:KEY,JSON.stringify(S))}catch(e){}}
+function persist(){S.updatedAt=Date.now();saveLocal();if(C.mode==='cloud'){C.dirty=true;C.seq++;pushSoon()}}
+function snap(){hist.push(JSON.stringify(S));if(hist.length>80)hist.shift();fut=[]}
+function note(label){if(!label)return;if(C.mode==='cloud')C.labels.push(label);C.log.unshift({id:0,t:Date.now(),by:C.email||'',msg:label,mine:true});if($('#dLog').open)renderLog()}
+function commit(fn,label,o={}){snap();fn();render();if(o.layout!==false&&tidy(o.keep||[],o.yieldId))placeAll();persist();note(label)}
+function undo(){if(!hist.length)return;fut.push(JSON.stringify(S));S=fix(JSON.parse(hist.pop()));render();persist();note('ביטל/ה את הפעולה האחרונה');toast('הפעולה בוטלה')}
+function redo(){if(!fut.length)return;hist.push(JSON.stringify(S));S=fix(JSON.parse(fut.pop()));render();persist();note('החזיר/ה פעולה שבוטלה')}
+
+/* ---------- עזרים ---------- */
+const tById=id=>S.tables.find(t=>t.id===id),gById=id=>S.guests.find(g=>g.id===id);
+const used=id=>sum(S.guests.filter(g=>g.table===id),g=>+g.count||1);
+const groups=()=>[...new Set(S.guests.map(g=>g.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'he'));
+function sorted(list){
+  const m={};for(const g of S.guests){const k=g.side+'|'+g.group;m[k]=Math.min(m[k]??9,g.close)}
+  return [...list].sort((a,b)=>SO[a.side]-SO[b.side]||m[a.side+'|'+a.group]-m[b.side+'|'+b.group]||(a.group||'').localeCompare(b.group||'','he')||a.close-b.close||a.name.localeCompare(b.name,'he'));
+}
+function dims(t){if(t.shape==='rect'){const c=Math.ceil(t.seats/2);return{w:c*22+32,h:96}}const R=Math.max(42,t.seats*3.3);return{w:2*(R+26),h:2*(R+26),R}}
+const tbW=t=>Math.max(dims(t).w,196);
+let toastT;function toast(m,ms=2800){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
+
+/* ---------- כותרת ומונים ---------- */
+function renderTop(){
+  const ppl=sum(S.guests,g=>+g.count||1),seated=sum(S.guests.filter(g=>g.table&&tById(g.table)),g=>+g.count||1),seats=sum(S.tables,t=>+t.seats);
+  $('#stats').innerHTML=[[ppl,'מוזמנים (נפשות)'],[seated,'הושבו'],[ppl-seated,'ממתינים למקום',ppl-seated>0],[S.tables.length,'שולחנות'],[Math.max(0,seats-seated),'כיסאות פנויים']]
+    .map(([n,l,w])=>`<div class="st${w?' w':''}"><b>${n}</b><span>${l}</span></div>`).join('');
+  if(document.activeElement!==$('#evName'))$('#evName').value=S.event.name||'';
+  $('#evDate').value=S.event.date||'';
+  $('#sampleNote').hidden=!S.event.sample;
+  $('#bUndo').disabled=!hist.length;$('#bRedo').disabled=!fut.length;
+  const cloud=C.mode==='cloud';
+  $('#bShare').hidden=$('#bLog').hidden=$('#bEvents').hidden=!cloud;
+  $('#who').innerHTML=cloud?`מחובר/ת כ־${esc(C.email)} <a href="/cdn-cgi/access/logout">התנתקות</a>`:'נשמר במכשיר הזה בלבד';
+  $('#views').hidden=$('#tabDev').hidden=!devUI();
+  $('#clientPill').hidden=!(C.dev&&C.as==='client');
+  if(!devUI()&&document.body.dataset.view==='dev')setView('plan');
+  $$('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===document.body.dataset.view));
+}
+function setSync(st){const el=$('#sync');el.hidden=C.mode!=='cloud';el.className='sync'+(st==='saving'?' wait':st==='saved'?'':' off');
+  el.lastChild.textContent=st==='saving'?'שומר…':st==='saved'?'נשמר':st==='auth'?'החיבור פג — רעננו את הדף':'אין חיבור, ישמר כשהרשת תחזור';if(st==='saved')C.synced=Date.now()}
+
+/* ---------- רשימת מוזמנים ---------- */
+const pips=c=>`<span class="pips" title="${esc(CLOSE[c])}">${[1,2,3,4,5].map(i=>`<i class="${i<=6-c?'f':''}"></i>`).join('')}</span>`;
+function renderGuests(){
+  $('#sideF').innerHTML=[['all','כולם'],...SIDES.map(s=>[s,sideName(s)])].map(([k,l])=>`<button data-side="${k}" aria-pressed="${ui.side===k}">${esc(l)}</button>`).join('');
+  const q=ui.q.trim();
+  const list=sorted(S.guests.filter(g=>(ui.side==='all'||g.side===ui.side)&&(!ui.onlyFree||!g.table||!tById(g.table))&&(!q||[g.name,g.group,g.phone,g.note].join(' ').includes(q))));
+  if(!list.length){$('#glist').innerHTML=`<div class="empty">${S.guests.length?'אין תוצאות לסינון הזה.':'הרשימה ריקה. הוסיפו מוזמן חדש או הדביקו רשימה שלמה.'}</div>`;return}
+  let h='',cs=null,cg=null;
+  for(const g of list){
+    if(g.side!==cs){
+      if(cs!==null)h+='</div></section>';cs=g.side;cg=null;
+      const all=S.guests.filter(x=>x.side===cs);
+      h+=`<section class="sd s-${cs}"><h3>${esc(sideName(cs))}<small>${sum(all,x=>+x.count||1)} נפשות, ${sum(all.filter(x=>x.table),x=>+x.count||1)} הושבו</small></h3><div>`;
+    }
+    if(g.group!==cg){cg=g.group;const all=S.guests.filter(x=>x.side===cs&&x.group===cg);
+      h+=`<div class="grp"><h4><span>${esc(cg||'ללא שיוך')}</span><span>${sum(all.filter(x=>x.table),x=>+x.count||1)} מתוך ${sum(all,x=>+x.count||1)}</span></h4></div>`}
+    const t=g.table&&tById(g.table);
+    h+=`<div class="gr s-${g.side}${sel===g.id?' on':''}" data-guest="${g.id}"><span class="gn">${esc(g.name)}${pips(g.close)}</span><span class="gc">${g.count>1?g.count+' נפשות':''}</span>${t?`<span class="tp" title="שולחן ${t.num}">${t.num}</span>`:'<span class="tp no">ממתין</span>'}<button class="ed" data-edit="${g.id}" aria-label="עריכת ${esc(g.name)}"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M11 2.5l2.5 2.5-7.5 7.5H3.5V10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>`;
+  }
+  $('#glist').innerHTML=h+'</div></section>';
+  $('#groupsDL').innerHTML=groups().map(g=>`<option value="${esc(g)}">`).join('');
+}
+
+/* ---------- האולם ---------- */
+function tableSVG(t){
+  const seat=[];sorted(S.guests.filter(g=>g.table===t.id)).forEach(g=>{for(let i=0;i<(+g.count||1);i++)seat.push(g.side)});
+  const n=+t.seats,u=seat.length,cls=i=>seat[i]?' s-'+seat[i]:'';let s='';
+  if(t.shape==='rect'){
+    const cols=Math.ceil(n/2),W=cols*22+24,H=52,sw=W+8,sh=H+44;
+    for(let i=0;i<n;i++){const top=i<cols,k=top?i:i-cols,x=27+k*22,y=top?11:sh-11;s+=`<rect class="ch${cls(i)}" x="${x-8}" y="${y-5.5}" width="16" height="11" rx="3.5"/>`}
+    s+=`<rect class="cloth" x="4" y="22" width="${W}" height="${H}" rx="14"/><rect class="rim" x="11" y="29" width="${W-14}" height="${H-14}" rx="9"/>
+    <text class="tn" x="${sw/2-18}" y="${22+H/2+2}">${t.num}</text><text class="tc" x="${sw/2+24}" y="${22+H/2+1}">${u}/${n}</text>`;
+    return `<svg width="${sw}" height="${sh}" viewBox="0 0 ${sw} ${sh}" aria-hidden="true">${s}</svg>`;
+  }
+  const {w,R}=dims(t),c=w/2,cw=Math.min(15,2*Math.PI*(R+13)/n*.72);
+  for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,x=c+(R+13)*Math.cos(a),y=c+(R+13)*Math.sin(a);
+    s+=`<rect class="ch${cls(i)}" x="${-cw/2}" y="-5.5" width="${cw}" height="11" rx="3.5" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a*180/Math.PI+90).toFixed(1)})"/>`}
+  s+=`<circle class="cloth" cx="${c}" cy="${c}" r="${R}"/><circle class="rim" cx="${c}" cy="${c}" r="${R-8}"/>
+  <text class="tn" x="${c}" y="${c-3}">${t.num}</text><text class="tc" x="${c}" y="${c+R*.5}">${u}/${n}</text>`;
+  return `<svg width="${w}" height="${w}" viewBox="0 0 ${w} ${w}" aria-hidden="true">${s}</svg>`;
+}
+function hallExt(){let W=1240,H=860;for(const t of S.tables){W=Math.max(W,t.x+tbW(t)+160);H=Math.max(H,t.y+dims(t).h+260)}for(const d of S.decor){W=Math.max(W,d.x+d.w+100);H=Math.max(H,d.y+d.h+120)}return{W,H}}
+function sizeHall(){
+  const {W,H}=hallExt(),z=ui.zoom,hall=$('#hall');
+  hall.style.width=W+'px';hall.style.height=H+'px';
+  hall.style.transformOrigin=ui.tilt?'50% 0':'0 0';
+  hall.style.transform=ui.tilt?`translateX(${-(W-W*z)/2+W*z*.1}px) scale(${z}) perspective(1700px) rotateX(46deg)`:`scale(${z})`;
+  hall.classList.toggle('tilt',ui.tilt);
+  $('#hallSize').style.width=W*z*(ui.tilt?1.22:1)+56+'px';$('#hallSize').style.height=(ui.tilt?H*z*.78:H*z)+56+'px';
+}
+function renderHall(){
+  sizeHall();
+  let h='<div class="entry"><span>כניסה</span></div>'+S.decor.map(d=>`<div class="decor" data-decor="${d.id}" style="left:${d.x}px;top:${d.y}px;width:${d.w}px;height:${d.h}px">${esc(d.label)}</div>`).join('');
+  for(const t of S.tables){
+    const u=used(t.id),gs=sorted(S.guests.filter(g=>g.table===t.id));
+    h+=`<div class="tb${u>t.seats?' over':u===+t.seats?' full':''}" data-table="${t.id}" style="left:${t.x}px;top:${t.y}px;width:${tbW(t)}px" role="button" tabindex="0" aria-label="שולחן ${t.num}, ${u} מתוך ${t.seats}">${tableSVG(t)}
+    <div class="cap">${t.name?`<b>${esc(t.name)}</b>`:''}${gs.map(g=>`<span class="pc s-${g.side}" data-guest="${g.id}">${esc(g.name)}${g.count>1?' ('+g.count+')':''}</span>`).join('')}</div></div>`;
+  }
+  if(!S.tables.length)h+=`<div class="empty" style="position:absolute;left:60px;top:${S.decor.length?300:90}px;width:440px;direction:rtl;font-size:18px">עוד אין שולחנות. לחצו על „הוספת שולחנות” והגדירו כמה כיסאות האולם נותן לכל שולחן.</div>`;
+  $('#hall').innerHTML=h;
+}
+function placeAll(){for(const t of S.tables){const el=$(`#hall [data-table="${t.id}"]`);if(el){el.style.left=t.x+'px';el.style.top=t.y+'px'}}sizeHall()}
+function renderSel(){
+  const b=$('#selBar'),g=sel&&gById(sel);if(!g){b.hidden=true;return}
+  b.hidden=false;b.innerHTML=`<span>נבחר: <b>${esc(g.name)}</b>${g.count>1?' ('+g.count+')':''}. הקישו על שולחן כדי להושיב.</span><span style="display:flex;gap:6px">${g.table?'<button data-act="unseat">הוצאה מהשולחן</button>':''}<button data-act="cancel">ביטול</button></span>`;
+}
+function render(){renderTop();renderGuests();renderHall();renderSel();if(document.body.dataset.view==='dev')renderDev()}
+
+/* ---------- מניעת חפיפה: כל שולחן מקבל מקום פנוי משלו ---------- */
+function tidy(keep=[],yieldId=null){
+  const els=$$('#hall .tb');if(!els.length||!els[0].offsetWidth)return false;
+  const B=new Map(els.map(el=>[el.dataset.table,{w:el.offsetWidth,h:el.offsetHeight}]));
+  const G=26,hit=(a,b)=>a.x<b.x+b.w+G&&b.x<a.x+a.w+G&&a.y<b.y+b.h+G&&b.y<a.y+a.h+G;
+  const placed=S.decor.map(d=>({x:d.x,y:d.y,w:d.w,h:d.h}));
+  const k=t=>keep.includes(t.id)?0:t.id===yieldId?2:1;
+  const order=[...S.tables].sort((a,b)=>k(a)-k(b)||a.y-b.y||a.x-b.x);
+  let moved=false;
+  for(const t of order){
+    const s=B.get(t.id);if(!s)continue;const b={x:t.x,y:t.y,w:s.w,h:s.h};
+    const ok=c=>c.x>=20&&c.y>=20&&!placed.some(o=>hit(c,o));
+    if(!ok(b)){
+      let best=null;
+      for(let r=20;r<4000&&!best;r+=20){const n=Math.max(12,Math.round(2*Math.PI*r/30));
+        for(let i=0;i<n;i++){const a=i/n*2*Math.PI,c={...b,x:Math.round(b.x+r*Math.cos(a)),y:Math.round(b.y+r*Math.sin(a))};if(ok(c)){best=c;break}}}
+      if(best){t.x=best.x;t.y=best.y;b.x=best.x;b.y=best.y;moved=true}
+    }
+    placed.push(b);
+  }
+  return moved;
+}
+function hOf(t){const el=$(`#hall [data-table="${t.id}"]`);return el&&el.offsetHeight?el.offsetHeight:dims(t).h+40}
+function placeNew(list){
+  let y=40;for(const t of S.tables)if(!list.includes(t))y=Math.max(y,t.y+hOf(t)+30);
+  for(const d of S.decor)y=Math.max(y,d.y+d.h+50);
+  let x=60,rh=0;for(const t of list){const w=tbW(t);if(x+w>1240&&x>60){x=60;y+=rh+30;rh=0}t.x=x;t.y=y;x+=w+40;rh=Math.max(rh,hOf(t))}
+}
+function arrange(){commit(()=>{let y=40;for(const d of S.decor)y=Math.max(y,d.y+d.h+50);const ts=[...S.tables].sort((a,b)=>a.num-b.num);for(const t of ts){t.x=60;t.y=y+5000}placeNew(ts)},'יישר/ה את השולחנות');fitZoom()}
+
+/* ---------- הושבה ---------- */
+function seat(gid,tid){
+  const g=gById(gid),t=tById(tid);if(!g||!t||g.table===tid)return;
+  const free=t.seats-used(tid);
+  commit(()=>{g.table=tid},`הושיב/ה את ${g.name} בשולחן ${t.num}`,{keep:[tid]});
+  toast(free<(+g.count||1)?`שולחן ${t.num} עבר את מספר הכיסאות (${used(tid)}/${t.seats}). אפשר להוסיף כיסא בהגדרות השולחן.`:`${g.name} הושבו בשולחן ${t.num}`);
+}
+function unseat(gid){const g=gById(gid);if(g&&g.table)commit(()=>{g.table=null},`הוציא/ה את ${g.name} מהשולחן`)}
+function autoSeat(){
+  const todo=sorted(S.guests.filter(g=>!g.table||!tById(g.table)));
+  if(!todo.length)return toast('כולם כבר יושבים');if(!S.tables.length)return toast('קודם מוסיפים שולחנות');
+  let placed=0;
+  commit(()=>{
+    const tabs=[...S.tables].sort((a,b)=>a.num-b.num),free=t=>t.seats-used(t.id),at=t=>S.guests.filter(g=>g.table===t.id);
+    for(const g of todo){const c=+g.count||1;
+      const t=tabs.find(t=>free(t)>=c&&at(t).some(x=>x.group===g.group&&x.side===g.side))||tabs.find(t=>!at(t).length&&t.seats>=c)
+        ||tabs.find(t=>free(t)>=c&&at(t).some(x=>x.side===g.side&&Math.abs(x.close-g.close)<=1))||tabs.find(t=>free(t)>=c&&at(t).some(x=>x.side===g.side))||tabs.find(t=>free(t)>=c);
+      if(t){g.table=t.id;placed++}}
+  },'הושבה אוטומטית');
+  const left=S.guests.filter(g=>!g.table).length;
+  toast(left?`הושבו ${placed}. נשארו ${left} בלי מקום — הוסיפו שולחנות.`:`הושבו ${placed} רשומות לפי צד, שיוך וקירבה.`);
+}
+
+/* ---------- גרירה (עכבר ומגע) ---------- */
+let P=null,ghost=null,hot=null;
+document.addEventListener('pointerdown',e=>{
+  if(e.button!==0||e.target.closest('button,input,select,textarea,a,dialog,label'))return;
+  const g=e.target.closest('[data-guest]'),d=e.target.closest('[data-decor]'),t=e.target.closest('[data-table]');if(!g&&!d&&!t)return;
+  P={kind:g?'guest':d?'decor':'table',id:g?g.dataset.guest:d?d.dataset.decor:t.dataset.table,x0:e.clientX,y0:e.clientY,type:e.pointerType,started:false,el:g||d||t};
+  if(P.kind!=='guest'){const o=P.kind==='table'?tById(P.id):S.decor.find(x=>x.id===P.id);P.ox=o.x;P.oy=o.y;P.fixed=ui.tilt}
+  if(e.pointerType==='touch'){const p=P;p.timer=setTimeout(()=>{if(P===p&&!p.started&&!p.fixed){navigator.vibrate?.(15);start(p.x0,p.y0)}},300)}
+});
+document.addEventListener('pointermove',e=>{
+  if(!P)return;const dist=Math.hypot(e.clientX-P.x0,e.clientY-P.y0);
+  if(!P.started){if(P.type!=='touch'&&dist>5&&!P.fixed)start(e.clientX,e.clientY);else if(dist>10){clearTimeout(P.timer);P=null}return}
+  move(e.clientX,e.clientY);
+});
+document.addEventListener('pointerup',e=>{if(!P)return;clearTimeout(P.timer);const p=P;P=null;if(p.started)end(p,e.clientX,e.clientY);else tap(p)});
+document.addEventListener('pointercancel',()=>{if(!P)return;clearTimeout(P.timer);const st=P.started;P=null;if(st){cleanup();render()}});
+document.addEventListener('touchmove',e=>{if(P&&P.started)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(P)e.preventDefault()});
+function start(x,y){
+  P.started=true;document.body.classList.add('dragging');
+  if(P.kind==='guest'){const g=gById(P.id);ghost=document.createElement('div');ghost.className='ghost';ghost.textContent=g.name+(g.count>1?` (${g.count})`:'');document.body.appendChild(ghost);move(x,y)}
+  else{snap();P.el.classList.add('moving')}
+}
+function move(x,y){
+  if(P.kind==='guest'){
+    ghost.style.left=x+'px';ghost.style.top=y+'px';
+    const el=document.elementFromPoint(x,y),t=el&&el.closest('[data-table]');
+    if(hot&&hot!==t)hot.classList.remove('hot');hot=t;if(t)t.classList.add('hot');
+    const sc=$('#hallScroll'),r=sc.getBoundingClientRect();
+    if(x>r.left&&x<r.right&&y>r.top&&y<r.bottom){if(y<r.top+40)sc.scrollTop-=12;if(y>r.bottom-40)sc.scrollTop+=12;if(x<r.left+40)sc.scrollLeft-=12;if(x>r.right-40)sc.scrollLeft+=12}
+    return;
+  }
+  const o=P.kind==='table'?tById(P.id):S.decor.find(d=>d.id===P.id);
+  o.x=Math.max(20,Math.round(P.ox+(x-P.x0)/ui.zoom));o.y=Math.max(20,Math.round(P.oy+(y-P.y0)/ui.zoom));
+  P.el.style.left=o.x+'px';P.el.style.top=o.y+'px';
+}
+function cleanup(){document.body.classList.remove('dragging');ghost?.remove();ghost=null;hot?.classList.remove('hot');hot=null}
+function end(p,x,y){
+  const el=document.elementFromPoint(x,y);cleanup();
+  if(p.kind==='guest'){const t=el&&el.closest('[data-table]');if(t)seat(p.id,t.dataset.table);else if(el&&el.closest('#guests'))unseat(p.id);return}
+  fut=[];render();
+  if(p.kind==='table'){tidy([],p.id);placeAll();const t=tById(p.id);persist();note(`הזיז/ה את שולחן ${t.num}`)}
+  else{tidy();placeAll();persist();note('הזיז/ה אזור באולם')}
+}
+function tap(p){
+  if(p.kind==='guest'){sel=sel===p.id?null:p.id;render();if(sel&&matchMedia('(max-width:900px)').matches&&p.el.closest('#guests'))setTab('hall');return}
+  if(p.kind==='decor')return openDecor(p.id);
+  if(sel){const id=sel;sel=null;return seat(id,p.id)}
+  openTable(p.id);
+}
+$('#selBar').addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;const id=sel;sel=null;if(a==='unseat')unseat(id);else render()});
+$('#hall').addEventListener('keydown',e=>{const t=e.target.closest('[data-table]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap({kind:'table',id:t.dataset.table})}});
+
+/* ---------- מוזמן ---------- */
+const opt=(v,l,s)=>`<option value="${esc(v)}"${s?' selected':''}>${esc(l)}</option>`;
+function fillSelects(){const so=SIDES.map(s=>opt(s,sideName(s))).join(''),co=CLOSE.slice(1).map((l,i)=>opt(i+1,`${i+1} – ${l}`)).join('');$('#gSide').innerHTML=so;$('#bSide').innerHTML=so;$('#gClose').innerHTML=co;$('#bClose').innerHTML=co;$('#bClose').value='3'}
+let editId=null;
+function openGuest(id){
+  fillSelects();editId=id;const g=id?gById(id):{name:'',count:1,side:ui.side!=='all'?ui.side:'bride',group:'',close:3,phone:'',note:'',table:null};
+  $('#gTitle').textContent=id?'עריכת מוזמן':'מוזמן חדש';
+  $('#gName').value=g.name;$('#gCount').value=g.count;$('#gSide').value=g.side;$('#gGroup').value=g.group;$('#gClose').value=g.close;$('#gPhone').value=g.phone;$('#gNote').value=g.note;
+  $('#gTable').innerHTML=opt('','ללא שולחן')+[...S.tables].sort((a,b)=>a.num-b.num).map(t=>opt(t.id,`שולחן ${t.num}${t.name?' – '+t.name:''} (${used(t.id)}/${t.seats})`,t.id===g.table)).join('');
+  $('#gDel').hidden=!id;$('#gDel').textContent='מחיקה';$('#gDel').dataset.armed='';$('#dGuest').showModal();
+}
+$('#fGuest').addEventListener('submit',e=>{
+  if(e.submitter?.value!=='save')return;
+  const v={name:$('#gName').value.trim(),count:Math.max(1,+$('#gCount').value||1),side:$('#gSide').value,group:$('#gGroup').value.trim(),close:+$('#gClose').value,phone:$('#gPhone').value.trim(),note:$('#gNote').value.trim(),table:$('#gTable').value||null};
+  if(!v.name){e.preventDefault();return}
+  commit(()=>{if(editId)Object.assign(gById(editId),v);else S.guests.push({id:uid(),...v})},editId?`עדכן/ה את הפרטים של ${v.name}`:`הוסיף/ה את ${v.name}`,{keep:v.table?[v.table]:[]});
+  toast(editId?'השינויים נשמרו':`${v.name} נוספו לרשימה`);
+});
+$('#gDel').addEventListener('click',e=>{
+  const b=e.currentTarget;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='ללחוץ שוב למחיקה';return}
+  const id=editId,n=gById(id)?.name;$('#dGuest').close();commit(()=>{S.guests=S.guests.filter(g=>g.id!==id)},`מחק/ה את ${n}`);toast('המוזמן נמחק. אפשר לבטל.');
+});
+
+/* ---------- שולחן ---------- */
+let tId=null;
+function openTable(id){tId=id;fillTable();$('#tDel').textContent='מחיקת השולחן';$('#tDel').dataset.armed='';$('#dTable').showModal()}
+function fillTable(){
+  const t=tById(tId);if(!t){$('#dTable').close();return}const gs=sorted(S.guests.filter(g=>g.table===t.id)),u=used(t.id);
+  $('#tTitle').textContent='שולחן '+t.num;$('#tName').value=t.name||'';$('#tNum').value=t.num;$('#tSeats').value=t.seats;$('#tShape').value=t.shape;
+  $('#tInfo').textContent=u>t.seats?`יש ${u} נפשות על ${t.seats} כיסאות — חסרים ${u-t.seats} כיסאות.`:`תפוסים ${u} מתוך ${t.seats}, נשארו ${t.seats-u} כיסאות.`;
+  $('#tList').innerHTML=gs.length?gs.map(g=>`<div class="tl s-${g.side}"><span>${esc(g.name)}${g.count>1?' ('+g.count+')':''} <small style="color:var(--mute)">${esc(g.group)}</small></span><button data-out="${g.id}">הוצאה</button></div>`).join(''):'<p class="hint">השולחן ריק. גררו לכאן מוזמנים מהרשימה או בחרו מטה.</p>';
+  const free=sorted(S.guests.filter(g=>!g.table||!tById(g.table)));
+  $('#tAdd').innerHTML=opt('','בחירה מתוך מי שממתין…')+free.map(g=>opt(g.id,`${g.name}${g.count>1?' ('+g.count+')':''} — ${g.group||sideName(g.side)}`)).join('');
+}
+const tUpd=(fn,what)=>{const t=tById(tId);commit(()=>fn(t),`עדכן/ה את ${what} של שולחן ${t.num}`,{keep:[tId]});fillTable()};
+$('#tName').addEventListener('change',e=>tUpd(t=>t.name=e.target.value.trim(),'השם'));
+$('#tNum').addEventListener('change',e=>tUpd(t=>t.num=Math.max(1,+e.target.value||t.num),'המספר'));
+$('#tSeats').addEventListener('change',e=>tUpd(t=>t.seats=Math.min(60,Math.max(1,+e.target.value||t.seats)),'מספר הכיסאות'));
+$('#tShape').addEventListener('change',e=>tUpd(t=>t.shape=e.target.value,'הצורה'));
+$('#tAdd').addEventListener('change',e=>{if(e.target.value){seat(e.target.value,tId);fillTable()}});
+$('#tList').addEventListener('click',e=>{const id=e.target.dataset.out;if(id){unseat(id);fillTable()}});
+$('#tClose').addEventListener('click',()=>$('#dTable').close());
+$('#tDel').addEventListener('click',e=>{
+  const b=e.currentTarget;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='ללחוץ שוב — המוזמנים יחזרו לרשימה';return}
+  const id=tId,n=tById(id).num;$('#dTable').close();commit(()=>{S.tables=S.tables.filter(t=>t.id!==id);S.guests.forEach(g=>{if(g.table===id)g.table=null})},`מחק/ה את שולחן ${n}`);toast('השולחן נמחק');
+});
+
+/* ---------- הוספת שולחנות ואזורים ---------- */
+$('#bAddT').addEventListener('click',()=>{$('#aDecor').value='';$('#dAdd').showModal()});
+$('#aPresets').addEventListener('click',e=>{const s=e.target.dataset.s;if(s)$('#aSeats').value=s});
+$('#fAdd').addEventListener('submit',e=>{
+  if(e.submitter?.value!=='ok')return;
+  const lab=$('#aDecor').value.trim();
+  if(lab)return commit(()=>S.decor.push({id:uid(),label:lab,x:60,y:40,w:260,h:140}),`הוסיף/ה אזור: ${lab}`);
+  const n=Math.min(80,Math.max(1,+$('#aCount').value||1)),seats=Math.min(60,Math.max(1,+$('#aSeats').value||12)),shape=$('#aShape').value;
+  commit(()=>{let m=Math.max(0,...S.tables.map(t=>t.num));const add=[];for(let i=0;i<n;i++)add.push({id:uid(),num:++m,seats,shape,x:0,y:0,name:''});S.tables.push(...add);placeNew(add)},`הוסיף/ה ${n} שולחנות של ${seats} כיסאות`);
+  toast(`נוספו ${n} שולחנות של ${seats} כיסאות`);requestAnimationFrame(()=>{const sc=$('#hallScroll');sc.scrollTop=sc.scrollHeight});
+});
+let dId=null;
+function openDecor(id){dId=id;const d=S.decor.find(x=>x.id===id);$('#dLabel').value=d.label;$('#dW').value=d.w;$('#dH').value=d.h;$('#dDecor').showModal()}
+$('#fDecor').addEventListener('submit',e=>{if(e.submitter?.value!=='ok')return;commit(()=>{const d=S.decor.find(x=>x.id===dId);d.label=$('#dLabel').value.trim()||d.label;d.w=Math.max(60,+$('#dW').value||d.w);d.h=Math.max(40,+$('#dH').value||d.h)},'עדכן/ה אזור באולם')});
+$('#dDel').addEventListener('click',()=>{const id=dId;$('#dDecor').close();commit(()=>{S.decor=S.decor.filter(d=>d.id!==id)},'הסיר/ה אזור מהאולם')});
+
+/* ---------- הדבקה וייבוא ---------- */
+$('#bBulk').addEventListener('click',()=>{fillSelects();$('#bText').value='';$('#bFile').value='';$('#dBulk').showModal()});
+$('#fBulk').addEventListener('submit',e=>{
+  if(e.submitter?.value!=='ok')return;
+  const side=$('#bSide').value,close=+$('#bClose').value,dg=$('#bGroup').value.trim(),add=[];
+  for(const line of $('#bText').value.split(/\n/)){
+    const p=line.split(/\t|,|;/).map(s=>s.trim()).filter(Boolean);if(!p.length)continue;
+    let [name,a,b]=p,count=1,group=dg;
+    if(a&&/^\d+$/.test(a)){count=+a;group=b||dg}else if(a){group=a;if(b&&/^\d+$/.test(b))count=+b}
+    add.push({id:uid(),name,count,side,group,close,phone:'',note:'',table:null});
+  }
+  if(!add.length)return toast('לא נמצאו שורות להוספה');
+  commit(()=>S.guests.push(...add),`הוסיף/ה ${add.length} מוזמנים מרשימה`);toast(`נוספו ${add.length} מוזמנים`);
+});
+$('#bFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('#dBulk').close();try{await importXL(f)}catch(err){toast('לא הצלחתי לקרוא את הקובץ. ודאו שזה קובץ ‎.xlsx‎')}});
+const txt=v=>v==null?'':typeof v==='object'?(v.richText?v.richText.map(r=>r.text).join(''):v.text??v.result??''):String(v);
+async function importXL(file){
+  toast('קורא את הקובץ…');
+  const X=await loadXL(),wb=new X.Workbook();await wb.xlsx.load(await file.arrayBuffer());
+  const ws=wb.worksheets.find(w=>/מוזמנים/.test(w.name))||wb.worksheets[0];
+  let hr=0,m={};
+  for(let r=1;r<=Math.min(12,ws.rowCount);r++){
+    const k={};ws.getRow(r).eachCell((c,i)=>{const v=txt(c.value).trim();
+      if(/שולחן/.test(v))k.table??=i;else if(/שם/.test(v))k.name??=i;else if(/נפש|כמות/.test(v))k.count??=i;else if(/^צד/.test(v))k.side??=i;
+      else if(/קבוצ|שיוך/.test(v))k.group??=i;else if(/קירב|קרבה/.test(v))k.close??=i;else if(/טלפון|נייד/.test(v))k.phone??=i;else if(/הער/.test(v))k.note??=i});
+    if(k.name){hr=r;m=k;break}
+  }
+  if(!hr)m={name:1,count:2,group:3};
+  const add=[],newT=[];
+  ws.eachRow((row,r)=>{
+    if(r<=hr)return;const g=i=>i?txt(row.getCell(i).value).trim():'';
+    const name=g(m.name);if(!name||/^שולחן \d|^לא הושבו|^סה"כ/.test(name))return;
+    const sv=g(m.side),side=SIDES.find(s=>sv&&sv===sideName(s))||(/חתן/.test(sv)?'groom':/כלה/.test(sv)?'bride':sv?'both':'bride');
+    const cv=g(m.close);let close=+cv||CLOSE.indexOf(cv);if(!(close>=1&&close<=5))close=3;
+    let table=null;const tn=parseInt(g(m.table));
+    if(tn>0){let t=S.tables.find(t=>t.num===tn)||newT.find(t=>t.num===tn);if(!t){t={id:uid(),num:tn,seats:12,shape:'round',x:0,y:0,name:''};newT.push(t)}table=t.id}
+    add.push({id:uid(),name,count:Math.max(1,parseInt(g(m.count))||1),side,group:g(m.group),close,phone:g(m.phone),note:g(m.note),table});
+  });
+  commit(()=>{S.tables.push(...newT);placeNew(newT);S.guests.push(...add)},`ייבא/ה ${add.length} מוזמנים מאקסל`);
+  toast(`יובאו ${add.length} מוזמנים${newT.length?` ו־${newT.length} שולחנות`:''}`);
+}
+
+/* ---------- ייצוא לאקסל ---------- */
+let xlP;
+function loadXL(){return xlP||=new Promise((res,rej)=>{if(window.ExcelJS)return res(window.ExcelJS);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';s.onload=()=>res(window.ExcelJS);s.onerror=()=>{xlP=null;rej(new Error('load'))};document.head.appendChild(s)})}
+async function saveFile(name,blob){
+  try{if(window.claude&&window.claude.use){const d=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),5000))]);
+    if(d){await d.save({filename:name,data:blob});toast('הקובץ נשמר');return}}}catch(e){if(e&&/declin|rate|bad/i.test(String(e.code||e.message)))return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);toast('הקובץ ירד למכשיר');
+}
+const fname=s=>(s||'אירוע').replace(/[\\/:*?"<>|]/g,'').trim();
+async function exportXL(){
+  toast('מכין קובץ אקסל…');let X;
+  try{X=await loadXL()}catch(e){return toast('רכיב האקסל לא נטען. בדקו חיבור לאינטרנט ונסו שוב.')}
+  const wb=new X.Workbook();wb.creator='סידורי הושבה';wb.created=new Date();
+  const F='Arial',WINE='FF6E1D36',BAND='FFF6E9EC',ALT='FFFBF7F6',SIDEC={bride:'FFFADDE7',groom:'FFDDF1F3',both:'FFF6EBD2'};
+  const bd={style:'thin',color:{argb:'FFE0D2CF'}},border={top:bd,bottom:bd,left:bd,right:bd};
+  const title=`${S.event.name||'סידור הושבה'}${S.event.date?'   '+S.event.date.split('-').reverse().join('.'):''}`;
+  const mk=(name,cols)=>{
+    const ws=wb.addWorksheet(name,{views:[{rightToLeft:true,state:'frozen',ySplit:2,activeCell:'A3'}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,paperSize:9,horizontalCentered:true,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}},headerFooter:{oddFooter:'&Cעמוד &P מתוך &N'}});
+    ws.mergeCells(1,1,1,cols.length);const c=ws.getCell(1,1);c.value=title;c.font={name:F,size:16,bold:true,color:{argb:WINE}};c.alignment={horizontal:'center',vertical:'middle',readingOrder:'rtl'};ws.getRow(1).height=32;
+    const hr=ws.getRow(2);cols.forEach((h,i)=>{const x=hr.getCell(i+1);x.value=h;x.font={name:F,size:12,bold:true,color:{argb:'FFFFFFFF'}};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:WINE}};x.alignment={horizontal:'center',vertical:'middle',readingOrder:'rtl',wrapText:true};x.border=border});hr.height=26;
+    ws.pageSetup.printTitlesRow='2:2';return ws;
+  };
+  const put=(ws,vals,{fill,bold,center=[]}={})=>{const r=ws.addRow(vals);r.eachCell({includeEmpty:true},(c,i)=>{c.font={name:F,size:11,bold:!!bold};c.border=border;c.alignment={horizontal:center.includes(i)?'center':'right',vertical:'middle',readingOrder:'rtl',wrapText:true};if(fill)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:fill}}});return r};
+  const band=(ws,text,n,fill=BAND)=>{const r=ws.addRow([text]);ws.mergeCells(r.number,1,r.number,n);const c=r.getCell(1);c.font={name:F,size:12,bold:true,color:{argb:WINE}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:fill}};c.alignment={horizontal:'right',vertical:'middle',readingOrder:'rtl',indent:1};c.border=border;r.height=24};
+  const fit=(ws,caps={})=>{for(let i=0;i<ws.columnCount;i++){const col=ws.getColumn(i+1);let m=4;col.eachCell({includeEmpty:false},(c,r)=>{if(r<2||c.isMerged)return;for(const p of txt(c.value).split('\n'))m=Math.max(m,[...p].length)});col.width=Math.min(caps[i+1]||48,Math.ceil(m*1.18)+4)}};
+  const ts=[...S.tables].sort((a,b)=>a.num-b.num);
+  const C1=['שולחן','שם המוזמן','נפשות','צד','שיוך / קבוצה','קירבה','טלפון','הערות'],w1=mk('לפי שולחנות',C1);
+  for(const t of ts){const gs=sorted(S.guests.filter(g=>g.table===t.id)),u=used(t.id);
+    band(w1,`שולחן ${t.num}${t.name?' – '+t.name:''}   (${u} מתוך ${t.seats} כיסאות${u>t.seats?', חסרים '+(u-t.seats):''})`,C1.length);
+    gs.forEach((g,i)=>put(w1,[t.num,g.name,+g.count||1,sideName(g.side),g.group,CLOSE[g.close],g.phone,g.note],{fill:i%2?ALT:null,center:[1,3]}))}
+  const un=sorted(S.guests.filter(g=>!g.table||!tById(g.table)));
+  if(un.length){band(w1,`לא הושבו עדיין (${sum(un,g=>+g.count||1)} נפשות)`,C1.length,'FFFDE2D6');un.forEach((g,i)=>put(w1,['',g.name,+g.count||1,sideName(g.side),g.group,CLOSE[g.close],g.phone,g.note],{fill:i%2?ALT:null,center:[1,3]}))}
+  fit(w1,{8:45});
+  const C2=['שם המוזמן','נפשות','צד','שיוך / קבוצה','קירבה','שולחן','טלפון','הערות'],w2=mk('רשימת מוזמנים',C2);
+  sorted(S.guests).forEach(g=>{const t=tById(g.table);put(w2,[g.name,+g.count||1,sideName(g.side),g.group,CLOSE[g.close],t?t.num:'לא הושב',g.phone,g.note],{fill:SIDEC[g.side],center:[2,6]})});
+  put(w2,['סה"כ',sum(S.guests,g=>+g.count||1),'','','','','',''],{bold:true,fill:BAND,center:[2]});
+  w2.autoFilter={from:{row:2,column:1},to:{row:2+S.guests.length,column:C2.length}};fit(w2,{8:45});
+  const C3=['שולחן','שם השולחן','כיסאות','תפוסים','פנויים','צדדים','קבוצות בשולחן'],w3=mk('סיכום שולחנות',C3);
+  ts.forEach((t,i)=>{const gs=S.guests.filter(g=>g.table===t.id),u=used(t.id);
+    const r=put(w3,[t.num,t.name||'',+t.seats,u,t.seats-u,[...new Set(gs.map(g=>sideName(g.side)))].join(', '),[...new Set(gs.map(g=>g.group).filter(Boolean))].join('\n')],{fill:i%2?ALT:null,center:[1,3,4,5]});
+    if(u>t.seats)r.getCell(5).font={name:F,size:11,bold:true,color:{argb:'FFC2410C'}}});
+  put(w3,['סה"כ','',sum(ts,t=>+t.seats),sum(ts,t=>used(t.id)),sum(ts,t=>t.seats-used(t.id)),'',''],{bold:true,fill:BAND,center:[3,4,5]});fit(w3,{7:50});
+  const buf=await wb.xlsx.writeBuffer();
+  await saveFile(`סידור הושבה - ${fname(S.event.name)}.xlsx`,new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+}
+
+/* ---------- הגדרות וגיבוי ---------- */
+function openSet(){SIDES.forEach(s=>$('#sn_'+s).value=sideName(s));$('#sWipe').textContent='מחיקת כל המוזמנים והשולחנות';$('#sWipe').dataset.armed='';
+  $('#setMode').textContent=C.mode==='cloud'?'הנתונים נשמרים בחשבון ומסתנכרנים בין כל המכשירים והשותפים.':'הנתונים נשמרים בדפדפן הזה בלבד. כדאי לשמור גיבוי מדי פעם.';$('#dSet').showModal()}
+SIDES.forEach(s=>$('#sn_'+s).addEventListener('change',e=>commit(()=>S.settings.sideNames[s]=e.target.value.trim()||sideName(s),'שינה/תה את שמות הצדדים',{layout:false})));
+$('#sClose').addEventListener('click',()=>$('#dSet').close());
+$('#sWipe').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='ללחוץ שוב — הכל יימחק';return}$('#dSet').close();wipe()});
+function wipe(){commit(()=>{const keep=S.settings,ev=S.event;S=blank();S.settings=keep;S.event={name:ev.sample?'האירוע שלנו':ev.name,date:ev.sample?'':ev.date}},'ניקה/תה את כל המוזמנים והשולחנות');ui.side='all';toast('הכל נוקה. אפשר לבטל.')}
+$('#bFresh').addEventListener('click',wipe);
+$('#bBackup').addEventListener('click',()=>saveFile(`גיבוי הושבה - ${fname(S.event.name)}.json`,new Blob([JSON.stringify(S,null,1)],{type:'application/json'})));
+$('#bRestore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(!s.guests)throw 0;commit(()=>S=fix(s),'שחזר/ה מקובץ גיבוי');$('#dSet').close();toast('הגיבוי שוחזר')}catch(err){toast('הקובץ הזה אינו גיבוי של האפליקציה')}});
+
+/* ---------- חשבונות, שיתוף וסנכרון (Cloudflare) ---------- */
+async function api(path,o={}){
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
+  let r;try{r=await fetch('/api'+path,{method:o.method||'GET',headers:o.body?{'content-type':'application/json'}:{},body:o.body?JSON.stringify(o.body):undefined,credentials:'same-origin',cache:'no-store',signal:ctl.signal})}
+  catch(e){throw{net:true}}finally{clearTimeout(tm)}
+  const j=await r.json().catch(()=>null);
+  if(r.status===401)throw{auth:true,body:j};if(!r.ok||j===null)throw{status:r.status,body:j};return j;
+}
+function merge(base,mine,theirs){
+  const out=JSON.parse(JSON.stringify(theirs)),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  for(const k of ['event','settings']){out[k]??={};for(const f in mine[k]||{})if(!eq(mine[k][f],base[k]?.[f]))out[k][f]=mine[k][f]}
+  for(const k of ['guests','tables','decor']){
+    const B=new Map((base[k]||[]).map(x=>[x.id,x])),M=new Map((mine[k]||[]).map(x=>[x.id,x])),T=new Map((out[k]||[]).map(x=>[x.id,x]));
+    for(const [id,x] of M){const b=B.get(id);if(!b){T.set(id,x);continue}if(eq(b,x))continue;const cur=T.get(id);if(!cur)continue;const m={...cur};for(const f in x)if(!eq(x[f],b[f]))m[f]=x[f];T.set(id,m)}
+    for(const id of B.keys())if(!M.has(id))T.delete(id);
+    out[k]=[...T.values()];
+  }
+  return out;
+}
+let pushT;
+function pushSoon(d=700){if(C.mode!=='cloud'||!C.id)return;clearTimeout(pushT);pushT=setTimeout(push,d);setSync('saving')}
+async function push(){
+  if(C.busy)return pushSoon(400);if(!C.dirty&&!C.labels.length)return;
+  C.busy=true;const seq=C.seq,sent=JSON.stringify(S),changes=C.labels.splice(0);let again=0;
+  try{const j=await api(`/events/${C.id}`,{method:'PUT',body:{state:JSON.parse(sent),base:C.ver,changes}});
+    C.ver=j.version;C.base=sent;if(C.seq===seq)C.dirty=false;else again=300;setSync('saved');pullLog(true);
+  }catch(e){
+    C.labels.unshift(...changes);
+    if(e.status===409&&e.body&&e.body.state){S=fix(merge(JSON.parse(C.base),S,e.body.state));C.ver=e.body.version;C.base=JSON.stringify(e.body.state);C.meta=e.body.meta||C.meta;hist=[];fut=[];saveLocal();render();again=60}
+    else{setSync(e.auth?'auth':'off');again=e.auth?0:6000}
+  }finally{C.busy=false}
+  if(again)pushSoon(again);
+}
+async function poll(){
+  if(C.mode!=='cloud'||!C.id||C.busy||P||document.hidden)return;
+  try{const j=await api(`/events/${C.id}?v=${C.ver}`);if(j.same){if($('#sync').classList.contains('off'))setSync('saved');return}
+    const mine=S;S=fix(C.dirty?merge(JSON.parse(C.base),mine,j.state):j.state);C.ver=j.version;C.base=JSON.stringify(j.state);C.meta=j.meta||C.meta;hist=[];fut=[];
+    saveLocal();render();if($('#dTable').open)fillTable();if(C.dirty)pushSoon(100);pullLog(true);
+  }catch(e){setSync(e.auth?'auth':'off')}
+}
+async function pullLog(announce){
+  if(C.mode!=='cloud'||!C.id)return;
+  try{const rows=await api(`/events/${C.id}/log?after=${C.logMax}`);if(!rows.length)return;
+    const first=!C.logMax;C.logMax=Math.max(C.logMax,...rows.map(r=>r.id));
+    C.log=C.log.filter(x=>!x.mine);C.log=[...rows,...C.log].sort((a,b)=>b.t-a.t).slice(0,300);
+    const others=rows.filter(r=>r.by!==C.email);
+    if(announce&&!first&&others.length)toast(`${short(others[0].by)} ${others[0].msg}${others.length>1?` (ועוד ${others.length-1} שינויים)`:''}`,4200);
+    if($('#dLog').open)renderLog();
+  }catch(e){}
+}
+async function refreshEvents(){C.events=await api('/events')}
+async function openEvent(id){
+  if(C.dirty){clearTimeout(pushT);await push()}
+  const j=await api('/events/'+id);
+  S=fix(j.state);C.id=id;C.ver=j.version;C.base=JSON.stringify(j.state);C.meta=j.meta;C.dirty=false;C.labels=[];C.log=[];C.logMax=0;hist=[];fut=[];sel=null;
+  ls('seating.ev',id);saveLocal();render();setSync('saved');await pullLog(false);
+  requestAnimationFrame(()=>{fitZoom()});
+}
+async function initCloud(){
+  let me;
+  try{me=await api('/me')}catch(e){C.mode='local';C.setup=!!(e.body&&e.body.setup);C.dev=/claude|localhost|127\.0\.0\.1/.test(location.hostname)||new URLSearchParams(location.search).has('dev');C.as=ls('seating.as')||'dev';return}
+  C.mode='cloud';C.email=me.email;C.dev=!!me.dev;C.as=C.dev?(ls('seating.as')||'dev'):'client';
+  try{
+    await refreshEvents();
+    if(!C.events.length){const st=JSON.parse(JSON.stringify(S));const j=await api('/events',{method:'POST',body:{state:st}});await refreshEvents();await openEvent(j.id);if(!st.event.sample)toast('הסידור הקיים הועבר לחשבון שלך');}
+    else{const want=ls('seating.ev');await openEvent(C.events.some(e=>e.id===want)?want:C.events[0].id)}
+  }catch(e){toast('לא הצלחתי לטעון את האירועים מהשרת. עובדים מקומית בינתיים.');}
+  setInterval(poll,6000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+}
+
+/* ---------- דיאלוג שיתוף ---------- */
+function renderShare(){
+  const m=C.meta;if(!m)return;const me=C.email,owner=m.owner;
+  const row=(e,role)=>`<div class="mem"><span class="av" style="--h:${hue(e)}">${esc(short(e)[0]||'?').toUpperCase()}</span><span>${esc(e)}${e===me?' (את/ה)':''}<br><small>${role}</small></span>${(e!==owner&&(m.role==='owner'||m.role==='dev'||e===me))?`<button data-rm="${esc(e)}">${e===me?'יציאה':'הסרה'}</button>`:''}</div>`;
+  $('#shList').innerHTML=row(owner,'בעלים')+m.members.map(e=>row(e,'מנהל/ת שותף/ה')).join('');
+}
+$('#bShare').addEventListener('click',async()=>{try{const j=await api('/events/'+C.id);C.meta=j.meta}catch(e){}renderShare();$('#shEmail').value='';$('#dShare').showModal()});
+$('#fShare').addEventListener('submit',async e=>{e.preventDefault();const em=$('#shEmail').value.trim().toLowerCase();if(!em)return;
+  try{await api(`/events/${C.id}/members`,{method:'POST',body:{email:em}});const j=await api('/events/'+C.id);C.meta=j.meta;renderShare();$('#shEmail').value='';toast(`האירוע שותף עם ${em}`);pullLog()}catch(err){toast(err.status===400?'כתובת המייל לא תקינה':'השיתוף לא הצליח, נסו שוב')}});
+$('#shList').addEventListener('click',async e=>{const em=e.target.dataset.rm;if(!em)return;
+  try{await api(`/events/${C.id}/members?email=${encodeURIComponent(em)}`,{method:'DELETE'});
+    if(em===C.email){$('#dShare').close();await refreshEvents();if(C.events[0])await openEvent(C.events[0].id);return}
+    const j=await api('/events/'+C.id);C.meta=j.meta;renderShare()}catch(err){toast('הפעולה לא הצליחה')}});
+$('#shClose').addEventListener('click',()=>$('#dShare').close());
+
+/* ---------- האירועים שלי ---------- */
+async function openEvents(){try{await refreshEvents()}catch(e){}renderEvents();$('#dEvents').showModal()}
+function renderEvents(){
+  $('#evList').innerHTML=C.events.map(ev=>`<div class="evi${ev.id===C.id?' cur':''}"><div><b>${esc(ev.name||'ללא שם')}</b><small>${ev.people} נפשות, ${ev.tables} שולחנות. עודכן ${esc(ago(ev.updated))} ע״י ${esc(short(ev.updatedBy))}${ev.owner!==C.email?`. שותף ע״י ${esc(short(ev.owner))}`:''}</small></div>${ev.id===C.id?'<small>פתוח</small>':`<button data-open="${ev.id}">פתיחה</button>`}${ev.owner===C.email&&C.events.length>1?`<button class="danger" data-del="${ev.id}">מחיקה</button>`:''}</div>`).join('')||'<p class="hint">אין אירועים עדיין.</p>';
+}
+$('#bEvents').addEventListener('click',openEvents);
+$('#evList').addEventListener('click',async e=>{
+  const o=e.target.dataset.open,d=e.target.dataset.del;
+  if(o){$('#dEvents').close();await openEvent(o);return}
+  if(d){const b=e.target;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='ללחוץ שוב';return}
+    try{await api('/events/'+d,{method:'DELETE'});await refreshEvents();if(d===C.id)await openEvent(C.events[0].id);renderEvents()}catch(err){toast('המחיקה לא הצליחה')}}
+});
+$('#evNew').addEventListener('click',async()=>{try{const j=await api('/events',{method:'POST',body:{state:blank()}});await refreshEvents();$('#dEvents').close();await openEvent(j.id);$('#evName').focus();$('#evName').select()}catch(e){toast('יצירת האירוע לא הצליחה')}});
+$('#evClose').addEventListener('click',()=>$('#dEvents').close());
+
+/* ---------- יומן "מי שינה מה" ---------- */
+const feedItem=x=>`<li><span class="av" style="--h:${hue(x.by)}">${esc((short(x.by)[0]||'·').toUpperCase())}</span><div><b>${esc(x.by===C.email?'את/ה':short(x.by))}</b> ${esc(x.msg)}${x.name?` <small>באירוע ${esc(x.name)}</small>`:''}<small>${esc(ago(x.t))}</small></div></li>`;
+function renderLog(){$('#lgList').innerHTML=C.log.length?C.log.map(feedItem).join(''):'<li class="hint">עוד אין שינויים רשומים.</li>'}
+$('#bLog').addEventListener('click',async()=>{await pullLog();renderLog();$('#dLog').showModal()});
+$('#lgClose').addEventListener('click',()=>$('#dLog').close());
+
+/* ---------- לשונית מפתח ---------- */
+let dvData=null,dvAt=0;
+async function renderDev(){
+  const kv=[['מצב',C.mode==='cloud'?'חשבונות וסנכרון פעילים':C.setup?'החשבונות עוד לא הוגדרו ב-Cloudflare':'מקומי (תצוגה מקדימה)'],['משתמש',C.email||'—'],['גרסת אפליקציה',C.appVer||'—'],
+    ['אירוע פתוח',C.id?`${S.event.name} (${C.id}), גרסה ${C.ver}`:S.event.name],['שותפים',C.meta?[C.meta.owner,...C.meta.members].join(', '):'—'],
+    ['סנכרון אחרון',C.synced?ago(C.synced):'—'],['מוזמנים / שולחנות',`${S.guests.length} רשומות, ${sum(S.guests,g=>+g.count||1)} נפשות, ${S.tables.length} שולחנות`],['גודל הנתונים',(JSON.stringify(S).length/1024).toFixed(1)+' KB']];
+  $('#dvStatus').innerHTML=kv.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  $('#dvJson').textContent=JSON.stringify(S,null,1).slice(0,30000);
+  $$('#asSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.as===C.as));
+  if(C.mode!=='cloud'||!C.dev){
+    $('#dvEvents').innerHTML='<p class="devnote">כאן תופיע רשימת כל האירועים והמשתמשים במערכת, אחרי שהחשבונות יוגדרו ב-Cloudflare (הסבר בקובץ README).</p>';
+    $('#dvLog').innerHTML=C.log.slice(0,30).map(feedItem).join('')||'<li class="devnote">אין פעילות עדיין.</li>';return;
+  }
+  if(!dvData||Date.now()-dvAt>15000){try{dvData=await api('/admin/overview');dvAt=Date.now()}catch(e){$('#dvEvents').innerHTML='<p class="devnote">לא הצלחתי לטעון את הנתונים מהשרת.</p>';return}}
+  const d=dvData;
+  $('#dvEvents').innerHTML=`<p class="devnote">${d.events.length} אירועים, ${d.users} משתמשים</p><table class="t"><thead><tr><th>אירוע</th><th>בעלים</th><th>שותפים</th><th>נפשות</th><th>שולחנות</th><th>עדכון אחרון</th><th>גודל</th><th></th></tr></thead><tbody>${
+    d.events.map(e=>`<tr><td>${esc(e.name||'ללא שם')}</td><td>${esc(e.owner)}</td><td>${esc(e.members.join(', ')||'—')}</td><td class="n">${e.people}</td><td class="n">${e.tables}</td><td>${esc(ago(e.updated))} <small>${esc(short(e.updatedBy))}</small></td><td class="n">${(e.bytes/1024).toFixed(1)} KB</td><td>${e.id===C.id?'פתוח':`<button data-dvopen="${esc(e.id)}">פתיחה</button>`}</td></tr>`).join('')}</tbody></table>`;
+  $('#dvLog').innerHTML=d.log.map(feedItem).join('')||'<li class="devnote">אין פעילות עדיין.</li>';
+}
+$('#dvEvents').addEventListener('click',async e=>{const id=e.target.dataset.dvopen;if(id){await openEvent(id);dvAt=0;renderDev();toast('האירוע נפתח. השינויים שלך יירשמו ביומן.')}});
+$('#asSeg').addEventListener('click',e=>{const a=e.target.dataset.as;if(!a)return;setAs(a)});
+function setAs(a){C.as=a;ls('seating.as',a);if(a==='client'){setView('plan');toast('זו התצוגה שהלקוח רואה. הכפתור למעלה מחזיר אותך.')}render()}
+$('#bBackDev').addEventListener('click',()=>{setAs('dev');setView('dev')});
+$('#dvCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S,null,1));toast('הנתונים הועתקו')}catch(e){toast('ההעתקה נחסמה בדפדפן')}});
+$('#dvClear').addEventListener('click',()=>{try{Object.keys(localStorage).filter(k=>k.startsWith(KEY+'.')).forEach(k=>localStorage.removeItem(k))}catch(e){}toast('המטמון נוקה')});
+$('#dvReload').addEventListener('click',()=>location.reload());
+$('#dvCheck').addEventListener('click',async()=>{const v=C.appVer;await checkVer(true);toast(C.appVer&&C.appVer!==v?'נמצאה גרסה חדשה':'זו הגרסה האחרונה')});
+function setView(v){document.body.dataset.view=v;$$('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  if(v==='dev'){document.body.dataset.tab='dev';$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==='dev'));renderDev()}}
+$('#views').addEventListener('click',e=>{const v=e.target.dataset.v;if(v){setView(v);if(v==='plan')setTab(matchMedia('(max-width:900px)').matches?'guests':'hall')}});
+
+/* ---------- עדכון אוטומטי של האפליקציה ---------- */
+async function checkVer(){
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;
+    if(C.appVer===null){C.appVer=v;return}
+    if(v&&v!==C.appVer){const go=()=>{if(P||document.querySelector('dialog[open]')||C.busy)return setTimeout(go,4000);$('#updBar').hidden=false;saveLocal();if(C.dirty)push();setTimeout(()=>location.reload(),1600)};go()}}catch(e){}
+}
+if(location.protocol==='https:'||location.hostname==='localhost'){
+  try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
+  checkVer();setInterval(checkVer,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
+}
+
+/* ---------- זום, תלת-ממד וטאבים ---------- */
+function setZoom(z){const sc=$('#hallScroll'),cx=(sc.scrollLeft+sc.clientWidth/2)/ui.zoom,cy=(sc.scrollTop+sc.clientHeight/2)/ui.zoom;ui.zoom=Math.min(1.8,Math.max(.3,z));sizeHall();sc.scrollLeft=cx*ui.zoom-sc.clientWidth/2;sc.scrollTop=cy*ui.zoom-sc.clientHeight/2}
+function fitZoom(){const sc=$('#hallScroll');if(!sc.clientWidth)return;const {W}=hallExt(),mob=sc.clientWidth<600;ui.zoom=Math.min(1,Math.max(mob?.5:.3,(sc.clientWidth-60)/W));sizeHall()}
+$('#zIn').addEventListener('click',()=>setZoom(ui.zoom*1.2));$('#zOut').addEventListener('click',()=>setZoom(ui.zoom/1.2));$('#zFit').addEventListener('click',fitZoom);
+$('#bTilt').addEventListener('click',e=>{ui.tilt=!ui.tilt;e.currentTarget.setAttribute('aria-pressed',ui.tilt);sizeHall();if(ui.tilt)toast('מבט תלת-ממד. אפשר לגרור אורחים לשולחנות; להזזת שולחנות חוזרים למבט רגיל.')});
+$('#hallScroll').addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZoom(ui.zoom*(e.deltaY<0?1.1:1/1.1))}},{passive:false});
+function setTab(t){
+  if(t==='dev')return setView('dev');
+  const tb=$('#tabs');if(document.body.dataset.tab!==t&&tb.getBoundingClientRect().top<=0)scrollTo(0,tb.offsetTop);
+  document.body.dataset.view='plan';document.body.dataset.tab=t;$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+  if(t==='hall')requestAnimationFrame(()=>{if(tidy()){placeAll();persist()}if(ui.zoom===1)fitZoom()});
+}
+$('#tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(t)setTab(t)});
+
+/* ---------- חיבורים כלליים ---------- */
+$('#evName').addEventListener('change',e=>commit(()=>{S.event.name=e.target.value.trim()||'האירוע שלנו'},'שינה/תה את שם האירוע',{layout:false}));
+$('#evDate').addEventListener('change',e=>commit(()=>{S.event.date=e.target.value},'שינה/תה את תאריך האירוע',{layout:false}));
+$('#q').addEventListener('input',e=>{ui.q=e.target.value;renderGuests()});
+$('#sideF').addEventListener('click',e=>{const s=e.target.dataset.side;if(s){ui.side=s;renderGuests()}});
+$('#onlyFree').addEventListener('change',e=>{ui.onlyFree=e.target.checked;renderGuests()});
+$('#showNames').addEventListener('change',e=>{document.body.classList.toggle('nonames',!e.target.checked);if(e.target.checked&&tidy()){placeAll();persist()}});
+$('#glist').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openGuest(b.dataset.edit)});
+$('#bAddG').addEventListener('click',()=>openGuest(null));
+$('#bAuto').addEventListener('click',autoSeat);$('#bArrange').addEventListener('click',arrange);
+$('#bExport').addEventListener('click',()=>exportXL().catch(()=>toast('הייצוא נכשל, נסו שוב')));
+$('#bUndo').addEventListener('click',undo);$('#bRedo').addEventListener('click',redo);$('#bSettings').addEventListener('click',openSet);
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,select'))return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}
+  if(e.key==='Escape'&&sel){sel=null;render()}
+});
+
+/* ---------- הפעלה ---------- */
+render();setTab(matchMedia('(max-width:900px)').matches?'guests':'hall');
+if(fresh0){placeNew(S.tables)}
+const settle=()=>{renderHall();if(tidy()){placeAll();saveLocal();if(C.mode==='cloud'){C.dirty=true;C.seq++;pushSoon()}}fitZoom()};
+requestAnimationFrame(settle);
+(async()=>{await initCloud();render();requestAnimationFrame(settle);(document.fonts?.ready||Promise.resolve()).then(settle)})();
+}
+</script>
+</body>
+</html>

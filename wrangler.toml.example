@@ -1,0 +1,18 @@
+name = "seating"
+compatibility_date = "2025-11-01"
+pages_build_output_dir = "public"
+
+# מסד הנתונים לחשבונות ושיתוף. צרו אותו פעם אחת:
+#   npx wrangler d1 create seating-db
+# והדביקו כאן את ה-database_id שמתקבל (או הוסיפו את ה-Binding בלוח של Cloudflare ומחקו את הבלוק הזה)
+[[d1_databases]]
+binding = "DB"
+database_name = "seating-db"
+database_id = "PUT_YOUR_D1_ID_HERE"
+
+[vars]
+# המייל שלך — רק הוא יראה את לשונית המפתח (אפשר כמה, מופרדים בפסיק)
+OWNER_EMAIL = "you@example.com"
+# מתוך Cloudflare Zero Trust ← Access ← Applications ← האפליקציה ← Overview
+ACCESS_AUD = ""
+ACCESS_TEAM_DOMAIN = "your-team.cloudflareaccess.com"
