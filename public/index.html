@@ -307,7 +307,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
     <div><h2>לוח מערכת</h2><p>רק המייל שלך רואה את זה. „תצוגת לקוח” בפס העליון מראה בדיוק מה שהלקוח רואה.</p></div>
   </div>
   <div class="devgrid">
-    <article class="dcard"><h3>מצב המערכת</h3><dl class="kv" id="dvStatus"></dl><div class="row"><button id="dvCheck">בדיקת עדכון עכשיו</button><button id="dvReload">טעינה מחדש</button></div></article>
+    <article class="dcard"><h3>מצב המערכת</h3><button id="dvMail">כניסה עם קוד במייל: חיבור / שינוי</button><dl class="kv" id="dvStatus"></dl><div class="row"><button id="dvCheck">בדיקת עדכון עכשיו</button><button id="dvReload">טעינה מחדש</button></div></article>
     <article class="dcard"><h3>פעילות אחרונה במערכת</h3><ol class="feed" id="dvLog"></ol></article>
     <article class="dcard wide"><h3>כל האירועים במערכת</h3><div class="scroll" id="dvEvents"></div></article>
     <article class="dcard wide"><h3>נתוני האירוע הפתוח</h3><div class="row" style="max-width:520px"><button id="dvCopy">העתקת הנתונים</button><button id="dvClear">ניקוי מטמון במכשיר</button></div><pre class="json" id="dvJson"></pre></article>
@@ -450,6 +450,7 @@ body.locked{overflow:hidden}
     <div class="row"><button id="bBackup">שמירת קובץ גיבוי</button><label style="display:block"><input type="file" id="bRestore" accept=".json" hidden><span style="display:grid;place-items:center;min-height:42px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;color:var(--ink)">שחזור מגיבוי</span></label></div>
   </fieldset>
   <p class="hint" id="setMode"></p>
+  <button id="sMail" hidden>חיבור שליחת קודים במייל (למפתח)</button>
   <div class="btns"><button class="pri" id="sClose">סגירה</button><span class="sp"></span><button class="danger" id="sWipe">מחיקת כל המוזמנים והשולחנות</button></div>
 </div></dialog>
 
@@ -509,6 +510,28 @@ body.locked{overflow:hidden}
   <div class="btns"><button class="pri" value="ok">כניסה</button></div>
 </form></dialog>
 
+<dialog id="dMail"><div class="dlg">
+  <h2>חיבור שליחת קודים במייל</h2>
+  <p class="hint" id="mlStatus"></p>
+  <ol class="hint" style="margin:0;padding-inline-start:20px;display:grid;gap:4px">
+    <li>נרשמים בחינם ב-<a href="https://app.brevo.com" target="_blank" rel="noopener">brevo.com</a>.</li>
+    <li>Senders ← Add a sender ← המייל שלך ← מאשרים את המייל שמגיע.</li>
+    <li>SMTP &amp; API ← API Keys ← Generate a new API key ← מעתיקים ומדביקים כאן.</li>
+  </ol>
+  <div id="ml1" style="display:grid;gap:10px">
+    <label>מפתח ה-API של Brevo<input id="mlKey" type="password" autocomplete="off" dir="ltr" placeholder="xkeysib-…"></label>
+    <label>המייל השולח (זה שאישרת ב-Brevo)<input id="mlFrom" type="email" inputmode="email" dir="ltr"></label>
+    <label>המייל שלך, המפתח (לשם יישלח קוד בדיקה)<input id="mlOwner" type="email" inputmode="email" dir="ltr"></label>
+    <button class="pri" id="mlSend">שליחת קוד בדיקה</button>
+  </div>
+  <div id="ml2" style="display:grid;gap:10px" hidden>
+    <p style="margin:0">שלחנו קוד בדיקה אל <b id="mlTo" dir="ltr"></b>. אם הגיע, החיבור עובד.</p>
+    <input id="mlCode" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+    <div class="row"><button class="pri" id="mlOk">אישור וחיבור</button><button id="mlBack">חזרה</button></div>
+  </div>
+  <p class="warn" id="mlErr" hidden></p>
+</div></dialog>
+
 <dialog id="dType"><div class="dlg">
   <div id="wz1" style="display:grid;gap:14px">
     <div><h2>איזה אירוע יש לך?</h2><p class="hint">לפי זה נתאים את הצדדים, השיוכים, האזורים באולם והצבע. אפשר לשנות הכל אחר כך.</p></div>
@@ -551,7 +574,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='3.4',DEV_HASH='4a419c84582641c2a9466bf4c056f345bb193754949fb7a69f73d790f6b5df35';
+const KEY='seating.v1',APP_VERSION='3.5',DEV_HASH='4a419c84582641c2a9466bf4c056f345bb193754949fb7a69f73d790f6b5df35';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1044,7 +1067,7 @@ async function exportXL(){
 }
 
 /* ---------- הגדרות וגיבוי ---------- */
-function openSet(){$('#pwBox').hidden=true;$('#pwOld').value=$('#pwNew').value='';$('#setType').textContent=`האירוע הזה מוגדר כ„${typeName()}”. בהתאמה אישית משנים צדדים, קירבה, צבע ושיוכים.`;$('#sWipe').textContent='מחיקת כל המוזמנים והשולחנות';$('#sWipe').dataset.armed='';
+function openSet(){$('#sMail').hidden=!(C.onServer||(C.mode==='cloud'&&C.dev));$('#pwBox').hidden=true;$('#pwOld').value=$('#pwNew').value='';$('#setType').textContent=`האירוע הזה מוגדר כ„${typeName()}”. בהתאמה אישית משנים צדדים, קירבה, צבע ושיוכים.`;$('#sWipe').textContent='מחיקת כל המוזמנים והשולחנות';$('#sWipe').dataset.armed='';
   $('#setMode').textContent=C.mode==='cloud'?'הנתונים נשמרים בחשבון ומסתנכרנים בין כל המכשירים והשותפים.':(C.onServer?'הכניסה עם קוד למייל עוד לא הופעלה ב-Cloudflare, ולכן ':'')+'הנתונים נשמרים בדפדפן הזה בלבד. כדאי לשמור גיבוי מדי פעם.';$('#dSet').showModal()}
 $('#sCustom').addEventListener('click',()=>{$('#dSet').close();openCustom()});$('#sNewType').addEventListener('click',()=>{$('#dSet').close();openWizard(C.mode==='cloud'?'new':'replace')});
 $('#sClose').addEventListener('click',()=>$('#dSet').close());
@@ -1521,6 +1544,24 @@ document.addEventListener('click',async e=>{if(e.target.id!=='bLogout')return;tr
   try{localStorage.removeItem(TK);sessionStorage.removeItem(TK);Object.keys(localStorage).filter(k=>k.startsWith(KEY+'.')).forEach(k=>localStorage.removeItem(k))}catch(x){}location.reload()});
 (()=>{})||$('#pwSave').addEventListener('click',async()=>{try{await api('/password',{method:'POST',body:{old:$('#pwOld').value,password:$('#pwNew').value}});toast('הסיסמה עודכנה');$('#pwOld').value=$('#pwNew').value=''}catch(x){toast(x.status===403?'הסיסמה הנוכחית שגויה':x.status===400?'סיסמה חדשה של 6 תווים לפחות':'העדכון לא הצליח')}});
 $('#dvEvents').addEventListener('click',async e=>{const em=e.target.dataset.reset;if(!em)return;try{const j=await api('/admin/reset',{method:'POST',body:{email:em}});e.target.replaceWith(Object.assign(document.createElement('b'),{textContent:'סיסמה זמנית: '+j.temp}))}catch(x){toast('האיפוס לא הצליח')}});
+/* ---------- חיבור Brevo מתוך האפליקציה (רק המפתח) ---------- */
+const mlErr=m=>{$('#mlErr').textContent=m;$('#mlErr').hidden=!m};
+async function openMail(){
+  mlErr('');$('#ml1').hidden=false;$('#ml2').hidden=true;$('#mlKey').value='';$('#mlCode').value='';
+  $('#mlOwner').value=C.email||ls('seating.lastEmail')||'';
+  try{const st=await api('/setup/status');$('#mlStatus').textContent=st.configured?(st.from?`מחובר. הקודים נשלחים מ־${st.from}. אפשר להחליף מפתח למטה.`:'החיבור כבר פעיל.'):'עוד לא מחובר. אחרי החיבור כל המשתמשים ייכנסו עם קוד במייל.';if(st.from)$('#mlFrom').value=st.from}
+  catch(e){$('#mlStatus').textContent='החיבור לשרת עובד רק בכתובת של האפליקציה ב-Cloudflare.'}
+  $('#dMail').showModal();
+}
+$('#dvMail').addEventListener('click',openMail);$('#sMail').addEventListener('click',()=>{$('#dSet').close();openMail()});
+$('#mlSend').addEventListener('click',async()=>{mlErr('');$('#mlSend').disabled=true;
+  try{await api('/setup/mail',{method:'POST',body:{key:$('#mlKey').value.trim(),from:$('#mlFrom').value.trim(),owner:$('#mlOwner').value.trim()}});$('#mlTo').textContent=$('#mlOwner').value.trim();$('#ml1').hidden=true;$('#ml2').hidden=false;$('#mlCode').focus()}
+  catch(x){mlErr((x.body&&x.body.msg)||'השליחה לא הצליחה')}finally{$('#mlSend').disabled=false}});
+$('#mlBack').addEventListener('click',()=>{$('#ml2').hidden=true;$('#ml1').hidden=false});
+$('#mlOk').addEventListener('click',async()=>{mlErr('');
+  try{const j=await api('/setup/confirm',{method:'POST',body:{owner:$('#mlTo').textContent,code:$('#mlCode').value}});
+    try{localStorage.setItem(TK,j.token)}catch(e){}ls('seating.lastEmail',j.email);$('#dMail').close();toast('מחובר! מעכשיו נכנסים עם קוד במייל');setTimeout(()=>location.reload(),1200)}
+  catch(x){mlErr((x.body&&x.body.msg)||'האישור לא הצליח')}});
 /* ---------- כניסת מפתח מקומית (5 הקשות על מספר הגרסה) ---------- */
 let verTaps=[];
 $('#ver').addEventListener('click',()=>{const t=Date.now();verTaps=verTaps.filter(x=>t-x<2500);verTaps.push(t);

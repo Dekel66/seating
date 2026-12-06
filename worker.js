@@ -13,10 +13,10 @@ export default {
     }
     const store = () => env.STORE.get(env.STORE.idFromName('main'));
     // נעילת הצוות של Cloudflare Access בכניסה הראשונה (בקשה פנימית בלבד, לא נגישה מבחוץ)
-    const pin = async (team, aud, email) => (await (await store().fetch('https://internal/__pin', { method: 'POST', body: JSON.stringify({ team, aud, email }) })).json()).ok;
+    const pin = async (team, aud, email) => (await (await store().fetch(new Request('https://internal/__pin', { method: 'POST', body: JSON.stringify({ team, aud, email }) }))).json()).ok;
     if (p === '/api/health') {
       const email = await userEmail(request, env, pin);
-      return json({ ok: true, app: 'seating', login: email ? 'access' : env.BREVO_KEY && env.MAIL_FROM ? 'code' : 'none' });
+      return json({ ok: true, app: 'seating', login: email ? 'access' : (await (await store().fetch(new Request('https://internal/__mailok'))).json()).ok ? 'code' : 'none' });
     }
     if (p.startsWith('/i/')) return store().fetch(new Request(request.url, { method: 'GET' }));
     if (p.startsWith('/api/')) {
