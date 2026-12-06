@@ -11,14 +11,19 @@ export default {
       const m = env.CF_VERSION_METADATA || {};
       return json({ v: m.id || 'dev', t: m.timestamp || '' });
     }
-    if (p === '/api/health') return json({ ok: true, app: 'seating', login: env.ACCESS_AUD ? 'access' : 'password' });
     const store = () => env.STORE.get(env.STORE.idFromName('main'));
+    // נעילת הצוות של Cloudflare Access בכניסה הראשונה (בקשה פנימית בלבד, לא נגישה מבחוץ)
+    const pin = async (team, aud, email) => (await (await store().fetch('https://internal/__pin', { method: 'POST', body: JSON.stringify({ team, aud, email }) })).json()).ok;
+    if (p === '/api/health') {
+      const email = await userEmail(request, env, pin);
+      return json({ ok: true, app: 'seating', login: email ? 'access' : 'none' });
+    }
     if (p.startsWith('/i/')) return store().fetch(new Request(request.url, { method: 'GET' }));
     if (p.startsWith('/api/')) {
       // אף אחד לא יכול לזייף זהות: הכותרת נמחקת ונקבעת רק אחרי אימות של Cloudflare Access
       const h = new Headers(request.headers);
       h.delete('x-access-email');
-      const accessEmail = await userEmail(request, env);
+      const accessEmail = await userEmail(request, env, pin);
       if (accessEmail) h.set('x-access-email', accessEmail);
       return store().fetch(new Request(request, { headers: h }));
     }

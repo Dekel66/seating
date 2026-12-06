@@ -545,7 +545,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='3.2',DEV_HASH='4a419c84582641c2a9466bf4c056f345bb193754949fb7a69f73d790f6b5df35';
+const KEY='seating.v1',APP_VERSION='3.3',DEV_HASH='4a419c84582641c2a9466bf4c056f345bb193754949fb7a69f73d790f6b5df35';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1039,7 +1039,7 @@ async function exportXL(){
 
 /* ---------- הגדרות וגיבוי ---------- */
 function openSet(){$('#pwBox').hidden=!(C.mode==='cloud'&&C.login==='password');$('#pwOld').value=$('#pwNew').value='';$('#setType').textContent=`האירוע הזה מוגדר כ„${typeName()}”. בהתאמה אישית משנים צדדים, קירבה, צבע ושיוכים.`;$('#sWipe').textContent='מחיקת כל המוזמנים והשולחנות';$('#sWipe').dataset.armed='';
-  $('#setMode').textContent=C.mode==='cloud'?'הנתונים נשמרים בחשבון ומסתנכרנים בין כל המכשירים והשותפים.':'הנתונים נשמרים בדפדפן הזה בלבד. כדאי לשמור גיבוי מדי פעם.';$('#dSet').showModal()}
+  $('#setMode').textContent=C.mode==='cloud'?'הנתונים נשמרים בחשבון ומסתנכרנים בין כל המכשירים והשותפים.':(C.onServer?'הכניסה עם קוד למייל עוד לא הופעלה ב-Cloudflare, ולכן ':'')+'הנתונים נשמרים בדפדפן הזה בלבד. כדאי לשמור גיבוי מדי פעם.';$('#dSet').showModal()}
 $('#sCustom').addEventListener('click',()=>{$('#dSet').close();openCustom()});$('#sNewType').addEventListener('click',()=>{$('#dSet').close();openWizard(C.mode==='cloud'?'new':'replace')});
 $('#sClose').addEventListener('click',()=>$('#dSet').close());
 $('#sWipe').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='ללחוץ שוב — הכל יימחק';return}$('#dSet').close();wipe()});
@@ -1112,8 +1112,9 @@ async function openEvent(id){
 async function initCloud(){
   let me,hl=null;
   try{const r=await fetch('/api/health',{cache:'no-store'});if(r.ok){hl=await r.json();if(hl.app!=='seating')hl=null}}catch(e){}
+  if(hl&&hl.login==='none'){C.onServer=true;hl=null}
   if(hl){C.login=hl.login;
-    for(;;){try{me=await api('/me');break}catch(e){if(e.auth&&hl.login==='password'){await showLogin();continue}hl=null;toast('אין חיבור לשרת. עובדים מקומית בינתיים.');break}}}
+    for(;;){try{me=await api('/me');break}catch(e){if(e.auth&&hl.login==='password'){await showLogin();continue}hl=null;if(!e.auth)toast('אין חיבור לשרת. עובדים מקומית בינתיים.');break}}}
   if(!hl)try{throw 0}catch(e){C.mode='local';C.setup=!!(e.body&&e.body.setup);C.dev=/claude|localhost|127\.0\.0\.1/.test(location.hostname)||ls('seating.devlocal')==='1';C.as=ls('seating.as')||'dev';return}
   C.mode='cloud';C.email=me.email;C.dev=!!me.dev;C.as=C.dev?(ls('seating.as')||'dev'):'client';
   try{
