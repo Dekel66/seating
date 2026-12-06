@@ -465,6 +465,14 @@ dialog h2{padding-inline-end:52px}
   <div class="btns"><button id="snSkip">לא עכשיו</button></div>
 </div></dialog>
 
+<dialog id="dDevIn"><form method="dialog" id="fDevIn">
+  <h2>כניסת מפתח</h2>
+  <p class="hint">עד שהכניסה עם מייל תופעל ב-Cloudflare, אפשר לפתוח את כלי המפתח במכשיר הזה עם המייל של המפתח.</p>
+  <label>המייל שלך<input id="devMail" type="email" inputmode="email" autocomplete="email"></label>
+  <p class="warn" id="devErr" hidden>המייל הזה לא מוגדר כמפתח.</p>
+  <div class="btns"><button class="pri" value="ok">כניסה</button></div>
+</form></dialog>
+
 <dialog id="dType"><div class="dlg">
   <div id="wz1" style="display:grid;gap:14px">
     <div><h2>איזה אירוע יש לך?</h2><p class="hint">לפי זה נתאים את הצדדים, השיוכים, האזורים באולם והצבע. אפשר לשנות הכל אחר כך.</p></div>
@@ -507,7 +515,7 @@ dialog h2{padding-inline-end:52px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='3.0';
+const KEY='seating.v1',APP_VERSION='3.1',DEV_HASH='4a419c84582641c2a9466bf4c056f345bb193754949fb7a69f73d790f6b5df35';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1070,7 +1078,7 @@ async function openEvent(id){
 }
 async function initCloud(){
   let me;
-  try{me=await api('/me')}catch(e){C.mode='local';C.setup=!!(e.body&&e.body.setup);C.dev=/claude|localhost|127\.0\.0\.1/.test(location.hostname)||new URLSearchParams(location.search).has('dev');C.as=ls('seating.as')||'dev';return}
+  try{me=await api('/me')}catch(e){C.mode='local';C.setup=!!(e.body&&e.body.setup);C.dev=/claude|localhost|127\.0\.0\.1/.test(location.hostname)||ls('seating.devlocal')==='1';C.as=ls('seating.as')||'dev';return}
   C.mode='cloud';C.email=me.email;C.dev=!!me.dev;C.as=C.dev?(ls('seating.as')||'dev'):'client';
   try{
     await refreshEvents();
@@ -1437,6 +1445,16 @@ $('#snSkip').addEventListener('click',()=>{if($('#snNo').checked)commit(()=>S.se
 }
 $('#bMove').addEventListener('click',e=>{ui.move=!ui.move;e.currentTarget.setAttribute('aria-pressed',ui.move);document.body.classList.toggle('moving',ui.move);if(ui.move)toast('מצב הזזה: גוררים שולחנות ואזורים באצבע. לחיצה נוספת מחזירה לגלילה רגילה.',4200)});
 
+/* ---------- כניסת מפתח מקומית (5 הקשות על מספר הגרסה) ---------- */
+let verTaps=[];
+$('#ver').addEventListener('click',()=>{const t=Date.now();verTaps=verTaps.filter(x=>t-x<2500);verTaps.push(t);
+  if(verTaps.length>=5){verTaps=[];if(C.mode==='cloud')return toast(C.dev?'את/ה כבר מחובר/ת כמפתח':'במצב חשבונות, כלי המפתח נפתחים לפי המייל שאיתו התחברת');
+    if(C.dev){ls('seating.devlocal','0');C.dev=false;render();return toast('כלי המפתח הוסתרו במכשיר הזה')}
+    $('#devMail').value='';$('#devErr').hidden=true;$('#dDevIn').showModal()}});
+$('#fDevIn').addEventListener('submit',async e=>{if(e.submitter?.value!=='ok')return;e.preventDefault();
+  const v=$('#devMail').value.trim().toLowerCase(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(h!==DEV_HASH){$('#devErr').hidden=false;return}
+  ls('seating.devlocal','1');C.dev=true;C.as='dev';ls('seating.as','dev');$('#dDevIn').close();render();toast('כלי המפתח פתוחים במכשיר הזה')});
 /* ---------- הפעלה ---------- */
 $$('dialog').forEach(d=>{const b=document.createElement('button');b.type='button';b.className='x';b.setAttribute('aria-label','סגירה');b.innerHTML=XSVG;b.addEventListener('click',()=>d.close());d.prepend(b)});
 render();setTab(matchMedia('(max-width:900px)').matches?'guests':'hall');
