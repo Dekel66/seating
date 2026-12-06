@@ -41,14 +41,19 @@ input,select,textarea{background:var(--paper);border:1px solid var(--line);borde
 <div id="login" hidden>
   <form class="card" id="fLogin" novalidate>
     <div class="lhead"><img src="icon.svg" alt="" width="76" height="76"><h1>סידורי הושבה</h1><p>מוזמנים, שולחנות, מתנות והזמנות. הכל במקום אחד.</p></div>
-    <div class="seg" id="lSeg"><button type="button" data-m="login">כניסה</button><button type="button" data-m="register">הרשמה</button></div>
-    <label id="lNameL" hidden>השם שלך<input id="lName" autocomplete="name"></label>
-    <label>מייל<input id="lEmail" type="email" inputmode="email" autocomplete="email" required dir="ltr" style="text-align:right"></label>
-    <label>סיסמה<span class="pw"><input id="lPass" type="password" autocomplete="current-password" required minlength="6"><button type="button" id="lShow">הצגה</button></span></label>
+    <div id="lStep1" style="display:grid;gap:14px">
+      <label>המייל שלך<input id="lEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right" placeholder="name@gmail.com"></label>
+      <p class="hint" style="margin:0">נשלח אליך קוד של 6 ספרות. בלי סיסמה ובלי הרשמה.</p>
+    </div>
+    <div id="lStep2" style="display:grid;gap:12px" hidden>
+      <p style="margin:0;text-align:center">שלחנו קוד אל <b id="lTo" dir="ltr"></b></p>
+      <input id="lCode" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="הקוד מהמייל">
+      <div class="row" style="justify-content:space-between"><button type="button" class="lnk" id="lResend">שליחה מחדש</button><button type="button" class="lnk" id="lBack">מייל אחר</button></div>
+    </div>
     <label class="chk" style="color:var(--ink);display:flex"><input type="checkbox" id="lRemember" checked> לזכור אותי במכשיר הזה</label>
     <p class="warn" id="lErr" hidden></p>
-    <button class="pri go" id="lGo">כניסה</button>
-    <p class="foot" id="lFoot">מי ששיתפו איתו אירוע נרשם עם אותו מייל, והאירוע מחכה לו.</p>
+    <button class="pri go" id="lGo">שליחת קוד</button>
+    <p class="foot">מי ששיתפו איתו אירוע נכנס עם אותו מייל, והאירוע מחכה לו.</p>
   </form>
 </div>
 
@@ -361,6 +366,7 @@ dialog h2{padding-inline-end:52px}
 #login h1{margin:4px 0 0;font:400 38px/1.05 var(--d)}#login .lhead p{margin:0;color:var(--mute);font-size:14.5px}
 #login .seg{justify-self:stretch;display:grid;grid-template-columns:1fr 1fr}
 #login label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.otp{text-align:center;font:700 32px/1 ui-monospace,Menlo,monospace;letter-spacing:12px;min-height:62px;direction:ltr}
 .pw{position:relative}.pw input{padding-inline-end:70px}.pw button{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);min-height:34px;padding:2px 10px;font-size:13px;background:transparent;border:0;color:var(--wine)}
 #login .go{min-height:50px;font-size:17px}
 #login .foot{font-size:13px;color:var(--mute);text-align:center;margin:0}
@@ -545,7 +551,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='3.3',DEV_HASH='4a419c84582641c2a9466bf4c056f345bb193754949fb7a69f73d790f6b5df35';
+const KEY='seating.v1',APP_VERSION='3.4',DEV_HASH='4a419c84582641c2a9466bf4c056f345bb193754949fb7a69f73d790f6b5df35';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1038,7 +1044,7 @@ async function exportXL(){
 }
 
 /* ---------- הגדרות וגיבוי ---------- */
-function openSet(){$('#pwBox').hidden=!(C.mode==='cloud'&&C.login==='password');$('#pwOld').value=$('#pwNew').value='';$('#setType').textContent=`האירוע הזה מוגדר כ„${typeName()}”. בהתאמה אישית משנים צדדים, קירבה, צבע ושיוכים.`;$('#sWipe').textContent='מחיקת כל המוזמנים והשולחנות';$('#sWipe').dataset.armed='';
+function openSet(){$('#pwBox').hidden=true;$('#pwOld').value=$('#pwNew').value='';$('#setType').textContent=`האירוע הזה מוגדר כ„${typeName()}”. בהתאמה אישית משנים צדדים, קירבה, צבע ושיוכים.`;$('#sWipe').textContent='מחיקת כל המוזמנים והשולחנות';$('#sWipe').dataset.armed='';
   $('#setMode').textContent=C.mode==='cloud'?'הנתונים נשמרים בחשבון ומסתנכרנים בין כל המכשירים והשותפים.':(C.onServer?'הכניסה עם קוד למייל עוד לא הופעלה ב-Cloudflare, ולכן ':'')+'הנתונים נשמרים בדפדפן הזה בלבד. כדאי לשמור גיבוי מדי פעם.';$('#dSet').showModal()}
 $('#sCustom').addEventListener('click',()=>{$('#dSet').close();openCustom()});$('#sNewType').addEventListener('click',()=>{$('#dSet').close();openWizard(C.mode==='cloud'?'new':'replace')});
 $('#sClose').addEventListener('click',()=>$('#dSet').close());
@@ -1080,7 +1086,7 @@ async function push(){
   }catch(e){
     C.labels.unshift(...changes);
     if(e.status===409&&e.body&&e.body.state){S=fix(merge(JSON.parse(C.base),S,e.body.state));C.ver=e.body.version;C.base=JSON.stringify(e.body.state);C.meta=e.body.meta||C.meta;hist=[];fut=[];saveLocal();render();again=60}
-    else{setSync(e.auth?'auth':'off');again=e.auth?0:6000;if(e.auth&&C.login==='password')relogin()}
+    else{setSync(e.auth?'auth':'off');again=e.auth?0:6000;if(e.auth&&C.login==='code')relogin()}
   }finally{C.busy=false}
   if(again)pushSoon(again);
 }
@@ -1114,7 +1120,7 @@ async function initCloud(){
   try{const r=await fetch('/api/health',{cache:'no-store'});if(r.ok){hl=await r.json();if(hl.app!=='seating')hl=null}}catch(e){}
   if(hl&&hl.login==='none'){C.onServer=true;hl=null}
   if(hl){C.login=hl.login;
-    for(;;){try{me=await api('/me');break}catch(e){if(e.auth&&hl.login==='password'){await showLogin();continue}hl=null;if(!e.auth)toast('אין חיבור לשרת. עובדים מקומית בינתיים.');break}}}
+    for(;;){try{me=await api('/me');break}catch(e){if(e.auth&&hl.login==='code'){await showLogin();continue}hl=null;if(!e.auth)toast('אין חיבור לשרת. עובדים מקומית בינתיים.');break}}}
   if(!hl)try{throw 0}catch(e){C.mode='local';C.setup=!!(e.body&&e.body.setup);C.dev=/claude|localhost|127\.0\.0\.1/.test(location.hostname)||ls('seating.devlocal')==='1';C.as=ls('seating.as')||'dev';return}
   C.mode='cloud';C.email=me.email;C.dev=!!me.dev;C.as=C.dev?(ls('seating.as')||'dev'):'client';
   try{
@@ -1179,7 +1185,7 @@ async function renderDev(){
   $('#dvEvents').innerHTML=`<p class="devnote">${d.events.length} אירועים, ${d.users} משתמשים</p><table class="t"><thead><tr><th>אירוע</th><th>בעלים</th><th>שותפים</th><th>נפשות</th><th>שולחנות</th><th>עדכון אחרון</th><th>גודל</th><th></th></tr></thead><tbody>${
     d.events.map(e=>`<tr><td>${esc(e.name||'ללא שם')}</td><td>${esc(e.owner)}</td><td>${esc(e.members.join(', ')||'—')}</td><td class="n">${e.people}</td><td class="n">${e.tables}</td><td>${esc(ago(e.updated))} <small>${esc(short(e.updatedBy))}</small></td><td class="n">${(e.bytes/1024).toFixed(1)} KB</td><td>${e.id===C.id?'פתוח':`<button data-dvopen="${esc(e.id)}">פתיחה</button>`}</td></tr>`).join('')}</tbody></table>`;
   $('#dvLog').innerHTML=d.log.map(feedItem).join('')||'<li class="devnote">אין פעילות עדיין.</li>';
-  if(d.accounts)$('#dvEvents').insertAdjacentHTML('beforeend',`<h3 style="margin:18px 0 6px;font:400 22px var(--d)">משתמשים רשומים (${d.accounts.length})</h3><table class="t"><thead><tr><th>מייל</th><th>שם</th><th>נרשם</th><th>כניסה אחרונה</th><th></th></tr></thead><tbody>${d.accounts.map(u=>`<tr><td>${esc(u.email)}</td><td>${esc(u.name||'')}</td><td>${esc(ago(u.created))}</td><td>${esc(ago(u.lastLogin))}</td><td><button data-reset="${esc(u.email)}">איפוס סיסמה</button></td></tr>`).join('')}</tbody></table>`);
+  if(d.accounts)$('#dvEvents').insertAdjacentHTML('beforeend',`<h3 style="margin:18px 0 6px;font:400 22px var(--d)">משתמשים רשומים (${d.accounts.length})</h3><table class="t"><thead><tr><th>מייל</th><th>שם</th><th>נרשם</th><th>כניסה אחרונה</th><th></th></tr></thead><tbody>${d.accounts.map(u=>`<tr><td>${esc(u.email)}</td><td>${esc(u.name||'')}</td><td>${esc(ago(u.created))}</td><td>${esc(ago(u.lastLogin))}</td><td></td></tr>`).join('')}</tbody></table>`);
 }
 $('#dvEvents').addEventListener('click',async e=>{const id=e.target.dataset.dvopen;if(id){await openEvent(id);dvAt=0;renderDev();toast('האירוע נפתח. השינויים שלך יירשמו ביומן.')}});
 $('#asSeg').addEventListener('click',e=>{const a=e.target.dataset.as;if(!a)return;setAs(a)});
@@ -1484,26 +1490,36 @@ $('#snSkip').addEventListener('click',()=>{if($('#snNo').checked)commit(()=>S.se
 $('#bMove').addEventListener('click',e=>{ui.move=!ui.move;e.currentTarget.setAttribute('aria-pressed',ui.move);document.body.classList.toggle('moving',ui.move);if(ui.move)toast('מצב הזזה: גוררים שולחנות ואזורים באצבע. לחיצה נוספת מחזירה לגלילה רגילה.',4200)});
 
 /* ---------- מסך כניסה עם מייל (נשמר במכשיר) ---------- */
-let lmode='login',loginRes=null;
-function setLMode(m){lmode=m;$$('#lSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('#lNameL').hidden=m!=='register';$('#lGo').textContent=m==='login'?'כניסה':'הרשמה';$('#lPass').autocomplete=m==='login'?'current-password':'new-password';$('#lErr').hidden=true}
-function showLogin(){return new Promise(res=>{loginRes=res;const last=ls('seating.lastEmail');$('#lEmail').value=last||'';$('#lPass').value='';setLMode(last?'login':'register');$('#login').hidden=false;document.body.classList.add('locked');setTimeout(()=>(last?$('#lPass'):$('#lEmail')).focus(),50)})}
+let loginRes=null,lStep=1,lTimer=null;
+function lShow(n){lStep=n;$('#lStep1').hidden=n!==1;$('#lStep2').hidden=n!==2;$('#lGo').textContent=n===1?'שליחת קוד':'כניסה';$('#lErr').hidden=true;setTimeout(()=>(n===1?$('#lEmail'):$('#lCode')).focus(),60)}
+function showLogin(){return new Promise(res=>{loginRes=res;$('#lEmail').value=ls('seating.lastEmail')||'';$('#lCode').value='';lShow(1);$('#login').hidden=false;document.body.classList.add('locked')})}
 async function relogin(){if(!$('#login').hidden)return;try{localStorage.removeItem(TK);sessionStorage.removeItem(TK)}catch(e){}await showLogin();location.reload()}
-$('#lSeg').addEventListener('click',e=>{const m=e.target.dataset.m;if(m)setLMode(m)});
-$('#lShow').addEventListener('click',()=>{const i=$('#lPass');i.type=i.type==='password'?'text':'password';$('#lShow').textContent=i.type==='password'?'הצגה':'הסתרה'});
-$('#fLogin').addEventListener('submit',async e=>{
-  e.preventDefault();const err=m=>{$('#lErr').textContent=m;$('#lErr').hidden=false};
-  const body={email:$('#lEmail').value.trim(),password:$('#lPass').value,name:$('#lName').value.trim(),remember:$('#lRemember').checked};
-  if(!body.email||!body.password)return err('צריך מייל וסיסמה');if(lmode==='register'&&body.password.length<6)return err('סיסמה של 6 תווים לפחות');
+const lErr=m=>{$('#lErr').textContent=m;$('#lErr').hidden=false};
+async function sendCode(){
+  const email=$('#lEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return lErr('כתובת המייל לא תקינה');
   $('#lGo').disabled=true;
-  try{const j=await api('/auth/'+lmode,{method:'POST',body});
-    try{(body.remember?localStorage:sessionStorage).setItem(TK,j.token);(body.remember?sessionStorage:localStorage).removeItem(TK)}catch(x){}
-    ls('seating.lastEmail',j.email);$('#login').hidden=true;document.body.classList.remove('locked');loginRes&&loginRes();loginRes=null;
-  }catch(x){const b=x.body||{};err(b.msg||(x.net?'אין חיבור לאינטרנט':'משהו השתבש, נסו שוב'));if(b.error==='exists')setLMode('login');else if(b.error==='bad'&&/לא רשום/.test(b.msg||''))setLMode('register')}
+  try{await api('/auth/send',{method:'POST',body:{email}});$('#lTo').textContent=email;lShow(2);
+    let t=45;$('#lResend').disabled=true;clearInterval(lTimer);lTimer=setInterval(()=>{t--;$('#lResend').textContent=t>0?`שליחה מחדש (${t})`:'שליחה מחדש';if(t<=0){$('#lResend').disabled=false;clearInterval(lTimer)}},1000)}
+  catch(x){lErr((x.body&&x.body.msg)||(x.net?'אין חיבור לאינטרנט':'השליחה לא הצליחה, נסו שוב'))}
   finally{$('#lGo').disabled=false}
-});
+}
+async function verifyCode(){
+  const email=$('#lTo').textContent,code=$('#lCode').value.replace(/\D/g,''),remember=$('#lRemember').checked;
+  if(code.length!==6)return lErr('הקוד הוא 6 ספרות');
+  $('#lGo').disabled=true;
+  try{const j=await api('/auth/verify',{method:'POST',body:{email,code,remember}});
+    try{(remember?localStorage:sessionStorage).setItem(TK,j.token);(remember?sessionStorage:localStorage).removeItem(TK)}catch(e){}
+    ls('seating.lastEmail',j.email);$('#login').hidden=true;document.body.classList.remove('locked');loginRes&&loginRes();loginRes=null}
+  catch(x){const b=x.body||{};lErr(b.msg||'הכניסה לא הצליחה');if(b.error==='expired'||b.error==='tries')lShow(1)}
+  finally{$('#lGo').disabled=false}
+}
+$('#fLogin').addEventListener('submit',e=>{e.preventDefault();lStep===1?sendCode():verifyCode()});
+$('#lCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);if(e.target.value.length===6)verifyCode()});
+$('#lResend').addEventListener('click',()=>{$('#lEmail').value=$('#lTo').textContent;sendCode()});
+$('#lBack').addEventListener('click',()=>lShow(1));
 document.addEventListener('click',async e=>{if(e.target.id!=='bLogout')return;try{await api('/auth/logout',{method:'POST'})}catch(x){}
   try{localStorage.removeItem(TK);sessionStorage.removeItem(TK);Object.keys(localStorage).filter(k=>k.startsWith(KEY+'.')).forEach(k=>localStorage.removeItem(k))}catch(x){}location.reload()});
-$('#pwSave').addEventListener('click',async()=>{try{await api('/password',{method:'POST',body:{old:$('#pwOld').value,password:$('#pwNew').value}});toast('הסיסמה עודכנה');$('#pwOld').value=$('#pwNew').value=''}catch(x){toast(x.status===403?'הסיסמה הנוכחית שגויה':x.status===400?'סיסמה חדשה של 6 תווים לפחות':'העדכון לא הצליח')}});
+(()=>{})||$('#pwSave').addEventListener('click',async()=>{try{await api('/password',{method:'POST',body:{old:$('#pwOld').value,password:$('#pwNew').value}});toast('הסיסמה עודכנה');$('#pwOld').value=$('#pwNew').value=''}catch(x){toast(x.status===403?'הסיסמה הנוכחית שגויה':x.status===400?'סיסמה חדשה של 6 תווים לפחות':'העדכון לא הצליח')}});
 $('#dvEvents').addEventListener('click',async e=>{const em=e.target.dataset.reset;if(!em)return;try{const j=await api('/admin/reset',{method:'POST',body:{email:em}});e.target.replaceWith(Object.assign(document.createElement('b'),{textContent:'סיסמה זמנית: '+j.temp}))}catch(x){toast('האיפוס לא הצליח')}});
 /* ---------- כניסת מפתח מקומית (5 הקשות על מספר הגרסה) ---------- */
 let verTaps=[];
