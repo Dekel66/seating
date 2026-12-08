@@ -19,6 +19,7 @@ export default {
       return json({ ok: true, app: 'seating', login: email ? 'access' : (await (await store().fetch(new Request('https://internal/__mailok'))).json()).ok ? 'code' : 'none' });
     }
     if (p.startsWith('/i/')) return store().fetch(new Request(request.url, { method: 'GET' }));
+    if (p.startsWith('/r/')) return store().fetch(new Request(request.url, { method: request.method, headers: { 'content-type': 'application/json' }, body: request.method === 'POST' ? await request.text() : undefined }));
     if (p.startsWith('/api/')) {
       // אף אחד לא יכול לזייף זהות: הכותרת נמחקת ונקבעת רק אחרי אימות של Cloudflare Access
       const h = new Headers(request.headers);
