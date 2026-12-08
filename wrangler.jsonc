@@ -6,7 +6,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/i/*", "/r/*", "/version.json"]
+    "run_worker_first": ["/api/*", "/i/*", "/r/*", "/m", "/m/*", "/version.json"]
   },
   // מסד הנתונים (נוצר לבד בפריסה הראשונה)
   "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
