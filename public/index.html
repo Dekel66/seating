@@ -353,6 +353,12 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
     <div class="rcol">
       <p class="warn" id="detWarn" hidden><span></span> <button id="bDet2">השלמת פרטים</button></p>
       <div class="dcard"><h3>נוכחות באירוע</h3><div id="attBox"></div></div>
+      <div class="dcard"><h3>דף אישור ההגעה של האורחים</h3>
+        <p class="hint" style="margin-top:0">האורח רואה תמונה, שם האירוע, תאריך, שעה, מקום עם ניווט בוויז, וכמה מגיעים כולל בקשות מנה (צמחוני, טבעוני…).</p>
+        <div id="covBox"></div>
+        <div class="row" style="margin-top:8px"><button id="bGenLink">העתקת קישור כללי לאישור הגעה</button><a id="aPrev" target="_blank" rel="noopener">איך האורח רואה את הדף</a></div>
+        <p class="hint">הקישור הכללי מתאים לקבוצות וואטסאפ: האורח כותב שם וטלפון, ואם הוא כבר ברשימה התשובה נרשמת אצלו. מי שלא ברשימה נוסף לבד לקבוצה „נרשמו דרך הקישור”.</p>
+        <p class="hint" id="mealSum"></p></div>
       <div class="dcard"><h3>ההזמנה</h3><div id="waFile"></div><button id="bDet">פרטי האירוע (שמות, תאריך, שעה, מקום)</button></div>
       <div class="dcard"><h3>הודעות בוואטסאפ</h3>
         <div class="chips" id="rvKind"></div>
@@ -689,7 +695,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='5.4';
+const KEY='seating.v1',APP_VERSION='5.5';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1184,7 +1190,7 @@ async function exportXL(){
   if(un.length){band(w1,`לא הושבו עדיין (${sum(un,g=>+g.count||1)} נפשות)`,C1.length,'FFFDE2D6');un.forEach((g,i)=>put(w1,['',g.name,+g.count||1,sideName(g.side),g.group,cl(g.close),g.phone,g.note],{fill:i%2?ALT:null,center:[1,3]}))}
   fit(w1,{8:45});
   const C2=['שם המוזמן','נפשות','אישור הגעה','מגיעים','נכחו','צד','שיוך / קבוצה','קירבה','שולחן','טלפון','הערות'],w2=mk('רשימת מוזמנים',C2);
-  sorted(S.guests).forEach(g=>{const t=tById(g.table),r=g.rsvp&&g.rsvp.s;put(w2,[g.name,+g.count||1,r?RSL[r]:(g.sent?'טרם ענה':'לא נשלח'),r==='yes'?eff(g):r==='no'?0:'',g.arr?g.arr.n:'',sideName(g.side),g.group,cl(g.close),t?t.num:'לא הושב',g.phone,[g.note,g.rsvp&&g.rsvp.note].filter(Boolean).join(' | ')],{fill:SIDEC[g.side],center:[2,3,4,5,9]})});
+  sorted(S.guests).forEach(g=>{const t=tById(g.table),r=g.rsvp&&g.rsvp.s;put(w2,[g.name,+g.count||1,r?RSL[r]:(g.sent?'טרם ענה':'לא נשלח'),r==='yes'?eff(g):r==='no'?0:'',g.arr?g.arr.n:'',sideName(g.side),g.group,cl(g.close),t?t.num:'לא הושב',g.phone,[g.note,g.rsvp&&g.rsvp.note,g.rsvp&&g.rsvp.s==='yes'?mealsTxt(g.rsvp.meals):''].filter(Boolean).join(' | ')],{fill:SIDEC[g.side],center:[2,3,4,5,9]})});
   put(w2,['סה"כ',sum(S.guests,g=>+g.count||1),'',sum(S.guests.filter(g=>g.rsvp&&g.rsvp.s==='yes'),eff),sum(S.guests.filter(g=>g.arr),g=>g.arr.n)||'','','','','','',''],{bold:true,fill:BAND,center:[2,4,5]});
   w2.autoFilter={from:{row:2,column:1},to:{row:2+S.guests.length,column:C2.length}};fit(w2,{11:45});
   const C3=['שולחן','שם השולחן','כיסאות','תפוסים','פנויים','צדדים','קבוצות בשולחן'],w3=mk('סיכום שולחנות',C3);
@@ -1347,11 +1353,16 @@ async function renderDev(){
   if(!dvData||Date.now()-dvAt>15000){try{dvData=await api('/admin/overview');dvAt=Date.now()}catch(e){$('#dvEvents').innerHTML='<p class="devnote">לא הצלחתי לטעון את הנתונים מהשרת.</p>';return}}
   const d=dvData;
   $('#dvEvents').innerHTML=`<p class="devnote">${d.events.length} אירועים, ${d.users} משתמשים</p><table class="t"><thead><tr><th>אירוע</th><th>בעלים</th><th>שותפים</th><th>נפשות</th><th>שולחנות</th><th>עדכון אחרון</th><th>גודל</th><th></th></tr></thead><tbody>${
-    d.events.map(e=>`<tr><td>${esc(e.name||'ללא שם')}</td><td>${esc(e.owner)}</td><td>${esc(e.members.join(', ')||'—')}</td><td class="n">${e.people}</td><td class="n">${e.tables}</td><td>${esc(ago(e.updated))} <small>${esc(short(e.updatedBy))}</small></td><td class="n">${(e.bytes/1024).toFixed(1)} KB</td><td>${e.id===C.id?'פתוח':`<button data-dvopen="${esc(e.id)}">פתיחה</button>`}</td></tr>`).join('')}</tbody></table>`;
+    d.events.map(e=>`<tr><td>${esc(e.name||'ללא שם')}</td><td>${esc(e.owner)}</td><td>${esc(e.members.join(', ')||'—')}</td><td class="n">${e.people}</td><td class="n">${e.tables}</td><td>${esc(ago(e.updated))} <small>${esc(short(e.updatedBy))}</small></td><td class="n">${(e.bytes/1024).toFixed(1)} KB</td><td>${e.id===C.id?'פתוח':`<button data-dvopen="${esc(e.id)}">פתיחה</button>`} <button data-dvmgr="${esc(e.id)}" data-nm="${esc(e.name||'')}">קישור מנהל אירוע</button></td></tr>`).join('')}</tbody></table>`;
   $('#dvLog').innerHTML=d.log.map(feedItem).join('')||'<li class="devnote">אין פעילות עדיין.</li>';
   if(d.accounts)$('#dvEvents').insertAdjacentHTML('beforeend',`<h3 style="margin:18px 0 6px;font:400 22px var(--d)">משתמשים רשומים (${d.accounts.length})</h3><table class="t"><thead><tr><th>מייל</th><th>שם</th><th>נרשם</th><th>כניסה אחרונה</th><th></th></tr></thead><tbody>${d.accounts.map(u=>`<tr><td>${esc(u.email)}</td><td>${esc(u.name||'')}</td><td>${esc(ago(u.created))}</td><td>${esc(ago(u.lastLogin))}</td><td></td></tr>`).join('')}</tbody></table>`);
 }
-$('#dvEvents').addEventListener('click',async e=>{const id=e.target.dataset.dvopen;if(id){await openEvent(id);dvAt=0;renderDev();toast('האירוע נפתח. השינויים שלך יירשמו ביומן.')}});
+$('#dvEvents').addEventListener('click',async e=>{const mg=e.target.dataset.dvmgr;if(mg){
+    // קישור מנהל אירוע נפרד לכל לקוח: נוצר פעם אחת לכל אירוע ונשמר
+    try{let L=await api(`/events/${mg}/managers`),m=L.find(x=>x.name==='מנהל האירוע');if(!m){await api(`/events/${mg}/managers`,{method:'POST',body:{name:'מנהל האירוע',link:true}});L=await api(`/events/${mg}/managers`);m=L.find(x=>x.name==='מנהל האירוע')}
+      const u=`${location.origin}/m/${m.token}`;try{await navigator.clipboard.writeText(u);toast(`הקישור של מנהל האירוע „${e.target.dataset.nm}” הועתק`,4000)}catch(x){toast(u,8000)}
+      e.target.insertAdjacentHTML('afterend',` <a class="wbtn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('קישור מנהל האירוע ('+e.target.dataset.nm+'), לא להעביר הלאה:\n'+u)}">שליחה בוואטסאפ</a>`)}catch(x){toast('לא הצלחתי ליצור קישור למנהל האירוע')}return}
+  const id=e.target.dataset.dvopen;if(id){await openEvent(id);dvAt=0;renderDev();toast('האירוע נפתח. השינויים שלך יירשמו ביומן.')}});
 $('#asSeg').addEventListener('click',e=>{const a=e.target.dataset.as;if(!a)return;setAs(a)});
 function setAs(a){C.as=a;ls('seating.as',a);if(a==='client'&&document.body.dataset.view==='dev'){setView('plan');setTab(matchMedia('(max-width:900px)').matches?'guests':'hall')}render()}
 $('#bDevPanel').addEventListener('click',()=>{if(document.body.dataset.view==='dev'){setTab(matchMedia('(max-width:900px)').matches?'guests':'hall')}else setView('dev');renderTop()});
@@ -1765,10 +1776,10 @@ function renderRsvp(){
   $('#rvNext').textContent=`${kl} לבא בתור (${nx})`;$('#rvNext').disabled=!nx;$('#rvAll').textContent=`שליחת ${kl} עכשיו לכולם (${nx})`;$('#rvAll').disabled=!nx;
   $('#rvList').innerHTML=list.map(g=>{const s=rst(g),r=g.rsvp||{},sentK=g[KF[rv.kind]];
     const act=!hasPhone(g)?'<span class="hint">אין טלפון</span>':eligible(rv.kind,g)?`<a class="wbtn${rv.kind==='rem'?' rem':''}" target="_blank" rel="noopener" href="${esc(waTo(g,msgOf(rv.kind,g)))}" data-wa="${rv.kind}" data-id="${g.id}">${kl}</a>`:sentK?(devUI()?`<a class="wbtn${rv.kind==='rem'?' rem':''}" target="_blank" rel="noopener" href="${esc(waTo(g,msgOf(rv.kind,g)))}" data-wa="${rv.kind}" data-id="${g.id}">${kl} שוב</a>`:`<span class="rsent">${kl} נשלח/ה</span>`):'';
-    return `<div class="rvr s-${g.side} st-${s}"><div class="rvn"><b>${esc(g.name)}${g.arr?` <span class="rb in">נכח ${g.arr.n}</span>`:''}</b><small>${esc([g.group,g.phone,g.sent?`הזמנה ${ago(g.sent)}`:'',g.rem?`תזכורת ${ago(g.rem)}`:'',r.via==='link'&&r.t?`ענה בקישור ${ago(r.t)}`:''].filter(Boolean).join(' | '))}</small>${r.note?`<small class="rnote">${esc(r.note)}</small>`:''}</div>
+    return `<div class="rvr s-${g.side} st-${s}"><div class="rvn"><b>${esc(g.name)}${g.arr?` <span class="rb in">נכח ${g.arr.n}</span>`:''}</b><small>${esc([g.group,g.phone,g.sent?`הזמנה ${ago(g.sent)}`:'',g.rem?`תזכורת ${ago(g.rem)}`:'',r.via==='link'&&r.t?`ענה בקישור ${ago(r.t)}`:'',r.s==='yes'?mealsTxt(r.meals):''].filter(Boolean).join(' | '))}</small>${r.note?`<small class="rnote">${esc(r.note)}</small>`:''}</div>
     <div class="rvc"><select data-rs="${g.id}" aria-label="סטטוס">${opt('','טרם ענה',!r.s)}${['yes','maybe','no'].map(k=>opt(k,RSL[k],r.s===k)).join('')}</select>${r.s==='yes'?`<input class="rn" type="number" min="1" max="60" inputmode="numeric" data-rn="${g.id}" value="${eff(g)}" aria-label="כמה מגיעים">`:`<span class="rinv">${+g.count||1} הוזמנו</span>`}</div>
     <div class="rva">${act}${canFiles&&hasPhone(g)&&rv.kind==='inv'?`<button data-share="${g.id}">עם הקובץ</button>`:''}</div></div>`}).join('')||'<div class="empty">אין מוזמנים בסינון הזה.</div>';
-  renderInvBox();
+  renderInvBox();renderCover();
 }
 const KLOG={inv:'הזמנה',rem:'תזכורת',day:'הודעת יום לפני',thx:'הודעת תודה'};
 function markSent(id,kind){const g=gById(id);if(!g)return;commit(()=>{g[KF[kind]]=g[KF[kind]]&&!devUI()?g[KF[kind]]:Date.now()},`שלח/ה ${KLOG[kind]} ל${g.name}`,{layout:false})}
@@ -1830,6 +1841,29 @@ function offerSend(g){
 $('#snWa').addEventListener('click',()=>{const id=$('#snWa').dataset.id;setTimeout(()=>{markSent(id,'inv');$('#dSend').close()},300)});
 $('#snFile').addEventListener('click',async e=>{await shareFile(e.currentTarget.dataset.id);$('#dSend').close()});
 $('#snSkip').addEventListener('click',()=>{if($('#snNo').checked)commit(()=>S.settings.waAsk=false,'',{layout:false});$('#dSend').close()});
+
+/* ---------- תמונה לדף אישור ההגעה, קישור כללי וסיכום מנות ---------- */
+const MEALN={veg:'צמחוני',vegan:'טבעוני',gf:'ללא גלוטן',kids:'מנת ילדים'};
+const mealsTxt=m=>m?Object.entries(m).filter(([,v])=>v).map(([k,v])=>`${MEALN[k]||k} ${v}`).join(', '):'';
+let covURL=null,covFor='';
+async function renderCover(){
+  const on=cloudOn(),c=S.event.cover;$('#bGenLink').disabled=!on||!S.event.pub;$('#aPrev').hidden=!on||!S.event.pub;if(on&&S.event.pub)$('#aPrev').href=`/r/${S.event.pub}`;
+  const tot={};for(const g of S.guests)if(g.rsvp?.s==='yes'&&g.rsvp.meals)for(const[k,v]of Object.entries(g.rsvp.meals))tot[k]=(tot[k]||0)+v;
+  $('#mealSum').textContent=Object.keys(tot).length?'בקשות מנה עד עכשיו: '+mealsTxt(tot)+'.':'';
+  if(!on){$('#covBox').innerHTML='<p class="hint">התמונה לדף אישור ההגעה עובדת בכתובת של האפליקציה ב-Cloudflare.</p>';return}
+  const key=C.id+':'+(c?.t||0);if(c&&covFor!==key){covFor=key;try{const r=await fetch(`/api/events/${C.id}/cover`,{headers:authH(),credentials:'same-origin'});covURL=r.ok?URL.createObjectURL(await r.blob()):null}catch(e){covURL=null}}
+  if(!c)covURL=null;
+  $('#covBox').innerHTML=c?`<div class="invf">${covURL?`<img src="${covURL}" alt="">`:''}<div><b>התמונה בראש הדף</b><small>מומלץ תמונה לאורך של החוגגים.</small><div class="row"><label class="upl">החלפה<input type="file" class="covup" accept="image/*" hidden></label><button id="covDel">הסרה</button></div></div></div>`
+    :`<label class="upl big">העלאת תמונה לראש הדף (לא חובה)<input type="file" class="covup" accept="image/*" hidden></label>`;
+}
+async function uploadCover(f){if(!f.type.startsWith('image/'))return toast('צריך תמונה');toast('מעלה את התמונה…');
+  try{const b=await shrink(f,1400);if(b.size>1.8e6)return toast('התמונה גדולה מדי');const r=await fetch(`/api/events/${C.id}/cover`,{method:'PUT',headers:{'content-type':b.type||'image/jpeg',...authH()},body:b,credentials:'same-origin'});if(!r.ok)throw 0;
+    covFor='';commit(()=>S.event.cover={t:Date.now()},'העלה/תה תמונה לדף אישור ההגעה',{layout:false});toast('התמונה נשמרה')}catch(e){toast('ההעלאה לא הצליחה, נסו שוב')}}
+$('#rsvpView').addEventListener('change',e=>{if(e.target.classList.contains('covup')&&e.target.files[0])uploadCover(e.target.files[0])});
+$('#rsvpView').addEventListener('click',async e=>{
+  if(e.target.id==='covDel'){try{await fetch(`/api/events/${C.id}/cover`,{method:'DELETE',headers:authH(),credentials:'same-origin'})}catch(x){}covFor='';commit(()=>delete S.event.cover,'הסיר/ה את התמונה מדף אישור ההגעה',{layout:false})}
+  if(e.target.id==='bGenLink'){const u=`${location.origin}/r/${S.event.pub}`;try{await navigator.clipboard.writeText(u);toast('הקישור הכללי הועתק')}catch(x){toast(u,6000)}}
+});
 
 /* ---------- מנהלי אירוע (הרשאה לפי טלפון או מייל) ---------- */
 let mgrs=[];
