@@ -260,6 +260,9 @@ i.yes{background:#1f9d55}i.maybe{background:#e0a21b}i.no{background:#c2410c}i.wa
 .st-yes .rvc select{border-color:#1f9d55;color:#1f9d55;font-weight:700}.st-no .rvc select{border-color:#c2410c;color:#c2410c}.st-maybe .rvc select{border-color:#e0a21b}
 .rva{display:flex;gap:6px}.rva button{min-height:38px;padding:4px 10px;font-size:13.5px}
 .wbtn.rem{background:#e0a21b}.wbtn.ghostw{background:transparent;color:#1f9d55;border:1px solid #1f9d55}
+.bkbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bkbar i{display:block;height:100%;background:#1f9d55;width:0;transition:width .3s}
+.bkp{margin:0;font-weight:700}.bkcard{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:14px}.bkcard b{font-size:20px}
+.wbtn.big{display:flex;justify-content:center;align-items:center;min-height:56px;font-size:18px;border-radius:14px}
 .rb.in{background:#2563eb22;color:#2563eb}
 .att{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.att>div{padding:10px 4px;border-radius:14px;background:light-dark(#0000000a,#ffffff10)}.att b{display:block;font-size:26px;font-weight:800}.att span{font-size:13px}.att .ok b{color:#1f9d55}.att .bad b{color:#c2410c}
 .attl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:10px;font-size:14px}.attl b{text-align:end}
@@ -356,7 +359,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
     <div class="rcol">
       <div class="gfbar"><input id="rvQ" type="search" placeholder="חיפוש לפי שם, טלפון או שיוך"><select id="rvSide"></select></div>
       <div class="chips" id="rvSt"></div>
-      <div class="row" style="margin:10px 0"><button class="pri" id="rvNext">הזמנה לבא בתור</button></div>
+      <div class="row" style="margin:10px 0"><button class="pri" id="rvAll">שליחה עכשיו לכולם</button><button id="rvNext">הזמנה לבא בתור</button></div>
       <div id="rvList"></div>
     </div>
   </div>
@@ -554,6 +557,17 @@ body.locked{overflow:hidden}
 
 
 
+<dialog id="dSendAll"><div class="dlg">
+  <h2 id="bkT">שליחה לכולם</h2>
+  <p class="hint" id="bkSub"></p>
+  <div class="bkbar"><i id="bkFill"></i></div>
+  <p class="bkp" id="bkProg"></p>
+  <div class="bkcard"><b id="bkName"></b><small id="bkPhone"></small><pre class="mprev" id="bkMsg"></pre></div>
+  <a class="wbtn big" id="bkGo" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+  <button id="bkFile" hidden>שליחה עם קובץ ההזמנה</button>
+  <div class="btns"><button id="bkSkip">דילוג על המוזמן</button><button class="ghost" id="bkStop">עצירה</button></div>
+</div></dialog>
+
 <dialog id="dSend"><div class="dlg">
   <h2>שליחת הזמנה</h2>
   <p id="snTxt"></p>
@@ -659,7 +673,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='5.1',DEV_HASH='4a419c84582641c2a9466bf4c056f345bb193754949fb7a69f73d790f6b5df35';
+const KEY='seating.v1',APP_VERSION='5.2',DEV_HASH='4a419c84582641c2a9466bf4c056f345bb193754949fb7a69f73d790f6b5df35';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1726,7 +1740,7 @@ function renderRsvp(){
   const q=rv.q.trim(),qd=q.replace(/\D/g,'');
   const list=sorted(G.filter(g=>(rv.st==='all'||rst(g)===rv.st)&&(rv.side==='all'||g.side===rv.side)&&(!q||g.name.includes(q)||(g.group||'').includes(q)||(qd.length>=3&&normPhone(g.phone).includes(qd)))));
   const kl=KINDS.find(x=>x[0]===rv.kind)[1],nx=G.filter(g=>eligible(rv.kind,g)).length;
-  $('#rvNext').textContent=`${kl} לבא בתור (${nx})`;$('#rvNext').disabled=!nx;
+  $('#rvNext').textContent=`${kl} לבא בתור (${nx})`;$('#rvNext').disabled=!nx;$('#rvAll').textContent=`שליחת ${kl} עכשיו לכולם (${nx})`;$('#rvAll').disabled=!nx;
   $('#rvList').innerHTML=list.map(g=>{const s=rst(g),r=g.rsvp||{},sentK=g[KF[rv.kind]];
     const act=!hasPhone(g)?'<span class="hint">אין טלפון</span>':eligible(rv.kind,g)?`<a class="wbtn${rv.kind==='rem'?' rem':''}" target="_blank" rel="noopener" href="${esc(waTo(g,msgOf(rv.kind,g)))}" data-wa="${rv.kind}" data-id="${g.id}">${kl}</a>`:sentK?`<span class="rsent">${kl} נשלח/ה</span>`:'';
     return `<div class="rvr s-${g.side} st-${s}"><div class="rvn"><b>${esc(g.name)}${g.arr?` <span class="rb in">נכח ${g.arr.n}</span>`:''}</b><small>${esc([g.group,g.phone,g.sent?`הזמנה ${ago(g.sent)}`:'',g.rem?`תזכורת ${ago(g.rem)}`:'',r.via==='link'&&r.t?`ענה בקישור ${ago(r.t)}`:''].filter(Boolean).join(' | '))}</small>${r.note?`<small class="rnote">${esc(r.note)}</small>`:''}</div>
@@ -1760,6 +1774,28 @@ $('#msgText').addEventListener('input',e=>{const G=S.guests,sample=G.find(g=>has
 $('#rvQ').addEventListener('input',e=>{rv.q=e.target.value;renderRsvp()});
 $('#rvNext').addEventListener('click',()=>{const a=$(`#rvList a[data-wa="${rv.kind}"]`);if(a)a.click();else{rv.st='all';rv.q='';$('#rvQ').value='';renderRsvp();setTimeout(()=>$(`#rvList a[data-wa="${rv.kind}"]`)?.click(),50)}});
 $('#bWa').addEventListener('click',()=>setView('rsvp'));
+// שליחה לכולם: וואטסאפ לא מאפשר שליחה אוטומטית מקישור, לכן התור עובר מוזמן אחרי מוזמן ולוחצים "שלח" בכל אחד
+let bk=null;
+function bkShow(){
+  while(bk.i<bk.q.length&&!eligible(bk.kind,gById(bk.q[bk.i])||{}))bk.i++;
+  const tot=bk.q.length,done=bk.sent+bk.skip;$('#bkFill').style.width=(tot?done/tot*100:100)+'%';
+  if(bk.i>=tot){$('#bkProg').textContent=`סיימנו! נשלחו ${bk.sent}${bk.skip?`, דילגת על ${bk.skip}`:''}.`;$('.bkcard').hidden=$('#bkGo').hidden=$('#bkSkip').hidden=true;$('#bkFile').hidden=true;$('#bkStop').textContent='סגירה';return}
+  const g=gById(bk.q[bk.i]),m=msgOf(bk.kind,g);
+  $('#bkProg').textContent=`${bk.i+1} מתוך ${tot}`;$('#bkName').textContent=g.name;$('#bkPhone').textContent=g.phone;$('#bkMsg').textContent=m;
+  $('#bkGo').href=waTo(g,m);$('#bkGo').textContent=`שליחה ל${dispName(g)} בוואטסאפ`;$('#bkFile').hidden=!(canFiles&&bk.kind==='inv');
+}
+function bkNext(sent){if(!bk)return;const id=bk.q[bk.i];if(sent){bk.sent++;markSent(id,bk.kind)}else bk.skip++;bk.i++;bkShow()}
+$('#rvAll').addEventListener('click',()=>{
+  const kl=KINDS.find(x=>x[0]===rv.kind)[1],q=sorted(S.guests.filter(g=>eligible(rv.kind,g))).map(g=>g.id);
+  if(!q.length)return toast(`אין למי לשלוח ${kl} עכשיו`);
+  bk={kind:rv.kind,q,i:0,sent:0,skip:0};$('#bkT').textContent=`שליחת ${kl} לכולם (${q.length})`;
+  $('#bkSub').textContent='וואטסאפ פותח הודעה מוכנה לכל מוזמן. לוחצים „שלח” בוואטסאפ, חוזרים לכאן, והמוזמן הבא כבר מחכה.';
+  $('.bkcard').hidden=$('#bkGo').hidden=$('#bkSkip').hidden=false;$('#bkStop').textContent='עצירה';bkShow();$('#dSendAll').showModal();
+});
+$('#bkGo').addEventListener('click',()=>setTimeout(()=>bkNext(true),500));
+$('#bkFile').addEventListener('click',async()=>{const g=gById(bk.q[bk.i]),f=await inviteFile();if(!f)return;try{await navigator.share({files:[f],text:msgOf(bk.kind,g)});bkNext(true)}catch(e){}});
+$('#bkSkip').addEventListener('click',()=>bkNext(false));
+$('#bkStop').addEventListener('click',()=>{$('#dSendAll').close();bk=null;renderRsvp()});
 // אחרי הוספת מוזמן עם טלפון: להציע לשלוח מיד
 function offerSend(g){
   if(S.settings.waAsk===false||!hasPhone(g))return;prepTokens();
