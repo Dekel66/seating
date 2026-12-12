@@ -153,7 +153,12 @@ body[data-view=dev] main,body[data-view=gifts] main,body[data-view=rsvp] main{di
 .tp{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--wine);display:grid;place-items:center;font:400 19px/1 var(--d);color:var(--wine);background:var(--card)}
 .tp.no{width:auto;height:26px;border-radius:99px;padding:0 9px;border:1.5px dashed var(--warn);color:var(--warn);font:600 11.5px var(--b)}
 .gr .ed{min-height:32px;width:32px;padding:0;border:0;background:none;color:var(--mute);display:grid;place-items:center}
-.pips{display:inline-flex;gap:2px;margin-inline-start:7px;vertical-align:middle}.pips i{width:4px;height:10px;border-radius:2px;background:var(--line)}.pips i.f{background:var(--sc)}
+.tpick{display:grid;gap:6px}.tph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tph span{color:var(--mute);font-size:14px;flex:1}.tph button{min-height:34px}
+.tmap{border:1px solid var(--line);border-radius:14px;background:light-dark(#faf7f2,#1b1714);height:min(46vh,320px);overflow:hidden}.tmap svg{width:100%;height:100%;display:block}
+.tmap .dz{fill:light-dark(#0000000a,#ffffff10);stroke:var(--line)}.tmap .dzt{font-size:22px;fill:var(--mute);text-anchor:middle;dominant-baseline:middle}
+.tmap .tt{cursor:pointer}.tmap .tt circle,.tmap .tt rect{stroke-width:4}.tmap .tt.ok circle,.tmap .tt.ok rect{fill:#e7f7ec;stroke:#1f9d55}.tmap .tt.full circle,.tmap .tt.full rect{fill:#fde8e4;stroke:#c2410c}
+.tmap .tt.on circle,.tmap .tt.on rect{fill:var(--accent,#6e1d36);stroke:var(--accent,#6e1d36)}.tmap .tn{font-size:38px;font-weight:800;text-anchor:middle;dominant-baseline:middle;fill:#222}.tmap .tf{font-size:17px;text-anchor:middle;fill:#444}.tmap .tt.on text{fill:#fff}
+.pips{display:inline-flex;flex-wrap:wrap;max-width:64px;gap:2px;margin-inline-start:7px;vertical-align:middle}.pips i.y{background:#1f9d55}.pips b{font-size:11px;color:var(--mute);margin-inline-start:2px}.pips i{width:4px;height:10px;border-radius:2px;background:var(--line)}.pips i.f{background:var(--sc)}
 .empty{padding:30px 20px;color:var(--mute);text-align:center}
 .gfoot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--card)}
 .gfoot button{flex:1}
@@ -398,7 +403,7 @@ dialog{overflow:auto}
 .tile b{font:400 25px/1.05 var(--d);color:var(--ink)}.tile small{color:var(--mute);font-size:12.5px;line-height:1.35}
 .tile:hover{border-color:var(--tc)}.tile[aria-pressed=true]{border-color:var(--tc);box-shadow:inset 0 0 0 2px var(--tc)}
 .swatch{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;background:var(--tc);border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
-.swatch[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+.swatch{transition:transform .15s}.swatch[aria-pressed=true]{transform:scale(1.22);box-shadow:0 0 0 3px var(--tc)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 dialog .x{position:absolute;top:16px;left:16px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--paper);z-index:3}
 dialog h2{padding-inline-end:52px}
@@ -438,15 +443,15 @@ body.locked{overflow:hidden}
 <dialog id="dGuest"><form method="dialog" id="fGuest">
   <h2 id="gTitle">מוזמן חדש</h2>
   <label>שם (או שם המשפחה / הזוג)<input id="gName" required autocomplete="off"></label>
-  <p class="hint" style="margin:0">השם כפי שכתוב כאן יופיע בהודעה. מה שבסוגריים, למשל „דקל (עבודה)”, נשאר רק לרשימות ולא נכנס להודעות.</p>
+  <p class="hint" style="margin:0">השם כפי שכתוב כאן יופיע בהודעה. מה שבסוגריים, למשל „אורי (עבודה)”, נשאר רק לרשימות ולא נכנס להודעות.</p>
   <div class="row"><label class="chk"><input type="checkbox" id="gWife"> ורעייתו</label><label class="chk"><input type="checkbox" id="gFam"> ומשפחתו</label></div>
   <p class="mprev1" id="gPrev"></p>
   <div class="row"><label>כמה נפשות<input id="gCount" type="number" min="1" max="40" value="1" inputmode="numeric"></label>
   <label>צד<select id="gSide"></select></label></div>
   <label>שיוך / קבוצה<input id="gGroup" list="groupsDL" placeholder="למשל: משפחת לוי, חברים מהצבא" autocomplete="off"></label>
   <label>קירבה<select id="gClose"></select></label>
-  <div class="row"><label>טלפון<input id="gPhone" type="tel" inputmode="tel"></label>
-  <label>שולחן<select id="gTable"></select></label></div>
+  <label>טלפון<input id="gPhone" type="tel" inputmode="tel"></label>
+  <div class="tpick"><div class="tph"><b>שולחן</b><span id="gTsel"></span><select id="gTable" hidden></select><button type="button" id="gTnone">ללא שולחן</button></div><div id="gMap" class="tmap"></div><small class="hint">לוחצים על שולחן בסקיצה. ירוק = יש מקום, אדום = מלא.</small></div>
   <label>הערות<input id="gNote" placeholder="כיסא תינוק, צמחוני, נגישות…"></label>
   <p class="warn" id="gWarn" hidden></p>
   <div class="btns"><button class="pri" value="save">שמירה</button><button value="cancel" formnovalidate class="ghost">סגירה</button><span class="sp"></span><button type="button" class="danger" id="gDel">מחיקה</button></div>
@@ -485,7 +490,7 @@ body.locked{overflow:hidden}
 
 <dialog id="dBulk"><form method="dialog" id="fBulk">
   <h2>הוספת רשימה</h2>
-  <p class="hint">שורה לכל מוזמן: שם, נפשות, שיוך. אפשר להדביק ישר מאקסל או מוואטסאפ. השם כפי שכתוב יופיע בהודעה, ומה שבסוגריים, למשל „דקל (עבודה)”, נשאר רק לרשימות.</p>
+  <p class="hint">שורה לכל מוזמן: שם, נפשות, שיוך. אפשר להדביק ישר מאקסל או מוואטסאפ. השם כפי שכתוב יופיע בהודעה, ומה שבסוגריים, למשל „אורי (עבודה)”, נשאר רק לרשימות.</p>
   <textarea id="bText" rows="7" placeholder="משפחת אברהם, 4, שכנים&#10;דנה ורועי, 2, חברים מהעבודה&#10;סבתא רחל"></textarea>
   <div class="row"><label>צד<select id="bSide"></select></label><label>קירבה<select id="bClose"></select></label></div>
   <label>שיוך ברירת מחדל<input id="bGroup" list="groupsDL" placeholder="אם לא נכתב בשורה"></label>
@@ -607,6 +612,8 @@ body.locked{overflow:hidden}
 <dialog id="dDet"><div class="dlg">
   <h2>פרטי האירוע</h2>
   <p class="hint">מה שכותבים כאן נכנס לבד להזמנה, לתזכורת ולדף אישור ההגעה.</p>
+  <div class="cgrid"><label>סוג האירוע<select id="dtType"></select></label><label>שם האירוע<input id="dtName" autocomplete="off"></label></div>
+  <label id="dtOtherL" hidden>איזה אירוע?<input id="dtOther" autocomplete="off"></label>
   <div id="detBody" style="display:grid;gap:10px"></div>
   <p class="warn" id="detErr" hidden></p>
   <div class="btns"><button class="pri" id="detSave">שמירה</button><button class="ghost" id="detClose">סגירה</button></div>
@@ -652,7 +659,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='5.0',DEV_HASH='4a419c84582641c2a9466bf4c056f345bb193754949fb7a69f73d790f6b5df35';
+const KEY='seating.v1',APP_VERSION='5.1',DEV_HASH='4a419c84582641c2a9466bf4c056f345bb193754949fb7a69f73d790f6b5df35';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -664,8 +671,9 @@ function ago(t){if(!t)return '';const s=(Date.now()-t)/1000;if(s<45)return 'עכ
 /* ---------- סוגי אירועים: כל סוג עם הצדדים, השיוכים, האזורים והצבע שלו ---------- */
 const FAMC=['','משפחה מדרגה ראשונה','משפחה קרובה','משפחה מורחבת','חברים קרובים','חברים ומכרים'];
 const TINTS={wine:['#6e1d36','#d9789a','#2a0f19'],henna:['#8c2a17','#ee8a6a','#2c0f09'],rose:['#86305a','#ea8ab4','#2c1020'],navy:['#1d3a66','#7fa8e8','#0d1830'],
-  blush:['#8e3b5e','#eb98ba','#2d121e'],teal:['#134e5e','#6cc6d6','#0a1f26'],violet:['#55307a','#b996ec','#1d1030'],amber:['#7a4a0e','#e7b360','#2a1906'],slate:['#26384a','#93b1cf','#0f1820'],forest:['#1f4d3a','#7fcfa8','#0b1d15']};
-const TINTN={wine:'בורדו',henna:'חינה',rose:'ורד',navy:'כחול לילה',blush:'סומק',teal:'טורקיז עמוק',violet:'סגול',amber:'ענבר',slate:'צפחה',forest:'ירוק יער'};
+  blush:['#8e3b5e','#eb98ba','#2d121e'],teal:['#134e5e','#6cc6d6','#0a1f26'],violet:['#55307a','#b996ec','#1d1030'],amber:['#7a4a0e','#e7b360','#2a1906'],slate:['#26384a','#93b1cf','#0f1820'],forest:['#1f4d3a','#7fcfa8','#0b1d15'],
+  gold:['#7d5f12','#e6c35c','#2a2006'],olive:['#4d5a1e','#b5c86a','#1a1f0a'],sky:['#1b5f8c','#7cc4f0','#0a2233'],coral:['#a2402f','#f4977f','#331410'],plum:['#5e1f4f','#d68ac4','#200a1b'],sand:['#7a5a3a','#d9b48c','#2a1d12'],mint:['#1d6b5c','#86dcc6','#0a2621'],charcoal:['#2e2e33','#a9a9b3','#111114'],berry:['#8a1c4a','#f07aa8','#2e0a18'],ocean:['#173f73','#6aa2ec','#0a1a30']};
+const TINTN={wine:'בורדו',henna:'חינה',rose:'ורד',navy:'כחול לילה',blush:'סומק',teal:'טורקיז עמוק',violet:'סגול',amber:'ענבר',slate:'צפחה',forest:'ירוק יער',gold:'זהב',olive:'זית',sky:'תכלת',coral:'אלמוג',plum:'שזיף',sand:'חול',mint:'מנטה',charcoal:'פחם',berry:'פטל',ocean:'אוקיינוס'};
 const WED=['צד הכלה','צד החתן','משותף'],PAR=['משפחת האמא','משפחת האבא','חברים ומשותף'];
 const TYPES={
  wedding:{label:'חתונה',hero:'החתונה של',who:'שמות החתן והכלה',ph:'נועה ואיתי',sides:WED,seats:12,tint:'wine',decor:[['רחבת ריקודים',420,210],['חופה',180,150],['במה',170,120]],hints:['הורי הכלה ואחים','הורי החתן ואחים','משפחת הכלה','משפחת החתן','חברים מהצבא','חברות מהתיכון','חברים מהעבודה','שכנים']},
@@ -716,7 +724,7 @@ DEMO.brita=DEMO.brit;
 function demoFor(type){
   if(type==='wedding'){const s=sample();let sd=11;const r2=()=>((sd=(sd*1664525+1013904223)>>>0)/4294967296);for(const g of s.guests)if(r2()<.55)g.gift={amount:[300,360,400,500,600,800,1000][Math.floor(r2()*7)],method:METHODS[Math.floor(r2()*4)]};s.event.type='wedding';s.settings=blankFor('wedding').settings;s.decor=blankFor('wedding').decor;gridPlace(s.tables,320);return s}
   let seed=[...type].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296),pick=a=>a[Math.floor(rnd()*a.length)];
-  const LN=['כהן','לוי','מזרחי','פרץ','ביטון','אברהם','פרידמן','דהן','אזולאי','גבאי','שלום','חדד','עמר','יוסף','בן דוד','שטרן','גולן','רוזן','אוחיון','נחום','שפירא','ברק','אלון','סויסה'];
+  const LN=['כהן','לוי','שמעוני','פרץ','ביטון','אברהם','פרידמן','דהן','אזולאי','גבאי','שלום','חדד','עמר','יוסף','בן דוד','שטרן','גולן','רוזן','אוחיון','נחום','שפירא','ברק','אלון','סויסה'];
   const M=['יוסי','דוד','משה','אבי','רון','עומר','איתי','נועם','אלון','גיל','יונתן','עידו','אסף','ברק','רועי','מתן','אלעד','תומר','שי','אורי'],F=['מיכל','רונית','שירה','נועה','יעל','הדס','מאיה','טל','ליאת','קרן','דנה','שני','נוי','רחל','אסתר','אביגיל','ספיר','ליה','מור','אורית'];
   const T=TYPES[type]||TYPES.other,G=[];
   for(const [side,group,close,n,kind] of DEMO[type]||DEMO.other)for(let i=0;i<n;i++){
@@ -741,7 +749,7 @@ function sample(){
   const L=[
   ['רינה ושמואל לוי (הורי הכלה)',2,'bride','הורי הכלה ואחים',1],['יעל ותומר לוי',2,'bride','הורי הכלה ואחים',1],['אורי לוי',1,'bride','הורי הכלה ואחים',1],
   ['סבתא אסתר לוי',1,'bride','משפחת לוי – צד אבא',2],['משפחת לוי מחיפה',4,'bride','משפחת לוי – צד אבא',2],['דודה מיכל וגיל',2,'bride','משפחת לוי – צד אבא',3],['בני דודים – משפחת שגיא',5,'bride','משפחת לוי – צד אבא',3],
-  ['משפחת מזרחי',4,'bride','משפחת מזרחי – צד אמא',2],['דוד ניסים ושולה',2,'bride','משפחת מזרחי – צד אמא',2],['משפחת עזרא',3,'bride','משפחת מזרחי – צד אמא',3],
+  ['משפחת שמעוני',4,'bride','משפחת שמעוני – צד אמא',2],['דוד ניסים ושולה',2,'bride','משפחת שמעוני – צד אמא',2],['משפחת עזרא',3,'bride','משפחת שמעוני – צד אמא',3],
   ['מאיה ואלון',2,'bride','חברות מהתיכון',4],['שירה',1,'bride','חברות מהתיכון',4],['טל ועומר',2,'bride','חברות מהתיכון',4],['נוי',1,'bride','חברות מהתיכון',4],['הדס ויונתן',2,'bride','חברות מהתיכון',4],
   ['עו"ד רונן כץ ורעייתו',2,'bride','עבודה – משרד עורכי הדין',5],['קרן',1,'bride','עבודה – משרד עורכי הדין',5],['ליאת ואסף',2,'bride','עבודה – משרד עורכי הדין',5],
   ['חנה ודוד כהן (הורי החתן)',2,'groom','הורי החתן ואחים',1],['נועם ושני כהן',2,'groom','הורי החתן ואחים',1],['אביגיל כהן',1,'groom','הורי החתן ואחים',1],
@@ -812,7 +820,7 @@ function setSync(st){const el=$('#sync');el.hidden=C.mode!=='cloud';el.className
   el.lastChild.textContent=st==='saving'?'שומר…':st==='saved'?'נשמר':st==='auth'?'החיבור פג — רעננו את הדף':'אין חיבור, ישמר כשהרשת תחזור';if(st==='saved')C.synced=Date.now()}
 
 /* ---------- רשימת מוזמנים ---------- */
-const pips=c=>`<span class="pips" title="${esc(cl(c))}">${[1,2,3,4,5].map(i=>`<i class="${i<=6-c?'f':''}"></i>`).join('')}</span>`;
+const pips=g=>{const inv=+g.count||1,yes=g.rsvp?.s==='yes',n=yes?eff(g):inv,sh=Math.min(n,10);return `<span class="pips" title="${yes?`אישרו ${n}`+(n!==inv?` (הוזמנו ${inv})`:''):`הוזמנו ${n}`}">${Array.from({length:sh},()=>`<i class="f${yes?' y':''}"></i>`).join('')}${n>10?`<b>+${n-10}</b>`:''}</span>`};
 function renderGuests(){
   $('#sideF').innerHTML=[['all','כולם'],...SIDES.map(s=>[s,sideName(s)])].map(([k,l])=>`<button data-side="${k}" aria-pressed="${ui.side===k}">${esc(l)}</button>`).join('');
   const q=ui.q.trim();
@@ -828,7 +836,7 @@ function renderGuests(){
     if(g.group!==cg){cg=g.group;const all=S.guests.filter(x=>x.side===cs&&x.group===cg);
       h+=`<div class="grp"><h4><span>${esc(cg||'ללא שיוך')}</span><span>${sum(all.filter(x=>x.table),x=>+x.count||1)} מתוך ${sum(all,x=>+x.count||1)}</span></h4></div>`}
     const t=g.table&&tById(g.table);
-    h+=`<div class="gr s-${g.side}${sel===g.id?' on':''}" data-guest="${g.id}"><span class="gn">${esc(g.name)}${pips(g.close)}</span><span class="gc">${rb(g)}${g.count>1?' '+g.count+' נפשות':''}</span>${t?`<span class="tp" title="שולחן ${t.num}">${t.num}</span>`:'<span class="tp no">ממתין</span>'}<button class="ed" data-edit="${g.id}" aria-label="עריכת ${esc(g.name)}"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M11 2.5l2.5 2.5-7.5 7.5H3.5V10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>`;
+    h+=`<div class="gr s-${g.side}${sel===g.id?' on':''}" data-guest="${g.id}"><span class="gn">${esc(g.name)}${pips(g)}</span><span class="gc">${rb(g)}${eff(g)>1||g.count>1?' '+(g.rsvp?.s==='yes'?eff(g):g.count)+' נפשות':''}</span>${t?`<span class="tp" title="שולחן ${t.num}">${t.num}</span>`:'<span class="tp no">ממתין</span>'}<button class="ed" data-edit="${g.id}" aria-label="עריכת ${esc(g.name)}"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M11 2.5l2.5 2.5-7.5 7.5H3.5V10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>`;
   }
   $('#glist').innerHTML=h+'</div></section>';
   $('#groupsDL').innerHTML=[...new Set([...groups(),...(S.settings.groupHints||[])])].map(g=>`<option value="${esc(g)}">`).join('');
@@ -995,12 +1003,12 @@ function openGuest(id){
   $('#gTitle').textContent=id?'עריכת מוזמן':'מוזמן חדש';
   $('#gName').value=g.name;$('#gWife').checked=!!g.wife;$('#gFam').checked=!!g.fam;gPrev();$('#gCount').value=g.count;$('#gSide').value=g.side;$('#gGroup').value=g.group;$('#gClose').value=g.close;$('#gPhone').value=g.phone;$('#gNote').value=g.note;
   $('#gTable').innerHTML=opt('','ללא שולחן')+[...S.tables].sort((a,b)=>a.num-b.num).map(t=>opt(t.id,`שולחן ${t.num}${t.name?' – '+t.name:''} (${used(t.id)}/${t.seats})`,t.id===g.table)).join('');
-  gConfirm=false;$('#gWarn').hidden=true;$('#fGuest .pri').textContent='שמירה';
+  drawTMap();gConfirm=false;$('#gWarn').hidden=true;$('#fGuest .pri').textContent='שמירה';
   $('#gDel').hidden=!id;$('#gDel').textContent='מחיקה';$('#gDel').dataset.armed='';$('#dGuest').showModal();
 }
 $('#fGuest').addEventListener('submit',e=>{
   if(e.submitter?.value!=='save')return;
-  const v={name:$('#gName').value.trim(),count:Math.max(1,+$('#gCount').value||1),side:$('#gSide').value,group:$('#gGroup').value.trim(),close:+$('#gClose').value,phone:$('#gPhone').value.trim(),note:$('#gNote').value.trim(),table:$('#gTable').value||null,wife:$('#gWife').checked,fam:$('#gFam').checked};
+  const v={name:cleanName($('#gName').value),count:Math.max(1,+$('#gCount').value||1),side:$('#gSide').value,group:$('#gGroup').value.trim(),close:+$('#gClose').value,phone:$('#gPhone').value.trim(),note:$('#gNote').value.trim(),table:$('#gTable').value||null,wife:$('#gWife').checked,fam:$('#gFam').checked};
   if(!v.name){e.preventDefault();return}
   const dd=dupsOf(v,editId);
   if(dd.length&&!gConfirm){e.preventDefault();gConfirm=true;const [p,why]=dd[0];$('#gWarn').hidden=false;$('#gWarn').innerHTML=`שימו לב: ${esc(why)} כמו <b>${esc(p.name)}</b>${p.phone?' ('+esc(p.phone)+')':''}${dd.length>1?` ועוד ${dd.length-1}`:''}. אם זה אותו אדם, עדיף לערוך את הקיים.`;$('#fGuest .pri').textContent='לשמור בכל זאת';return}
@@ -1011,6 +1019,20 @@ $('#fGuest').addEventListener('submit',e=>{
 });
 const gPrev=()=>{const n=$('#gName').value.trim();$('#gPrev').textContent=n?'בהודעה: שלום '+dispName({name:n,wife:$('#gWife').checked,fam:$('#gFam').checked})+',':''};
 ['gName','gWife','gFam'].forEach(i=>$('#'+i).addEventListener('input',gPrev));$('#gWife').addEventListener('change',gPrev);$('#gFam').addEventListener('change',gPrev);
+function drawTMap(){
+  const cur=$('#gTable').value,me=editId?gById(editId):null,need=Math.max(1,+$('#gCount').value||1),T=S.tables;
+  const t0=tById(cur);$('#gTsel').textContent=t0?`נבחר: שולחן ${t0.num}${t0.name?' – '+t0.name:''}`:'לא נבחר שולחן';$('#gTnone').hidden=!cur;
+  if(!T.length){$('#gMap').innerHTML='<p class="hint" style="margin:8px">אין עדיין שולחנות באולם.</p>';return}
+  const B=[...T.map(t=>{const d=dims(t),w=tbW(t);return[t.x+(w-d.w)/2,t.y,t.x+(w+d.w)/2,t.y+d.h]}),...S.decor.map(d=>[d.x,d.y,d.x+d.w,d.y+d.h])];
+  const x0=Math.min(...B.map(b=>b[0]))-20,y0=Math.min(...B.map(b=>b[1]))-20,x1=Math.max(...B.map(b=>b[2]))+20,y1=Math.max(...B.map(b=>b[3]))+20;
+  let h=S.decor.map(d=>`<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="10" class="dz"/><text x="${d.x+d.w/2}" y="${d.y+d.h/2}" class="dzt">${esc(d.label||'')}</text>`).join('');
+  for(const t of T){const d=dims(t),cx=t.x+tbW(t)/2,cy=t.y+d.h/2,u=used(t.id)-(me&&me.table===t.id?eff(me):0),free=t.seats-u,on=t.id===cur,st=on?'on':free>=need?'ok':'full';
+    h+=`<g class="tt ${st}" data-tpick="${t.id}" role="button" aria-label="שולחן ${t.num}, ${Math.max(0,free)} מקומות פנויים">${t.shape==='rect'?`<rect x="${cx-d.w/2+10}" y="${cy-d.h/2+14}" width="${d.w-20}" height="${d.h-28}" rx="12"/>`:`<circle cx="${cx}" cy="${cy}" r="${d.R+26}"/>`}<text x="${cx}" y="${cy-12}" class="tn">${t.num}</text><text x="${cx}" y="${cy+30}" class="tf">${free>0?free+' פנויים':'מלא'}</text></g>`}
+  $('#gMap').innerHTML=`<svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" preserveAspectRatio="xMidYMid meet">${h}</svg>`;
+}
+$('#gMap').addEventListener('click',e=>{const g=e.target.closest('[data-tpick]');if(!g)return;$('#gTable').value=g.dataset.tpick;drawTMap()});
+$('#gTnone').addEventListener('click',()=>{$('#gTable').value='';drawTMap()});
+$('#gCount').addEventListener('input',()=>drawTMap());
 $('#gDel').addEventListener('click',e=>{
   const b=e.currentTarget;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='ללחוץ שוב למחיקה';return}
   const id=editId,n=gById(id)?.name;$('#dGuest').close();commit(()=>{S.guests=S.guests.filter(g=>g.id!==id)},`מחק/ה את ${n}`);toast('המוזמן נמחק. אפשר לבטל.');
@@ -1259,11 +1281,12 @@ $('#shClose').addEventListener('click',()=>$('#dShare').close());
 /* ---------- האירועים שלי ---------- */
 async function openEvents(){try{await refreshEvents()}catch(e){}renderEvents();$('#dEvents').showModal()}
 function renderEvents(){
-  $('#evList').innerHTML=C.events.map(ev=>`<div class="evi${ev.id===C.id?' cur':''}"><div><b>${esc(ev.name||'ללא שם')}</b><small>${ev.people} נפשות, ${ev.tables} שולחנות. עודכן ${esc(ago(ev.updated))} ע״י ${esc(short(ev.updatedBy))}${ev.owner!==C.email?`. שותף ע״י ${esc(short(ev.owner))}`:''}</small></div>${ev.id===C.id?'<small>פתוח</small>':`<button data-open="${ev.id}">פתיחה</button>`}${ev.owner===C.email&&C.events.length>1?`<button class="danger" data-del="${ev.id}">מחיקה</button>`:''}</div>`).join('')||'<p class="hint">אין אירועים עדיין.</p>';
+  $('#evList').innerHTML=C.events.map(ev=>`<div class="evi${ev.id===C.id?' cur':''}"><div><b>${esc(ev.name||'ללא שם')}</b><small>${ev.people} נפשות, ${ev.tables} שולחנות. עודכן ${esc(ago(ev.updated))} ע״י ${esc(short(ev.updatedBy))}${ev.owner!==C.email?`. שותף ע״י ${esc(short(ev.owner))}`:''}</small></div>${ev.id===C.id?'<small>פתוח</small>':`<button data-open="${ev.id}">פתיחה</button>`}<button data-edit-ev="${ev.id}">עריכה</button>${ev.owner===C.email&&C.events.length>1?`<button class="danger" data-del="${ev.id}">מחיקה</button>`:''}</div>`).join('')||'<p class="hint">אין אירועים עדיין.</p>';
 }
 $('#bEvents').addEventListener('click',openEvents);
 $('#evList').addEventListener('click',async e=>{
-  const o=e.target.dataset.open,d=e.target.dataset.del;
+  const o=e.target.dataset.open,d=e.target.dataset.del,ed=e.target.dataset.editEv;
+  if(ed){$('#dEvents').close();if(ed!==C.id)await openEvent(ed);openDetails();return}
   if(o){$('#dEvents').close();await openEvent(o);return}
   if(d){const b=e.target;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='ללחוץ שוב';return}
     try{await api('/events/'+d,{method:'DELETE'});await refreshEvents();if(d===C.id)await openEvent(C.events[0].id);renderEvents()}catch(err){toast('המחיקה לא הצליחה')}}
@@ -1404,7 +1427,7 @@ function fillCustom(type,from){
   SIDES.forEach(s=>$('#cu_'+s).value=src.sideNames[s]||'');
   $('#cuClose').innerHTML=[1,2,3,4,5].map(i=>`<label>${i}<input data-ci="${i}" value="${esc(src.closeNames[i]||'')}"></label>`).join('');
   cuT=TINTS[src.tint]?src.tint:T.tint;
-  $('#cuTint').innerHTML=Object.keys(TINTS).map(k=>`<button type="button" class="swatch" data-tint="${k}" title="${TINTN[k]}" aria-label="${TINTN[k]}" style="--tc:light-dark(${TINTS[k][0]},${TINTS[k][1]})" aria-pressed="${k===cuT}"></button>`).join('');
+  $('#cuTint').innerHTML=Object.keys(TINTS).map(k=>`<button type="button" class="swatch" data-tint="${k}" title="${TINTN[k]}" aria-label="${TINTN[k]}" style="--tc:${TINTS[k][0]}" aria-pressed="${k===cuT}"></button>`).join('');
   $('#cuHints').value=(src.groupHints||[]).join('\n');$('#cuOtherL').hidden=type!=='other';
 }
 function openCustom(){
@@ -1531,7 +1554,7 @@ $('#fGift').addEventListener('submit',e=>{
 
 /* ---------- שבלונות הודעות ושאלות לפי סוג האירוע ---------- */
 const F=(k,label,ph='',req=0,kind='text')=>({k,label,ph,req,kind});
-const fBride=F('bride','שם הכלה','נועה',1),fGroom=F('groom','שם החתן','איתי',1),fFam=F('family','שם המשפחה לחתימה (לא חובה)','מזרחי');
+const fBride=F('bride','שם הכלה','נועה',1),fGroom=F('groom','שם החתן','איתי',1),fFam=F('family','שם המשפחה לחתימה (לא חובה)','שמעוני');
 const LOC='📍 {אולם}, {כתובת}',WHEN='📅 {יום}, {תאריך} בשעה {שעה}';
 const TPL={
  wedding:{f:[fBride,fGroom,F('chuppah','שעת חופה (לא חובה)','',0,'time'),fFam],time:'שעת קבלת פנים',title:f=>`החתונה של ${f.bride} ו${f.groom}`,sig:f=>`${f.bride} ו${f.groom}`,
@@ -1579,6 +1602,8 @@ function tokVals(g){
   return v;
 }
 // ממלא שבלונה: חלק של שורה שחסר בו נתון לא נשלח, ושורה שלא נשאר בה כלום יורדת
+const tidyTxt=t=>String(t).split('\n').map(l=>l.replace(/[ \t\u00a0]+/g,' ').replace(/ +([,.!?:;])/g,'$1').replace(/([,;])(\s*[,.;!?])+/g,'$2').replace(/,(\S)/g,(m,c)=>/[\d]/.test(c)?m:', '+c).replace(/^\s*[,;]\s*/,'').trim()).join('\n');
+const cleanName=n=>String(n||'').replace(/\s+/g,' ').replace(/\s+([,)])/g,'$1').replace(/\(\s+/g,'(').trim();
 function fill(t,g){
   const v=tokVals(g),empty=k=>k!=='{גיל}'&&k in v&&!v[k];
   return t.split('\n').map(line=>{
@@ -1586,10 +1611,14 @@ function fill(t,g){
     let segs=line.split(' | ').map(seg=>{
       seg=seg.replace(/ בשעה (\{[^}]+\})/g,(m,k)=>empty(k)?'':m);
       seg=seg.replace(/,\s*(\{[^}]+\})/g,(m,k)=>empty(k)?'':m).replace(/(\{[^}]+\}),\s*/g,(m,k)=>empty(k)?'':m);
-      return (seg.match(/\{[^}]+\}/g)||[]).some(empty)?null:seg}).filter(x=>x!==null);
+      const em=(seg.match(/\{[^}]+\}/g)||[]).filter(empty);if(!em.length)return seg;
+      // שדה ריק עם כותרת ("קוד לבוש: {..}") או שורה שכל תוכנה הוא השדה: לא נשלחת. אחרת רק השדה יורד
+      if(em.some(k=>new RegExp(':\\s*\\*?'+k.replace(/[{}]/g,'\\$&')).test(seg)))return null;
+      const rest=seg.replace(/\{[^}]+\}/g,k=>empty(k)?'':'x').replace(/[^א-תa-zA-Z0-9]/g,'');
+      return rest?seg.replace(/\{[^}]+\}/g,k=>empty(k)?'':k):null}).filter(x=>x!==null);
     if(!segs.length)return null;
     return segs.join(' | ').replace(/\{[^}]+\}/g,k=>k in v?v[k]:k);
-  }).filter(l=>l!==null).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  }).filter(l=>l!==null).map(l=>l.replace(/\*\s*\*/g,'')).join('\n').replace(/\n{3,}/g,'\n\n').split('\n').map(tidyTxt).filter((l,i,a)=>l||a[i-1]).join('\n').trim();
 }
 const msgOf=(k,g)=>fill(msgTpl(k),g);
 function fieldsHTML(type,vals,pre){
@@ -1598,16 +1627,23 @@ function fieldsHTML(type,vals,pre){
   return `<div class="cgrid">${T.f.map(x=>inp('f_'+x.k,x.label+(x.req?'':''),f[x.k],x.ph,x.kind)).join('')}</div>
    <div class="cgrid">${inp('date','תאריך',v.date,'','date')}${inp('time',T.time||'שעה',v.time,'','time')}${inp('place','שם האולם או המקום',v.place,'אולמי הגן')}${inp('address','כתובת',v.address,'רחוב הגפן 5, ראשון לציון')}</div>`;
 }
-function readFields(type,pre){const T=TPL[type]||TPL.other,f={};for(const x of T.f){const el=$('#'+pre+'f_'+x.k);if(el&&el.value.trim())f[x.k]=el.value.trim()}
-  const g=id=>($('#'+pre+id)?.value||'').trim();return {f,date:g('date'),time:g('time'),place:g('place'),address:g('address')}}
+function readFields(type,pre){const T=TPL[type]||TPL.other,f={};for(const x of T.f){const el=$('#'+pre+'f_'+x.k);if(el&&el.value.trim())f[x.k]=cleanName(el.value)}
+  const g=id=>cleanName($('#'+pre+id)?.value||'');return {f,date:g('date'),time:g('time'),place:g('place'),address:g('address')}}
 const missing=(type,f)=>(TPL[type]||TPL.other).f.filter(x=>x.req&&!(f||{})[x.k]).map(x=>x.label);
+let dtType='';
 function openDetails(){
-  $('#detBody').innerHTML=fieldsHTML(S.event.type,S.event,'dt_');$('#detErr').hidden=true;$('#dDet').showModal();
+  dtType=S.event.type||'other';$('#dtType').innerHTML=Object.entries(TYPES).map(([k,T])=>opt(k,T.label,k===dtType)).join('');
+  $('#dtName').value=S.event.name||'';$('#dtName').dataset.auto=S.event.autoName!==false?'1':'';$('#dtOther').value=S.event.typeLabel||'';$('#dtOtherL').hidden=dtType!=='other';
+  $('#detBody').innerHTML=fieldsHTML(dtType,S.event,'dt_');$('#detErr').hidden=true;$('#dDet').showModal();
 }
+$('#dtType').addEventListener('change',e=>{const keep=readFields(dtType,'dt_');dtType=e.target.value;$('#dtOtherL').hidden=dtType!=='other';$('#detBody').innerHTML=fieldsHTML(dtType,{...keep},'dt_');dtAuto()});
+const dtAuto=()=>{if($('#dtName').dataset.auto!=='1')return;const r=readFields(dtType,'dt_');$('#dtName').value=evTitle(dtType,r.f,$('#dtOther').value.trim())};
+$('#detBody').addEventListener('input',dtAuto);$('#dtOther').addEventListener('input',dtAuto);
+$('#dtName').addEventListener('input',()=>{$('#dtName').dataset.auto=''});
 $('#detSave').addEventListener('click',()=>{
-  const r=readFields(S.event.type,'dt_'),miss=missing(S.event.type,r.f);
+  const r=readFields(dtType,'dt_'),miss=missing(dtType,r.f),nm=cleanName($('#dtName').value),auto=$('#dtName').dataset.auto==='1',typeCh=dtType!==S.event.type;
   if(miss.length){$('#detErr').textContent='חסר: '+miss.join(', ');$('#detErr').hidden=false;return}
-  commit(()=>{const auto=S.event.autoName!==false;Object.assign(S.event,{f:r.f,date:r.date,time:r.time,place:r.place,address:r.address});if(auto)S.event.name=evTitle(S.event.type,r.f,S.event.typeLabel)},'עדכן/ה את פרטי האירוע',{layout:false});
+  commit(()=>{Object.assign(S.event,{type:dtType,typeLabel:dtType==='other'?$('#dtOther').value.trim():'',f:r.f,date:r.date,time:r.time,place:r.place,address:r.address,autoName:auto});S.event.name=auto||!nm?evTitle(dtType,r.f,S.event.typeLabel):nm},typeCh?`שינה/תה את סוג האירוע ל${TYPES[dtType].label}`:'עדכן/ה את פרטי האירוע',{layout:false});
   $('#dDet').close();toast('פרטי האירוע נשמרו');
 });
 
@@ -1683,7 +1719,7 @@ function renderRsvp(){
   if(document.activeElement!==$('#msgText'))$('#msgText').value=msgTpl(rv.kind);
   $('#msgCustom').hidden=!(S.settings.msgs&&S.settings.msgs[rv.kind]);
   $('#sigBox').hidden=rv.kind!=='thx';const sg=S.settings.sig||{};$('#sigP').checked=sg.parents!==false;$('#sigF').checked=sg.family!==false;
-  const sample=G.find(g=>hasPhone(g))||{name:'דקל (עבודה)',wife:true,count:2};
+  const sample=G.find(g=>hasPhone(g))||{name:'אורי (עבודה)',wife:true,count:2};
   $('#msgPrev').textContent=msgOf(rv.kind,sample);
   $('#rvSt').innerHTML=[['all','כולם'],['none','לא נשלח'],['wait','טרם ענו'],['yes','מגיעים'],['maybe','אולי'],['no','לא מגיעים']].map(([k,l])=>`<button data-rst="${k}" aria-pressed="${rv.st===k}">${l}</button>`).join('');
   $('#rvSide').innerHTML=opt('all','כל הצדדים')+SIDES.map(s=>opt(s,sideName(s),rv.side===s)).join('');
@@ -1720,7 +1756,7 @@ $('#rsvpView').addEventListener('change',e=>{const t=e.target;
   if(t.id==='sigP'||t.id==='sigF')return commit(()=>{S.settings.sig={parents:$('#sigP').checked,family:$('#sigF').checked}},'עדכן/ה את החתימה בהודעת התודה',{layout:false});
   if(t.id==='rvSide'){rv.side=t.value;renderRsvp()}
 });
-$('#msgText').addEventListener('input',e=>{const G=S.guests,sample=G.find(g=>hasPhone(g))||{name:'דקל (עבודה)',wife:true};$('#msgPrev').textContent=fill(e.target.value,sample)});
+$('#msgText').addEventListener('input',e=>{const G=S.guests,sample=G.find(g=>hasPhone(g))||{name:'אורי (עבודה)',wife:true};$('#msgPrev').textContent=fill(e.target.value,sample)});
 $('#rvQ').addEventListener('input',e=>{rv.q=e.target.value;renderRsvp()});
 $('#rvNext').addEventListener('click',()=>{const a=$(`#rvList a[data-wa="${rv.kind}"]`);if(a)a.click();else{rv.st='all';rv.q='';$('#rvQ').value='';renderRsvp();setTimeout(()=>$(`#rvList a[data-wa="${rv.kind}"]`)?.click(),50)}});
 $('#bWa').addEventListener('click',()=>setView('rsvp'));
