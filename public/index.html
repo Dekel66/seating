@@ -7,8 +7,8 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('seating.theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <title>סידורי הושבה</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;600;700&display=swap">
 <style>
@@ -43,7 +43,7 @@ input,select,textarea{background:var(--paper);border:1.5px solid var(--line);bor
 <body data-tab="hall" data-view="plan">
 <div id="login" hidden>
   <form class="card" id="fLogin" novalidate>
-    <div class="lhead"><img src="icon.svg" alt="" width="76" height="76"><h1>סידורי הושבה</h1><p>מוזמנים, שולחנות, מתנות והזמנות. הכל במקום אחד.</p></div>
+    <div class="lhead"><img src="icon.svg?v=6" alt="" width="76" height="76"><h1>סידורי הושבה</h1><p>מוזמנים, שולחנות, מתנות והזמנות. הכל במקום אחד.</p></div>
     <div id="lStep1" style="display:grid;gap:14px">
       <label>המייל שלך<input id="lEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right" placeholder="name@gmail.com"></label>
       <p class="hint" style="margin:0">נשלח אליך קוד של 6 ספרות. בלי סיסמה ובלי הרשמה.</p>
@@ -81,7 +81,7 @@ header.band{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;padding
 .stats{display:flex;gap:6px 22px;flex-wrap:wrap;background:var(--card);border-radius:22px;padding:12px 18px;box-shadow:0 10px 26px -20px #14283A80}
 .st b{display:block;font:400 28px/1.05 var(--d);color:var(--wine)}.st span{font-size:12.5px;color:var(--mute)}
 .st.w b{color:var(--warn)}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
+.hicons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bb.icon{position:relative}.bb.icon .dot{position:absolute;top:8px;left:9px;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--card)}
 .views{display:flex;gap:4px;background:var(--card);padding:5px;border-radius:999px;box-shadow:0 4px 14px -10px #14283A80}
 .views button{background:transparent;border:0;color:var(--mute);min-height:38px;padding:4px 16px;border-radius:999px}
 .views button[aria-pressed=true]{background:var(--wine);color:light-dark(#fff,#0F2233)}
@@ -108,22 +108,22 @@ header.band{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;padding
 <div class="app">
 <header class="band">
   <div class="brand">
-    <img class="logo" src="icon.svg" alt="" width="48" height="48">
+    <img class="logo" src="icon.svg?v=6" alt="" width="48" height="48">
     <div class="ev">
-      <div class="evrow"><input id="evName" aria-label="שם האירוע"><button class="bb evbtn" id="bEvents" hidden>האירועים שלי</button><button class="bb icon" id="bTheme" aria-label="מצב לילה" title="מצב לילה"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div>
+      <div class="evrow"><input id="evName" aria-label="שם האירוע"><button class="bb evbtn" id="bEvents" hidden>האירועים שלי</button></div>
       <div class="sub"><input id="evDate" type="date" aria-label="תאריך האירוע"><span id="who"></span><span class="ver" id="ver"></span><span class="sync" id="sync" hidden><i></i><span></span></span></div>
     </div>
   </div>
   <div class="count" id="count"></div>
   <nav class="views" id="views"><button data-v="plan">סידור הושבה</button><button data-v="rsvp">אישורי הגעה</button><button data-v="gifts">מתנות</button></nav>
   <div class="stats" id="stats"></div>
-  <div class="acts">
-    <button class="bb" id="bShare" hidden>שיתוף</button>
-    <button class="bb" id="bLog" hidden>מי שינה מה</button>
-    <button class="bb solid" id="bExport">ייצוא לאקסל</button>
-    <button class="bb" id="bUndo" title="ביטול פעולה (Ctrl+Z)">ביטול</button>
-    <button class="bb" id="bRedo" title="חזרה (Ctrl+Shift+Z)">חזרה</button>
-    <button class="bb" id="bSettings">הגדרות</button>
+  <div class="hicons" role="toolbar" aria-label="פעולות">
+    <button class="bb icon" id="bTheme" aria-label="מצב לילה" title="מצב לילה"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+    <button class="bb icon" id="bShare" hidden aria-label="שיתוף האירוע" title="שיתוף האירוע"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></button>
+    <button class="bb icon" id="bLog" hidden aria-label="עדכונים" title="עדכונים"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot" id="logDot" hidden></i></button>
+    <button class="bb icon" id="bUndo" aria-label="ביטול פעולה" title="ביטול פעולה (Ctrl+Z)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="bb icon" id="bRedo" aria-label="חזרה" title="חזרה (Ctrl+Shift+Z)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button class="bb icon" id="bSettings" hidden aria-label="הגדרות" title="הגדרות"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
   </div>
 </header>
 <button id="devFab" class="devfab" hidden aria-label="כלי מפתח" title="כלי מפתח"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M22.7 19.3 13.6 10.2a6 6 0 0 0-7.8-7.8l3.9 3.9-2.8 2.8-3.9-3.9a6 6 0 0 0 7.8 7.8l9.1 9.1a1 1 0 0 0 1.4 0l1.4-1.4a1 1 0 0 0 0-1.4Z"/></svg></button>
@@ -157,7 +157,8 @@ body[data-view=dev] main,body[data-view=gifts] main,body[data-view=rsvp] main{di
 .gr .gn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
 .gr .gc{font-size:12.5px;color:var(--mute);white-space:nowrap}
 .tp{min-width:36px;height:34px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font:400 18px/1 var(--d);color:var(--wine);background:var(--soft)}
-.tp.no{width:auto;height:28px;border-radius:10px;padding:0 9px;background:light-dark(#FDE6DC,#3D2A24);color:light-dark(#A23F1D,#FFB49F);font:600 11.5px var(--b)}
+.tp.no{width:auto;height:28px;border-radius:10px;padding:0 9px;background:light-dark(#EEF2F5,#2E2A3D);color:var(--mute);font:500 11.5px var(--b)}
+.rb.wait{background:light-dark(#EEF2F5,#2E2A3D);color:var(--mute);font-weight:500}.rb.no{background:light-dark(#FDE2DE,#4A1F1C)!important;color:light-dark(#C0392B,#FF9B8F)!important}.gr.st-no .gn{opacity:.55;text-decoration:line-through}
 .gr .ed{min-height:32px;width:32px;padding:0;border:0;background:none;color:var(--mute);display:grid;place-items:center}
 .tpick{display:grid;gap:6px}.tph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tph span{color:var(--mute);font-size:14px;flex:1}.tph button{min-height:34px}
 .tmap{border:1px solid var(--line);border-radius:14px;background:light-dark(#faf7f2,#1b1714);height:min(46vh,320px);overflow:hidden}.tmap svg{width:100%;height:100%;display:block}
@@ -166,8 +167,8 @@ body[data-view=dev] main,body[data-view=gifts] main,body[data-view=rsvp] main{di
 .tmap .tt.on circle,.tmap .tt.on rect{fill:var(--wine);stroke:var(--wine)}.tmap .tn{font-size:38px;font-weight:800;text-anchor:middle;dominant-baseline:middle;fill:#222}.tmap .tf{font-size:17px;text-anchor:middle;fill:#444}.tmap .tt.on text{fill:#fff}
 .pips{display:inline-flex;flex-wrap:wrap;max-width:64px;gap:2px;margin-inline-start:7px;vertical-align:middle}.pips i.y{background:#1f9d55}.pips b{font-size:11px;color:var(--mute);margin-inline-start:2px}.pips i{width:4px;height:10px;border-radius:2px;background:var(--line)}.pips i.f{background:var(--sc)}
 .empty{padding:30px 20px;color:var(--mute);text-align:center}
-.gfoot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--paper)}
-.gfoot button{flex:1}
+.gfoot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--paper);flex-wrap:wrap}
+.gfoot button{flex:1 1 auto}
 </style>
 <main>
 <section id="guests" aria-label="רשימת מוזמנים">
@@ -178,14 +179,15 @@ body[data-view=dev] main,body[data-view=gifts] main,body[data-view=rsvp] main{di
   </div>
   <div class="dupb" id="dupBar" hidden><span id="dupTxt"></span><button id="dupOpen">בדיקה</button></div>
   <div id="glist"></div>
-  <div class="gfoot"><button class="pri" id="bAddG">מוזמן חדש</button><button id="bBulk">הדבקה / ייבוא</button><button id="bWa">וואטסאפ</button></div>
+  <div class="gfoot"><button class="pri" id="bAddG">מוזמן חדש</button><button id="bBulk">הדבקה / ייבוא</button><button id="bWa">וואטסאפ</button><button id="bExport">ייצוא לאקסל</button></div>
 </section>
 
 <style>
 #hallWrap{display:flex;flex-direction:column;min-height:0}
 .htools{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--paper);align-items:center}
 .htools .sp{flex:1}
-.zoom{display:flex;gap:4px;align-items:center}.zoom button{min-width:42px;padding:0}
+.hallbox{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+.zoom{position:absolute;left:12px;top:12px;z-index:6;display:flex;flex-direction:column;gap:0;background:var(--card);border-radius:16px;box-shadow:0 10px 26px -14px #14283A99;overflow:hidden}.zoom button{width:46px;min-width:46px;min-height:46px;padding:0;border:0;border-radius:0;background:none;font-size:22px;display:grid;place-items:center}.zoom button+button{border-top:1px solid var(--line)}
 #bMove[aria-pressed=true],#bTilt[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #hallScroll{flex:1;overflow:auto;direction:ltr;overscroll-behavior:contain;touch-action:pan-x pan-y;background:radial-gradient(ellipse at 50% 0,light-dark(#fff,#221a1d) 0,transparent 70%),var(--paper)}
 #hallSize{position:relative}
@@ -222,7 +224,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 </style>
 <section id="hallWrap" aria-label="מפת האולם">
   <div class="htools">
-    <div class="zoom"><button id="zOut" aria-label="הקטנה">−</button><button id="zFit">התאמה</button><button id="zIn" aria-label="הגדלה">+</button></div>
+    
     <button id="bMove" aria-pressed="false">הזזת שולחנות</button>
     <button class="pri" id="bAddT">הוספת שולחנות</button>
     <button id="bAuto">הושבה אוטומטית</button>
@@ -231,7 +233,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     <button id="bTilt" aria-pressed="false">מבט תלת-ממד</button>
     <label class="chk"><input type="checkbox" id="showNames" checked> שמות ליד השולחן</label>
   </div>
-  <div id="hallScroll"><div id="hallSize"><div id="hall"></div></div></div>
+  <div class="hallbox"><div class="zoom" role="group" aria-label="זום"><button id="zIn" aria-label="הגדלה">+</button><button id="zFit" aria-label="התאמה למסך" title="התאמה למסך"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><button id="zOut" aria-label="הקטנה">−</button></div><div id="hallScroll"><div id="hallSize"><div id="hall"></div></div></div></div>
 </section>
 </main>
 
@@ -258,12 +260,14 @@ body:not([data-view=rsvp]) #rsvpView{display:none}
 .rcol label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .stack{display:flex;height:18px;border-radius:99px;overflow:hidden;background:var(--paper)}.stack i{display:block;height:100%}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px}.leg span{display:inline-flex;gap:6px;align-items:center}.leg i{width:12px;height:12px;border-radius:50%;display:inline-block}
-i.yes{background:#1f9d55}i.maybe{background:#e0a21b}i.no{background:#c2410c}i.wait{background:var(--line)}
+i.yes{background:#1f9d55}i.maybe{background:#e0a21b}i.no{background:#C0392B}i.wait{background:light-dark(#C3D3DF,#4A4462)}
 #rvList{display:grid;gap:6px;margin-top:4px}
 .rvr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--sc)}
 .rvn b{display:block;font-weight:600}.rvn small{display:block;color:var(--mute);font-size:12.5px}.rvn .rnote{color:var(--ink);font-style:italic}
-.rvc{display:flex;gap:6px;align-items:center}.rvc select{width:auto;padding:6px 8px;min-height:38px}.rvc .rn{width:64px;min-height:38px;text-align:center;font-weight:700}.rinv{font-size:12.5px;color:var(--mute);white-space:nowrap}
-.st-yes .rvc select{border-color:#1f9d55;color:#1f9d55;font-weight:700}.st-no .rvc select{border-color:#c2410c;color:#c2410c}.st-maybe .rvc select{border-color:#e0a21b}
+.rvc{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rvc select{width:auto;padding:6px 8px;min-height:38px}.rvc .rn{width:64px;min-height:38px;text-align:center;font-weight:700}.rinv{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.rseg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}.rseg button{min-height:38px;padding:2px 10px;border:0;border-radius:0;background:var(--card);font-size:13px;font-weight:500;color:var(--mute)}.rseg button+button{border-inline-start:1px solid var(--line)}
+.rseg button[aria-pressed=true].k-wait{background:light-dark(#EEF2F5,#2E2A3D);color:var(--ink)}.rseg button[aria-pressed=true].k-yes{background:#1f9d55;color:#fff}.rseg button[aria-pressed=true].k-maybe{background:#e0a21b;color:#2a1a00}.rseg button[aria-pressed=true].k-no{background:#C0392B;color:#fff}
+.rvr.st-wait,.rvr.st-none{border-inline-start-color:light-dark(#C3D3DF,#4A4462)}.rvr.st-yes{border-inline-start-color:#1f9d55}.rvr.st-no{border-inline-start-color:#C0392B}.rvr.st-maybe{border-inline-start-color:#e0a21b}
 .rva{display:flex;gap:6px}.rva button{min-height:38px;padding:4px 10px;font-size:13.5px}
 .wbtn.rem{background:#e0a21b}.wbtn.ghostw{background:transparent;color:#1f9d55;border:1px solid #1f9d55}
 .bkbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bkbar i{display:block;height:100%;background:#1f9d55;width:0;transition:width .3s}
@@ -272,6 +276,7 @@ i.yes{background:#1f9d55}i.maybe{background:#e0a21b}i.no{background:#c2410c}i.wa
 .txbadge{position:fixed;inset-inline:84px 12px;bottom:18px;z-index:60;min-height:44px;border-radius:14px;background:#1d3a66;color:#fff;border:0;font-weight:700;box-shadow:0 10px 30px -10px #0008}
 body.edtxt *:hover{outline:1px dashed #2563eb55}
 .txr{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.txr span{flex:1;display:grid}.txr s{color:var(--mute);font-size:13px}.txr small{color:var(--mute);font-size:12px}
+.feed li.up{grid-template-columns:30px minmax(0,1fr)}.up .ui{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--wine)}.up.k-yes .ui{background:#1f9d5522;color:#1f9d55}.up.k-no .ui{background:#C0392B22;color:#C0392B}.up.k-maybe .ui{background:#e0a21b22;color:#a87400}
 .rb.in{background:#2563eb22;color:#2563eb}
 .att{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.att>div{padding:10px 4px;border-radius:14px;background:light-dark(#0000000a,#ffffff10)}.att b{display:block;font-size:26px;font-weight:800}.att span{font-size:13px}.att .ok b{color:#1f9d55}.att .bad b{color:#c2410c}
 .attl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:10px;font-size:14px}.attl b{text-align:end}
@@ -281,7 +286,7 @@ body.edtxt *:hover{outline:1px dashed #2563eb55}
 .pc.in{font-weight:700;color:#2563eb}
 .rb{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;margin-inline-end:4px}.rb.yes{background:#1f9d5520;color:#1f9d55}.rb.no{background:#c2410c20;color:#c2410c}.rb.maybe{background:#e0a21b25;color:#a66f00}
 .pc.no{text-decoration:line-through;opacity:.5}
-@media(max-width:800px){.rgrid{grid-template-columns:1fr}.rvr{grid-template-columns:minmax(0,1fr) auto}.rva{grid-column:1/-1}}
+@media(max-width:800px){.rgrid{grid-template-columns:1fr}.rvr{grid-template-columns:minmax(0,1fr)}.rva{grid-column:1/-1}.rvc{width:100%}.rseg{flex:1}.rseg button{flex:1;padding:2px 4px}}
 #devView{flex:1;overflow:auto;padding:clamp(18px,3vw,36px) max(2.2vw,14px) 60px}
 body:not([data-view=dev]) #devView{display:none}
 .devhead{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:22px}
@@ -323,7 +328,8 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
  .tabs button i{display:grid;place-items:center;padding:4px 16px;border-radius:999px;transition:background .2s}
  .tabs button[aria-pressed=true]{color:var(--wine);font-weight:700}.tabs button[aria-pressed=true] i{background:var(--soft)}
  #bAddG{position:fixed;left:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:35;min-height:56px;padding:0 22px;border-radius:18px;background:var(--acc);color:var(--onacc);font-size:16px;font-weight:700;box-shadow:0 14px 28px -12px #C2501FAA;flex:none}
- body:not([data-tab=guests]) #bAddG,body[data-view=gifts] #bAddG,body[data-view=rsvp] #bAddG{display:none}
+ body:not([data-tab=guests]) #bAddG,body[data-view=gifts] #bAddG,body[data-view=rsvp] #bAddG,body.hassel #bAddG,body:has(dialog[open]) #bAddG{display:none}
+ #selBar .tohall{background:var(--acc);color:var(--onacc);border-color:transparent;font-weight:700}
  .devfab{bottom:calc(90px + env(safe-area-inset-bottom))}body[data-tab=guests] .devfab{bottom:calc(158px + env(safe-area-inset-bottom))}
  .devbar{bottom:calc(160px + env(safe-area-inset-bottom))}
  #selBar{bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -336,11 +342,11 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
  .logo{width:40px;height:40px}
  .stats{order:3;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:12px 10px;text-align:center}.st b{font-size:22px}.st span{font-size:11px;line-height:1.2;display:block}
  #evName{font-size:22px;flex:1 1 100%}
- .evrow{flex-wrap:wrap;padding-inline-end:52px}
- #bTheme{position:absolute;top:12px;left:12px}
+ .evrow{flex-wrap:wrap}
  header.band{padding-top:14px}
- .acts{order:4;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}.acts button{min-height:38px;padding:5px 10px;font-size:13.5px;flex:none}
- .htools{flex-wrap:nowrap;overflow-x:auto;position:sticky;top:0;z-index:15}.htools>*{flex:none}.htools .sp{display:none}
+ .hicons{order:1;width:100%;justify-content:flex-end;gap:6px}.hicons .bb.icon{width:42px;min-width:42px;min-height:42px}
+ .htools{flex-wrap:wrap;gap:6px;position:static}.htools>button{flex:1 1 auto;min-height:40px;padding:4px 12px;font-size:14px}.htools .sp{display:none}
+ .hallbox{flex:none}
  .count{order:2;width:100%;justify-content:center;padding:4px 0}.count .medal{width:82px;height:82px}.count .medal b{font-size:44px}
  body[data-view=gifts] #guests,body[data-view=gifts] #hallWrap,body[data-view=rsvp] #guests,body[data-view=rsvp] #hallWrap{display:none}
  .note{padding:4px 12px}
@@ -429,7 +435,8 @@ legend{font-weight:600;padding:0 6px}
 #dLog{width:min(460px,96vw);margin-inline-start:auto;margin-inline-end:0;height:100dvh;max-height:100dvh;border-radius:0;border-block:0}
 #dType,#dDemo{width:min(760px,96vw)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,42%),1fr));gap:10px}
-dialog{overflow:auto}
+dialog{overflow:auto;overscroll-behavior:contain}
+html:has(dialog[open]),body:has(dialog[open]){overflow:hidden!important}
 #dType .btns,#dDemo .btns{position:sticky;bottom:0;background:var(--card);padding:12px 0 6px;box-shadow:0 -12px 14px -12px var(--sh);flex-wrap:nowrap}
 @media(max-width:600px){.tile{min-height:78px;padding:11px}.tile b{font-size:21px}.tile small{font-size:12px}}
 .tile{display:grid;gap:5px;text-align:start;padding:14px;border-radius:16px;min-height:96px;align-content:start;border:1px solid var(--line);background:var(--paper);font-weight:400}
@@ -466,7 +473,7 @@ dialog h2{padding-inline-end:52px}
 body.locked{overflow:hidden}
 .lnk{background:none;border:0;padding:0;min-height:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
 #updBar{position:fixed;bottom:12px;left:12px;z-index:70;background:var(--wine);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600}
-.mem{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.mem span{flex:1;overflow-wrap:anywhere}.mem small{color:var(--mute)}
+.mem{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.mem span{flex:1 1 170px;overflow-wrap:break-word;word-break:normal}.mem small{color:var(--mute)}.mem>button,.mem>a{flex:none;min-height:38px;padding:4px 12px;font-size:14px}.mem span.av{flex:none}#mgrList .mem>span:not(.av){flex-basis:calc(100% - 50px)}
 .mem button{min-height:32px;padding:2px 10px;font-size:13px}
 .evl{display:grid;gap:8px;max-height:50dvh;overflow:auto}
 .evi{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
@@ -479,6 +486,7 @@ body.locked{overflow:hidden}
   <label>שם (או שם המשפחה / הזוג)<input id="gName" required autocomplete="off"></label>
   <p class="hint" style="margin:0">השם כפי שכתוב כאן יופיע בהודעה. מה שבסוגריים, למשל „אורי (עבודה)”, נשאר רק לרשימות ולא נכנס להודעות.</p>
   <div class="row"><label class="chk"><input type="checkbox" id="gWife"> ורעייתו</label><label class="chk"><input type="checkbox" id="gFam"> ומשפחתו</label></div>
+  <div id="gRsBox"><div style="font-size:14px;color:var(--mute);margin-bottom:4px">אישור הגעה</div><div class="rseg" id="gRs" role="group" aria-label="אישור הגעה"><button type="button" data-g="" class="k-wait">לא ענה</button><button type="button" data-g="yes" class="k-yes">מגיע</button><button type="button" data-g="maybe" class="k-maybe">אולי</button><button type="button" data-g="no" class="k-no">לא מגיע</button></div></div>
   <p class="mprev1" id="gPrev"></p>
   <div class="row"><label>כמה נפשות<input id="gCount" type="number" min="1" max="40" value="1" inputmode="numeric"></label>
   <label>צד<select id="gSide"></select></label></div>
@@ -552,7 +560,8 @@ body.locked{overflow:hidden}
 
 <dialog id="dShare"><div class="dlg">
   <h2>שיתוף האירוע</h2>
-  <p class="hint">מי שמופיע כאן מנהל את האירוע איתך: רואה ועורך הכל, וכל שינוי נרשם עם השם שלו. השותף נכנס לאותה כתובת, מתחבר עם המייל שלו (קוד חד-פעמי שמגיע למייל) והאירוע מופיע אצלו.</p>
+  <h3 style="margin:4px 0 0">עם בעלי השמחה</h3>
+  <p class="hint">מי שמוסיפים כאן מנהל את האירוע איתך: רואה ועורך הכל (מוזמנים, שולחנות, אישורי הגעה ומתנות), וכל שינוי נשמר אצל כולם. הוא נכנס לאותה כתובת של האפליקציה, מתחבר עם המייל שלו, והאירוע מחכה לו.</p>
   <div id="shMembers"><div id="shList"></div>
   <form id="fShare" class="row" style="padding:0;gap:8px"><input id="shEmail" type="email" inputmode="email" placeholder="המייל של השותף" autocomplete="off" required><button class="pri" style="flex:0 0 auto">הוספה</button></form></div>
   <h3 style="margin:14px 0 4px">מנהל אירוע (ביום האירוע)</h3>
@@ -570,8 +579,10 @@ body.locked{overflow:hidden}
 </div></dialog>
 
 <dialog id="dLog"><div class="dlg">
-  <h2>מי שינה מה</h2>
-  <ol class="feed" id="lgList" style="max-height:none"></ol>
+  <h2>עדכונים</h2>
+  <p class="hint" style="margin:0">רק מה שחשוב: מי אישר הגעה, מי הודיע שלא יגיע, ומי הגיע לאירוע.</p>
+  <ol class="feed" id="lgList" style="max-height:none"></ol><p class="hint" id="lgEmpty" hidden>עוד אין עדכונים. כשמישהו יאשר הגעה או יודיע שלא יגיע, זה יופיע כאן.</p>
+  <div class="btns"><button class="ghost" id="lgClose">סגירה</button></div>
 </div></dialog>
 
 <dialog id="dDup"><div class="dlg"><h2>כפילויות אפשריות</h2><p class="hint">בדיקה של שמות זהים או דומים ומספרי טלפון זהים או דומים, ברשימת המוזמנים וברשימת המתנות.</p><div class="tlist" id="dupList" style="max-height:60dvh"></div></div></dialog>
@@ -672,7 +683,7 @@ body.locked{overflow:hidden}
 <dialog id="dPlan"><div class="dlg">
   <h2>העלאת סקיצה של האולם</h2>
   <p class="hint">מצלמים או מעלים את הסקיצה שקיבלתם מהאולם. האפליקציה מזהה את השולחנות (עגולים או מלבניים), סופרת את הכיסאות סביב כל שולחן ומזהה אזורים גדולים כמו רחבה או במה. אחר כך אפשר לגרור ולתקן.</p>
-  <label class="upl big">בחירת תמונה של הסקיצה<input type="file" id="plFile" accept="image/*" hidden></label>
+  <label class="upl big">בחירת תמונה או PDF של הסקיצה<input type="file" id="plFile" accept="image/*,application/pdf,.pdf" hidden></label>
   <div id="plStage" style="display:grid;gap:10px" hidden>
     <canvas id="plCv" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"></canvas>
     <p id="plRes" style="margin:0;font-weight:600"></p>
@@ -687,6 +698,7 @@ body.locked{overflow:hidden}
 <dialog id="dDemo"><div class="dlg">
   <h2>דוגמאות</h2>
   <p class="hint" id="demoHint"></p>
+  <div class="seg" id="demoSize" role="group" aria-label="גודל הדוגמה"><button type="button" data-size="small" aria-pressed="true">דוגמה רגילה</button><button type="button" data-size="big" aria-pressed="false">לקוח מדומה גדול (מאות מוזמנים, הכל מלא)</button></div>
   <div class="tiles" id="demoTiles"></div>
   <div class="btns"><button id="demoClose">סגירה</button></div>
 </div></dialog>
@@ -709,7 +721,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.0';
+const KEY='seating.v1',APP_VERSION='6.1';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -796,6 +808,53 @@ function demoFor(type){
   return st;
 }
 
+
+// דוגמה גדולה למפתח: לקוח מדומה עם מאות מוזמנים וכל המצבים (אישורים, מנות, מתנות, נוכחות, הודעות)
+const DEMO_WED=[['bride','הורי הכלה ואחים',1,4,'couple'],['groom','הורי החתן ואחים',1,4,'couple'],['bride','סבים וסבתות',1,2,'couple'],['groom','סבים וסבתות',1,2,'couple'],
+ ['bride','דודים ובני דודים – צד אבא',2,9,'fam'],['bride','דודים ובני דודים – צד אמא',2,9,'fam'],['groom','דודים ובני דודים – צד אבא',2,9,'fam'],['groom','דודים ובני דודים – צד אמא',2,8,'fam'],
+ ['bride','חברות מהתיכון',4,12,'single'],['bride','חברות מהצבא',4,9,'couple'],['bride','עבודה',5,10,'single'],['groom','חברים מהצבא',4,14,'single'],['groom','חברים מהאוניברסיטה',4,10,'couple'],
+ ['groom','עבודה',5,10,'single'],['both','שכנים',5,8,'couple'],['both','חברים משותפים',3,12,'couple'],['both','קהילה ובית הכנסת',5,6,'fam']];
+function demoBig(type){
+  let seed=([...type].reduce((a,c)=>a*31+c.charCodeAt(0),7)+99)>>>0;const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296),pick=a=>a[Math.floor(rnd()*a.length)];
+  const LN=['כהן','לוי','מזור','פרץ','ביטון','אברהם','פרידמן','דהן','אזולאי','גבאי','שלום','חדד','עמר','יוסף','בן דוד','שטרן','גולן','רוזן','אוחיון','נחום','שפירא','ברק','אלון','סויסה','מלכה','טל','אוחנה','זכאי','ממן','קורן'];
+  const M=['יוסי','דוד','משה','אבי','רון','עומר','איתי','נועם','אלון','גיל','יונתן','עידו','אסף','ברק','רועי','מתן','אלעד','תומר','שי','אורי','אריאל','ניר','עמית','יואב'],F=['מיכל','רונית','שירה','נועה','יעל','הדס','מאיה','טל','ליאת','קרן','דנה','שני','נוי','רחל','אסתר','אביגיל','ספיר','ליה','אורית','חן'];
+  const T=TYPES[type]||TYPES.other,L=type==='wedding'?DEMO_WED:(DEMO[type]||DEMO.other).map(x=>[x[0],x[1],x[2],Math.ceil(x[3]*3),x[4]]),G=[];
+  for(const [side,group,close,n,kind] of L)for(let i=0;i<n;i++){
+    const ln=pick(LN);let name,count=1,wife=false,fam=false;
+    if(kind==='fam'){if(rnd()<.5){name=`משפחת ${ln}`}else{name=`${pick(M)} ${ln}`;fam=true}count=3+Math.floor(rnd()*3)}
+    else if(kind==='couple'){if(rnd()<.35){name=`${pick(M)} ${ln}`;wife=true}else name=`${pick(F)} ו${pick(M)} ${ln}`;count=2}
+    else{name=`${kind==='kidf'?pick(F):kind==='kidm'?pick(M):rnd()<.5?pick(F):pick(M)} ${ln}`;if(rnd()<.15)name+=` (${pick(['עבודה','צבא','שכונה','לימודים'])})`}
+    if(G.some(g=>g.name===name)){i--;continue}
+    const ph='05'+pick(['0','2','3','4','8'])+'-'+String(1000000+Math.floor(rnd()*8999999));
+    G.push({id:uid(),name,count,side,group,close,phone:rnd()<.93?ph:'',note:rnd()<.06?pick(['מגיעים מחו״ל','צריכים חניה נגישה','להושיב ליד הרחבה','לא ליד הרמקולים']):'',table:null,wife,fam,rt:rid(10)});
+  }
+  const now=Date.now(),day=864e5,ppl=sum(G,g=>g.count),seats=T.seats||12;
+  const st=blankFor(type,{who:T.ph,typeLabel:type==='other'?'ערב חגיגי':'',tables:Math.ceil(ppl*.8/seats)+2,date:new Date(now+21*day).toISOString().slice(0,10),time:'19:30',place:'אולמי הגן',address:'הנרקיס 12, ראשון לציון'});
+  st.event.sample=true;st.event.name=(type==='other'?'ערב חגיגי':T.hero?`${T.hero} ${T.ph}`:T.label)+' – 300 מוזמנים';st.guests=G;
+  const ML=['veg','vegan','glatt','gf','kids'];
+  for(const g of G){const r=rnd();g.sent=now-(10+Math.floor(rnd()*20))*day;
+    if(r<.58){const n=Math.max(1,g.count+(rnd()<.15?(rnd()<.5?-1:1):0)),meals={};
+      if(rnd()<.14)meals.veg=1+Math.floor(rnd()*Math.min(2,n));if(rnd()<.05)meals.vegan=1;if(rnd()<.12)meals.glatt=n;if(rnd()<.04)meals.gf=1;if(g.count>=3&&rnd()<.5)meals.kids=Math.min(n-1,1+Math.floor(rnd()*2));
+      for(const k in meals)if(!meals[k]||meals[k]>n)delete meals[k];
+      g.rsvp={s:'yes',n,t:now-Math.floor(rnd()*9)*day,via:rnd()<.8?'link':'manual',...(Object.keys(meals).length?{meals}:{}),note:rnd()<.08?pick(['אלרגיה לבוטנים','צריכים כיסא תינוק','מגיעים מאוחר','כיסא גלגלים']):''}}
+    else if(r<.70)g.rsvp={s:'no',n:0,t:now-Math.floor(rnd()*9)*day,via:'link',note:rnd()<.3?pick(['בחו״ל באותו תאריך','מזל טוב! מצטערים שלא נוכל','חתונה במשפחה באותו ערב']):''};
+    else if(r<.78)g.rsvp={s:'maybe',n:g.count,t:now-Math.floor(rnd()*5)*day,via:'link'};
+    else if(rnd()<.6)g.rem=now-2*day;
+    if(g.rsvp?.s==='yes'&&rnd()<.5)g.day=now-day;
+  }
+  // הושבה: מי שאישר או לא ענה, לפי קבוצות
+  const tabs=st.tables,used2=t=>sum(G.filter(x=>x.table===t.id),eff),at=t=>G.filter(x=>x.table===t.id);
+  for(const g of [...G].filter(g=>g.rsvp?.s!=='no').sort((a,b)=>a.close-b.close||a.group.localeCompare(b.group))){const c=eff(g)||1;
+    const t=tabs.find(t=>t.seats-used2(t)>=c&&at(t).some(x=>x.group===g.group))||tabs.find(t=>!at(t).length&&t.seats>=c)||tabs.find(t=>t.seats-used2(t)>=c&&at(t).some(x=>x.side===g.side));
+    if(t&&rnd()<.93)g.table=t.id}
+  // מתנות ונוכחות (כאילו האירוע כבר בעיצומו)
+  for(const g of G){if(g.rsvp?.s==='yes'&&rnd()<.6)g.gift={amount:Math.round(pick([250,300,360,400,500,600,700,800,1000,1200])*(g.count>2?1.4:1)/10)*10,method:pick(METHODS)};
+    if(g.rsvp?.s==='yes'&&rnd()<.78)g.arr={n:Math.max(1,eff(g)-(rnd()<.12?1:0)),t:now-Math.floor(rnd()*7200e3),by:'מנהל האירוע'};
+    else if(!g.rsvp&&rnd()<.15)g.arr={n:g.count,t:now-Math.floor(rnd()*7200e3),by:'מנהל האירוע'}}
+  st.gifts=[{id:uid(),name:'זוג מהשכונה (לא ברשימה)',phone:'',side:'both',group:'',amount:400,method:'ביט'},{id:uid(),name:'חברים מהעבודה – מתנה משותפת',phone:'',side:'both',group:'',amount:1500,method:'העברה'}];
+  return st;
+}
+
 function sample(){
   const L=[
   ['רינה ושמואל לוי (הורי הכלה)',2,'bride','הורי הכלה ואחים',1],['יעל ותומר לוי',2,'bride','הורי הכלה ואחים',1],['אורי לוי',1,'bride','הורי הכלה ואחים',1],
@@ -855,7 +914,7 @@ function renderTop(){
     .map(([n,l,w])=>`<div class="st${w?' w':''}"><b>${n}</b><span>${l}</span></div>`).join('');
   if(document.activeElement!==$('#evName'))$('#evName').value=S.event.name||'';
   $('#evDate').value=S.event.date||'';
-  $('#sampleNote').hidden=!S.event.sample;renderCount();$('#ver').textContent=verText();$$('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(['gifts','rsvp'].includes(document.body.dataset.view)?document.body.dataset.view:'plan')));
+  $('#sampleNote').hidden=!S.event.sample;renderCount();$('#ver').textContent=verText();$('#ver').hidden=!C.dev;$('#bSettings').hidden=!devUI();$$('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(['gifts','rsvp'].includes(document.body.dataset.view)?document.body.dataset.view:'plan')));
   $('#bUndo').disabled=!hist.length;$('#bRedo').disabled=!fut.length;
   const cloud=C.mode==='cloud';
   $('#bShare').hidden=$('#bLog').hidden=$('#bEvents').hidden=!cloud;
@@ -887,7 +946,7 @@ function renderGuests(){
     if(g.group!==cg){cg=g.group;const all=S.guests.filter(x=>x.side===cs&&x.group===cg);
       h+=`<div class="grp"><h4><span>${esc(cg||'ללא שיוך')}</span><span>${sum(all.filter(x=>x.table),x=>+x.count||1)} מתוך ${sum(all,x=>+x.count||1)}</span></h4></div>`}
     const t=g.table&&tById(g.table);
-    h+=`<div class="gr s-${g.side}${sel===g.id?' on':''}" data-guest="${g.id}"><span class="gn">${esc(g.name)}${pips(g)}</span><span class="gc">${rb(g)}${eff(g)>1||g.count>1?' '+(g.rsvp?.s==='yes'?eff(g):g.count)+' נפשות':''}</span>${t?`<span class="tp" title="שולחן ${t.num}">${t.num}</span>`:'<span class="tp no">ממתין</span>'}<button class="ed" data-edit="${g.id}" aria-label="עריכת ${esc(g.name)}"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M11 2.5l2.5 2.5-7.5 7.5H3.5V10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>`;
+    h+=`<div class="gr s-${g.side}${g.rsvp?.s==='no'?' st-no':''}${sel===g.id?' on':''}" data-guest="${g.id}"><span class="gn">${esc(g.name)}${pips(g)}</span><span class="gc">${rb(g)}${eff(g)>1||g.count>1?' '+(g.rsvp?.s==='yes'?eff(g):g.count)+' נפשות':''}</span>${t?`<span class="tp" title="שולחן ${t.num}">${t.num}</span>`:g.rsvp?.s==='no'?'':'<span class="tp no">בלי שולחן</span>'}<button class="ed" data-edit="${g.id}" aria-label="עריכת ${esc(g.name)}"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M11 2.5l2.5 2.5-7.5 7.5H3.5V10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>`;
   }
   $('#glist').innerHTML=h+'</div></section>';
   $('#groupsDL').innerHTML=[...new Set([...groups(),...(S.settings.groupHints||[])])].map(g=>`<option value="${esc(g)}">`).join('');
@@ -933,10 +992,10 @@ function renderHall(){
 }
 function placeAll(){for(const t of S.tables){const el=$(`#hall [data-table="${t.id}"]`);if(el){el.style.left=t.x+'px';el.style.top=t.y+'px'}}sizeHall()}
 function renderSel(){
-  const b=$('#selBar'),g=sel&&gById(sel);if(!g){b.hidden=true;return}
-  b.hidden=false;b.innerHTML=`<span>נבחר: <b>${esc(g.name)}</b>${g.count>1?' ('+g.count+')':''}. הקישו על שולחן כדי להושיב.</span><span style="display:flex;gap:6px">${g.table?'<button data-act="unseat">הוצאה מהשולחן</button>':''}<button data-act="cancel">ביטול</button></span>`;
+  const b=$('#selBar'),g=sel&&gById(sel);document.body.classList.toggle('hassel',!!g);if(!g){b.hidden=true;return}
+  b.hidden=false;const onHall=document.body.dataset.tab==='hall'||!matchMedia('(max-width:900px)').matches;b.innerHTML=`<span>נבחר: <b>${esc(g.name)}</b>${g.count>1?' ('+g.count+')':''}. ${onHall?'הקישו על שולחן כדי להושיב.':'עברו לאולם והקישו על שולחן כדי להושיב.'}</span><span style="display:flex;gap:6px">${onHall?'':'<button data-act="tohall" class="tohall">לאולם ←</button>'}${g.table?'<button data-act="unseat">הוצאה מהשולחן</button>':''}<button data-act="cancel">ביטול</button></span>`;
 }
-function render(){theme();renderTop();renderGuests();renderDupBar();renderHall();renderSel();const v=document.body.dataset.view;if(v==='dev')renderDev();if(v==='gifts')renderGifts();if(v==='rsvp')renderRsvp()}
+function render(){theme();renderTop();try{logDot()}catch(e){}renderGuests();renderDupBar();renderHall();renderSel();const v=document.body.dataset.view;if(v==='dev')renderDev();if(v==='gifts')renderGifts();if(v==='rsvp')renderRsvp()}
 
 /* ---------- מניעת חפיפה: כל שולחן מקבל מקום פנוי משלו ---------- */
 function tidy(keep=[],yieldId=null){
@@ -1042,15 +1101,16 @@ function tap(p){
   if(sel){const id=sel;sel=null;return seat(id,p.id)}
   openTable(p.id);
 }
-$('#selBar').addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;const id=sel;sel=null;if(a==='unseat')unseat(id);else render()});
+$('#selBar').addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;if(a==='tohall'){setTab('hall');renderSel();return}const id=sel;sel=null;if(a==='unseat')unseat(id);else render()});
 $('#hall').addEventListener('keydown',e=>{const t=e.target.closest('[data-table]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap({kind:'table',id:t.dataset.table})}});
 
 /* ---------- מוזמן ---------- */
 const opt=(v,l,s)=>`<option value="${esc(v)}"${s?' selected':''}>${esc(l)}</option>`;
 function fillSelects(){const so=SIDES.map(s=>opt(s,sideName(s))).join(''),co=[1,2,3,4,5].map(i=>opt(i,`${i} – ${cl(i)}`)).join('');$('#gSide').innerHTML=so;$('#bSide').innerHTML=so;$('#gClose').innerHTML=co;$('#bClose').innerHTML=co;$('#bClose').value='3'}
 let editId=null,gConfirm=false;
+$('#gRs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||!editId)return;setRsvp(editId,{s:b.dataset.g});$$('#gRs button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function openGuest(id){
-  fillSelects();editId=id;const g=id?gById(id):{name:'',count:1,side:ui.side!=='all'?ui.side:'bride',group:'',close:3,phone:'',note:'',table:null};
+  fillSelects();editId=id;$('#gRsBox').hidden=!id;if(id){const s0=gById(id).rsvp?.s||'';$$('#gRs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===s0))}const g=id?gById(id):{name:'',count:1,side:ui.side!=='all'?ui.side:'bride',group:'',close:3,phone:'',note:'',table:null};
   $('#gTitle').textContent=id?'עריכת מוזמן':'מוזמן חדש';
   $('#gName').value=g.name;$('#gWife').checked=!!g.wife;$('#gFam').checked=!!g.fam;gPrev();$('#gCount').value=g.count;$('#gSide').value=g.side;$('#gGroup').value=g.group;$('#gClose').value=g.close;$('#gPhone').value=g.phone;$('#gNote').value=g.note;
   $('#gTable').innerHTML=opt('','ללא שולחן')+[...S.tables].sort((a,b)=>a.num-b.num).map(t=>opt(t.id,`שולחן ${t.num}${t.name?' – '+t.name:''} (${used(t.id)}/${t.seats})`,t.id===g.table)).join('');
@@ -1279,7 +1339,7 @@ async function pullLog(announce){
   if(C.mode!=='cloud'||!C.id)return;
   try{const rows=await api(`/events/${C.id}/log?after=${C.logMax}`);if(!rows.length)return;
     const first=!C.logMax;C.logMax=Math.max(C.logMax,...rows.map(r=>r.id));
-    C.log=C.log.filter(x=>!x.mine);C.log=[...rows,...C.log].sort((a,b)=>b.t-a.t).slice(0,300);
+    C.log=C.log.filter(x=>!x.mine);C.log=[...rows,...C.log].sort((a,b)=>b.t-a.t).slice(0,300);try{logDot()}catch(e){}
     const others=rows.filter(r=>r.by!==C.email);
     if(announce&&!first&&others.length)toast(`${short(others[0].by)} ${others[0].msg}${others.length>1?` (ועוד ${others.length-1} שינויים)`:''}`,4200);
     if($('#dLog').open)renderLog();
@@ -1350,8 +1410,16 @@ $('#evClose').addEventListener('click',()=>$('#dEvents').close());
 
 /* ---------- יומן "מי שינה מה" ---------- */
 const feedItem=x=>`<li><span class="av" style="--h:${hue(x.by)}">${esc((short(x.by)[0]||'·').toUpperCase())}</span><div><b>${esc(x.by===C.email?'את/ה':short(x.by))}</b> ${esc(x.msg)}${x.name?` <small>באירוע ${esc(x.name)}</small>`:''}<small>${esc(ago(x.t))}</small></div></li>`;
-function renderLog(){$('#lgList').innerHTML=C.log.length?C.log.map(feedItem).join(''):'<li class="hint">עוד אין שינויים רשומים.</li>'}
-$('#bLog').addEventListener('click',async()=>{await pullLog();renderLog();$('#dLog').showModal()});
+// עדכונים: נבנים מהנתונים עצמם (אישורי הגעה, הודעות שלא יגיעו, הגעה בפועל), כך שתמיד מעודכנים
+function updates(){const U=[];for(const g of S.guests){const r=g.rsvp;
+    if(r&&r.t)U.push({t:r.t,name:g.name,k:r.s,msg:r.s==='yes'?`אישר/ה הגעה (${r.n||eff(g)})`:r.s==='no'?'הודיע/ה שלא יגיע/ו':'עוד לא בטוח/ה',via:r.via});
+    if(g.arr&&g.arr.t)U.push({t:g.arr.t,name:g.name,k:'in',msg:`הגיע/ה לאירוע (${g.arr.n})`})}
+  return U.sort((a,b)=>b.t-a.t).slice(0,200)}
+function renderLog(){const U=updates(),ic={yes:'✓',no:'✗',maybe:'?',in:'★'};
+  $('#lgList').innerHTML=U.length?U.map(u=>`<li class="up k-${u.k}"><span class="ui">${ic[u.k]||'·'}</span><div><b>${esc(u.name)}</b> ${esc(u.msg)}<small>${esc(ago(u.t))}${u.via==='link'?' · דרך הקישור':''}</small></div></li>`).join(''):'';
+  $('#lgEmpty').hidden=!!U.length;try{localStorage.setItem('seating.seen.'+C.id,String(U[0]?.t||0))}catch(e){}$('#logDot').hidden=true}
+function logDot(){const U=updates(),seen=+(ls('seating.seen.'+C.id)||0);$('#logDot').hidden=!(U[0]&&U[0].t>seen)}
+$('#bLog').addEventListener('click',async()=>{await pullLog();renderLog();$('#dLog').showModal()});$('#lgClose').addEventListener('click',()=>$('#dLog').close());
 
 /* ---------- לשונית מפתח ---------- */
 let dvData=null,dvAt=0;
@@ -1386,7 +1454,7 @@ $('#dvCopy').addEventListener('click',async()=>{try{await navigator.clipboard.wr
 $('#dvClear').addEventListener('click',()=>{try{Object.keys(localStorage).filter(k=>k.startsWith(KEY+'.')).forEach(k=>localStorage.removeItem(k))}catch(e){}toast('המטמון נוקה')});
 $('#dvReload').addEventListener('click',()=>location.reload());
 $('#dvCheck').addEventListener('click',async()=>{const v=C.appVer;await checkVer(true);toast(C.appVer&&C.appVer!==v?'נמצאה גרסה חדשה':'זו הגרסה האחרונה')});
-function setView(v){document.body.dataset.view=v;if(v!=='plan'){document.body.dataset.tab=v;$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===v))}
+function setView(v){if(document.body.dataset.view!==v)requestAnimationFrame(()=>scrollTo(0,0));document.body.dataset.view=v;if(v!=='plan'){document.body.dataset.tab=v;$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===v))}
   if(v==='dev')renderDev();if(v==='gifts')renderGifts();if(v==='rsvp')renderRsvp();renderTop()}
 $('#views').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;if(v==='plan')setTab(matchMedia('(max-width:900px)').matches?'guests':'hall');else setView(v)});
 
@@ -1410,8 +1478,9 @@ $('#zIn').addEventListener('click',()=>setZoom(ui.zoom*1.2));$('#zOut').addEvent
 $('#bTilt').addEventListener('click',e=>{ui.tilt=!ui.tilt;e.currentTarget.setAttribute('aria-pressed',ui.tilt);sizeHall();if(ui.tilt)toast('מבט תלת-ממד. אפשר לגרור אורחים לשולחנות; להזזת שולחנות חוזרים למבט רגיל.')});
 $('#hallScroll').addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZoom(ui.zoom*(e.deltaY<0?1.1:1/1.1))}},{passive:false});
 function setTab(t){
-  if(t==='dev'||t==='gifts'||t==='rsvp'){const tb=$('#tabs');if(tb.offsetParent&&scrollY>tb.offsetTop)scrollTo(0,tb.offsetTop);return setView(t)}
-  const tb=$('#tabs');if(document.body.dataset.tab!==t&&matchMedia('(max-width:900px)').matches&&scrollY>0||(t==='hall'&&tb.getBoundingClientRect().top>0&&tb.offsetParent))requestAnimationFrame(()=>scrollTo(0,tb.offsetTop));
+  // כל מעבר בין לשוניות מתחיל מראש הדף
+  const changed=(document.body.dataset.view==='plan'?document.body.dataset.tab:document.body.dataset.view)!==t;if(changed)requestAnimationFrame(()=>scrollTo(0,0));
+  if(t==='dev'||t==='gifts'||t==='rsvp')return setView(t);
   document.body.dataset.view='plan';document.body.dataset.tab=t;if(document.querySelector('#bDevPanel'))renderTop();$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
   if(t==='hall')requestAnimationFrame(()=>{if(tidy()){placeAll();persist()}if(ui.zoom===1)fitZoom()});
 }
@@ -1476,7 +1545,8 @@ function openDemos(){
   $('#demoHint').textContent=C.mode==='cloud'?'כל דוגמה נפתחת כאירוע חדש ברשימה שלך, עם שמות ונתונים מומצאים בלבד.':'הדוגמה מחליפה את מה שמוצג עכשיו (אפשר לבטל עם „ביטול”). השמות והנתונים מומצאים.';
   $('#demoTiles').innerHTML=Object.entries(TYPES).map(([k,T])=>tileHTML(k,T,'data-demo').replace('מקלידים בעצמכם','אירוע כללי')).join('');$('#dDemo').showModal();
 }
-$('#demoTiles').addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if(!b)return;const st=demoFor(b.dataset.demo);if(C.mode==='cloud')st.event.name='דוגמה: '+st.event.name;$('#dDemo').close();applyNew(st,`טען/ה דוגמה: ${st.event.name}`,C.mode==='cloud'?'demo':'replace')});
+let demoSize='small';$('#demoSize').addEventListener('click',e=>{const b=e.target.closest('[data-size]');if(!b)return;demoSize=b.dataset.size;$$('#demoSize button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#demoTiles').addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if(!b)return;if(!devUI())return;const st=demoSize==='big'?demoBig(b.dataset.demo):demoFor(b.dataset.demo);if(C.mode==='cloud')st.event.name='דוגמה: '+st.event.name;$('#dDemo').close();applyNew(st,`טען/ה דוגמה: ${st.event.name}`,C.mode==='cloud'?'demo':'replace')});
 $('#demoClose').addEventListener('click',()=>$('#dDemo').close());
 
 /* ---------- התאמה אישית ---------- */
@@ -1719,7 +1789,7 @@ const waLink=g=>waTo(g,msgFor(g));
 const hasPhone=g=>normPhone(g.phone).length>=9;
 const RSL={yes:'מגיע/ה',no:'לא מגיע/ה',maybe:'אולי',wait:'טרם ענה',none:'לא נשלח'};
 const rst=g=>g.rsvp&&g.rsvp.s||(g.sent?'wait':'none');
-const rb=g=>{if(g.arr)return `<span class="rb in" title="נכח/ה באירוע">נכח ${g.arr.n}</span>`;const s=g.rsvp&&g.rsvp.s;return s==='yes'?`<span class="rb yes" title="אישר/ה הגעה">✓ ${eff(g)}</span>`:s==='no'?'<span class="rb no" title="לא מגיע/ה">✗</span>':s==='maybe'?'<span class="rb maybe" title="אולי">?</span>':''};
+const rb=g=>{if(g.arr)return `<span class="rb in" title="נכח/ה באירוע">נכח ${g.arr.n}</span>`;const s=g.rsvp&&g.rsvp.s;return s==='yes'?`<span class="rb yes" title="אישר/ה הגעה">✓ מגיע ${eff(g)}</span>`:s==='no'?'<span class="rb no">לא מגיע</span>':s==='maybe'?'<span class="rb maybe">אולי</span>':'<span class="rb wait">לא ענה</span>'};
 const KF={inv:'sent',rem:'rem',day:'day',thx:'thx'};
 const anyArr=()=>S.guests.some(g=>g.arr);
 function eligible(k,g){if(!hasPhone(g)||(g[KF[k]]&&!(rv.again&&devUI())))return false;
@@ -1792,7 +1862,7 @@ function renderRsvp(){
   $('#rvList').innerHTML=list.map(g=>{const s=rst(g),r=g.rsvp||{},sentK=g[KF[rv.kind]];
     const act=!hasPhone(g)?'<span class="hint">אין טלפון</span>':eligible(rv.kind,g)?`<a class="wbtn${rv.kind==='rem'?' rem':''}" target="_blank" rel="noopener" href="${esc(waTo(g,msgOf(rv.kind,g)))}" data-wa="${rv.kind}" data-id="${g.id}">${kl}</a>`:sentK?(devUI()?`<a class="wbtn${rv.kind==='rem'?' rem':''}" target="_blank" rel="noopener" href="${esc(waTo(g,msgOf(rv.kind,g)))}" data-wa="${rv.kind}" data-id="${g.id}">${kl} שוב</a>`:`<span class="rsent">${kl} נשלח/ה</span>`):'';
     return `<div class="rvr s-${g.side} st-${s}"><div class="rvn"><b>${esc(g.name)}${g.arr?` <span class="rb in">נכח ${g.arr.n}</span>`:''}</b><small>${esc([g.group,g.phone,g.sent?`הזמנה ${ago(g.sent)}`:'',g.rem?`תזכורת ${ago(g.rem)}`:'',r.via==='link'&&r.t?`ענה בקישור ${ago(r.t)}`:'',r.s==='yes'?mealsTxt(r.meals):''].filter(Boolean).join(' | '))}</small>${r.note?`<small class="rnote">${esc(r.note)}</small>`:''}</div>
-    <div class="rvc"><select data-rs="${g.id}" aria-label="סטטוס">${opt('','טרם ענה',!r.s)}${['yes','maybe','no'].map(k=>opt(k,RSL[k],r.s===k)).join('')}</select>${r.s==='yes'?`<input class="rn" type="number" min="1" max="60" inputmode="numeric" data-rn="${g.id}" value="${eff(g)}" aria-label="כמה מגיעים">`:`<span class="rinv">${+g.count||1} הוזמנו</span>`}</div>
+    <div class="rvc"><div class="rseg" role="group" aria-label="סטטוס הגעה">${[['','לא ענה'],['yes','מגיע'],['maybe','אולי'],['no','לא מגיע']].map(([k,l])=>`<button type="button" data-rs2="${g.id}" data-v="${k}" class="k-${k||'wait'}" aria-pressed="${(r.s||'')===k}">${l}</button>`).join('')}</div>${r.s==='yes'?`<input class="rn" type="number" min="1" max="60" inputmode="numeric" data-rn="${g.id}" value="${eff(g)}" aria-label="כמה מגיעים">`:`<span class="rinv">${+g.count||1} הוזמנו</span>`}</div>
     <div class="rva">${act}${canFiles&&hasPhone(g)&&rv.kind==='inv'?`<button data-share="${g.id}">עם הקובץ</button>`:''}</div></div>`}).join('')||'<div class="empty">אין מוזמנים בסינון הזה.</div>';
   renderInvBox();renderCover();
 }
@@ -1804,6 +1874,7 @@ $('#rsvpView').addEventListener('click',e=>{
   const a=e.target.closest('[data-wa]');if(a){const id=a.dataset.id,k=a.dataset.wa;setTimeout(()=>markSent(id,k),400);return}
   const s=e.target.closest('[data-share]');if(s)return shareFile(s.dataset.share);
   const st=e.target.closest('[data-rst]');if(st){rv.st=st.dataset.rst;renderRsvp();return}
+  const r2=e.target.closest('[data-rs2]');if(r2){setRsvp(r2.dataset.rs2,{s:r2.dataset.v});return}
   const kd=e.target.closest('[data-kind]');if(kd){rv.kind=kd.dataset.kind;renderRsvp();return}
   if(e.target.id==='msgSave'||e.target.id==='msgReset'){if(!devUI())return;const reset=e.target.id==='msgReset',sc=$('#msgScope').value,v=$('#msgText').value.trim();
     if(sc==='event'){commit(()=>{S.settings.msgs||={};if(reset||!v)delete S.settings.msgs[rv.kind];else S.settings.msgs[rv.kind]=v},(reset?'החזיר/ה את הנוסח המובנה של ה':'עדכן/ה את נוסח ה')+KLOG[rv.kind],{layout:false});toast(reset?'הנוסח באירוע הזה חזר לרגיל':'הנוסח נשמר לאירוע הזה בלבד');return}
@@ -1958,9 +2029,20 @@ function planPreview(){
   $('#plGo').disabled=!r.tables.length;
 }
 async function openPlan(){PL=null;$('#plFile').value='';$('#plStage').hidden=true;$('#plSens').value=50;$('#plSeats').value=S.settings.seats||12;$('#plKeep').checked=true;$('#plMode').value=S.tables.length?'replace':'replace';$('#dPlan').showModal()}
+// PDF: העמוד הראשון הופך לתמונה בעזרת pdf.js (נטען רק כשצריך)
+let pdfjs=null;
+async function pdfToImage(f){
+  if(!pdfjs){await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+    pdfjs=window.pdfjsLib;pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+  const doc=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise,pg=await doc.getPage(1),v0=pg.getViewport({scale:1}),k=Math.min(4,1800/Math.max(v0.width,v0.height)),vp=pg.getViewport({scale:k});
+  const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  await pg.render({canvasContext:x,viewport:vp}).promise;return createImageBitmap(c);
+}
 $('#plFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
-  if(!f.type.startsWith('image/'))return toast('צריך תמונה (צילום או סריקה של הסקיצה)');
-  try{const img=await createImageBitmap(f);PL={img,file:f,r:detectPlan(img,50)};$('#plStage').hidden=false;planPreview()}catch(err){toast('לא הצלחתי לקרוא את התמונה')}});
+  const isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+  if(!f.type.startsWith('image/')&&!isPdf)return toast('צריך תמונה או קובץ PDF של הסקיצה');
+  if(isPdf)toast('פותח את ה-PDF…');
+  try{const img=isPdf?await pdfToImage(f):await createImageBitmap(f);PL={img,file:f,r:detectPlan(img,50)};$('#plStage').hidden=false;planPreview()}catch(err){toast(isPdf?'לא הצלחתי לפתוח את ה-PDF. אפשר לצלם את המסך של הסקיצה ולהעלות תמונה.':'לא הצלחתי לקרוא את התמונה')}});
 $('#plSens').addEventListener('input',()=>{if(!PL)return;PL.r=detectPlan(PL.img,+$('#plSens').value);planPreview()});
 $('#plSeats').addEventListener('input',planPreview);
 $('#plGo').addEventListener('click',async()=>{
@@ -2116,7 +2198,7 @@ buildTxt();
 /* ---------- הפעלה ---------- */
 $$('dialog').forEach(d=>{const b=document.createElement('button');b.type='button';b.className='x';b.setAttribute('aria-label','סגירה');b.innerHTML=XSVG;b.addEventListener('click',()=>d.close());d.prepend(b)});
 render();setTab(matchMedia('(max-width:900px)').matches?'guests':'hall');
-try{if(sessionStorage.getItem('seating.updated')){sessionStorage.removeItem('seating.updated');setTimeout(()=>toast(`האפליקציה עודכנה ל${verText()}`,4000),900)}}catch(e){}
+try{if(sessionStorage.getItem('seating.updated')){sessionStorage.removeItem('seating.updated');setTimeout(()=>toast(C.dev?`האפליקציה עודכנה ל${verText()}`:'האפליקציה עודכנה לגרסה החדשה',4000),900)}}catch(e){}
 if(fresh0){placeNew(S.tables)}
 function settle(){renderHall();if(tidy()){placeAll();saveLocal();if(C.mode==='cloud'){C.dirty=true;C.seq++;pushSoon()}}fitZoom()}
 requestAnimationFrame(settle);
