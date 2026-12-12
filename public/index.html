@@ -88,7 +88,9 @@ header.band::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;back
 .count .ctx{display:grid;line-height:1.15}.count .ctx span{font-size:14px;opacity:.85}.count .ctx strong{font:400 26px/1.1 var(--d)}.count .ctx small{font-size:12.5px;opacity:.75;margin-top:3px}
 .count.empty .bb{min-height:40px}
 .ver{opacity:.7}
-.devbar{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:7px max(2.2vw,14px);background:var(--ink);color:var(--paper);font-size:13.5px}
+.devbar{position:fixed;left:14px;right:14px;bottom:86px;z-index:56;max-width:760px;margin-inline:auto;display:flex;gap:10px 12px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:20px;background:var(--ink);color:var(--paper);font-size:13.5px;box-shadow:0 20px 50px -18px #000a;max-height:60vh;overflow:auto}
+.devfab{position:fixed;left:16px;bottom:18px;z-index:57;width:58px;height:58px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);border:2px solid color-mix(in srgb,var(--paper) 25%,transparent);box-shadow:0 12px 30px -10px #000b}
+.devfab[aria-expanded=true]{background:var(--accent,#6e1d36)}
 .devbar .seg{background:transparent;border:1px solid color-mix(in srgb,currentColor 30%,transparent);padding:3px;border-radius:12px}
 .devbar .seg button{min-height:32px;padding:2px 14px;font-size:13.5px;color:inherit}
 .devbar .seg button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
@@ -121,9 +123,10 @@ header.band::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;back
     <button class="bb" id="bSettings">הגדרות</button>
   </div>
 </header>
+<button id="devFab" class="devfab" hidden aria-label="כלי מפתח" title="כלי מפתח"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M22.7 19.3 13.6 10.2a6 6 0 0 0-7.8-7.8l3.9 3.9-2.8 2.8-3.9-3.9a6 6 0 0 0 7.8 7.8l9.1 9.1a1 1 0 0 0 1.4 0l1.4-1.4a1 1 0 0 0 0-1.4Z"/></svg></button>
 <div class="devbar" id="devbar" hidden>
   <div class="seg" id="asSeg"><button data-as="dev">תצוגת מפתח</button><button data-as="client">תצוגת לקוח</button></div>
-  <div class="tools" id="dvTools"><button id="bDevPanel" aria-pressed="false">לוח מערכת</button><button id="bDemos">דוגמאות</button><button id="bCustom">התאמה אישית</button><button id="bMgrView">תצוגת מנהל אירוע</button><button id="bTexts" aria-pressed="false">עריכת כיתובים</button></div>
+  <div class="tools" id="dvTools"><button id="bDevPanel" aria-pressed="false">לוח מערכת</button><button id="bDemos">דוגמאות</button><button id="bCustom">התאמה אישית</button><button id="bMgrView">תצוגת מנהל אירוע</button><button id="bTexts" aria-pressed="false">עריכת כיתובים</button><button id="bDevOut">יציאה ממצב מפתח</button></div>
   <small id="dvHint"></small>
 </div>
 <div class="note" id="sampleNote" hidden><span>מוצגים נתוני דוגמה כדי לראות איך זה עובד.</span><button id="bFresh">להתחיל אירוע חדש</button></div>
@@ -263,7 +266,7 @@ i.yes{background:#1f9d55}i.maybe{background:#e0a21b}i.no{background:#c2410c}i.wa
 .bkbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bkbar i{display:block;height:100%;background:#1f9d55;width:0;transition:width .3s}
 .bkp{margin:0;font-weight:700}.bkcard{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:14px}.bkcard b{font-size:20px}
 .wbtn.big{display:flex;justify-content:center;align-items:center;min-height:56px;font-size:18px;border-radius:14px}
-.txbadge{position:fixed;inset-inline:12px;bottom:12px;z-index:60;min-height:44px;border-radius:14px;background:#1d3a66;color:#fff;border:0;font-weight:700;box-shadow:0 10px 30px -10px #0008}
+.txbadge{position:fixed;inset-inline:84px 12px;bottom:18px;z-index:60;min-height:44px;border-radius:14px;background:#1d3a66;color:#fff;border:0;font-weight:700;box-shadow:0 10px 30px -10px #0008}
 body.edtxt *:hover{outline:1px dashed #2563eb55}
 .txr{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.txr span{flex:1;display:grid}.txr s{color:var(--mute);font-size:13px}.txr small{color:var(--mute);font-size:12px}
 .rb.in{background:#2563eb22;color:#2563eb}
@@ -315,7 +318,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
  .tabs button{flex:1}.tabs button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:transparent}
  body[data-tab=hall] #guests,body[data-tab=dev] #guests{display:none}body[data-tab=guests] #hallWrap{display:none}
  #guests{border:0}
- .devbar .tools{width:100%;overflow-x:auto;flex-wrap:nowrap}.devbar .tools button{flex:none}
+ .devbar .tools{width:100%}
  .views{display:none}
  header.band{gap:10px 14px;padding:12px}
  .logo{width:40px;height:40px}
@@ -686,7 +689,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='5.3';
+const KEY='seating.v1',APP_VERSION='5.4';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -835,8 +838,8 @@ function renderTop(){
   $('#bUndo').disabled=!hist.length;$('#bRedo').disabled=!fut.length;
   const cloud=C.mode==='cloud';
   $('#bShare').hidden=$('#bLog').hidden=$('#bEvents').hidden=!cloud;
-  $('#who').innerHTML=cloud&&C.device?`נשמר בענן מהמכשיר הזה${C.login==='code'?' <button class="lnk" id="bLinkMail">חיבור מייל</button>':''}`:cloud?`מחובר/ת כ־${esc(C.email)} ${C.login==='access'?'<a href="/cdn-cgi/access/logout">התנתקות</a>':'<button class="lnk" id="bLogout">התנתקות</button>'}`:'נשמר במכשיר הזה בלבד';
-  $('#tabDev').hidden=!devUI();$('#devbar').hidden=!C.dev;$('#dvTools').hidden=!devUI();
+  $('#who').innerHTML=C.email==='dev:owner'?'מחובר כמפתח':cloud&&C.device?`נשמר בענן מהמכשיר הזה${C.login==='code'?' <button class="lnk" id="bLinkMail">חיבור מייל</button>':''}`:cloud?`מחובר/ת כ־${esc(C.email)} ${C.login==='access'?'<a href="/cdn-cgi/access/logout">התנתקות</a>':'<button class="lnk" id="bLogout">התנתקות</button>'}`:'נשמר במכשיר הזה בלבד';
+  $('#tabDev').hidden=!devUI();$('#devbar').hidden=!(C.dev&&C.devOpen);$('#devFab').hidden=!C.dev;$('#devFab').setAttribute('aria-expanded',!!C.devOpen);$('#dvTools').hidden=!devUI();
   $$('#asSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.as===C.as));
   $('#bDevPanel').setAttribute('aria-pressed',document.body.dataset.view==='dev');$('#bDevPanel').textContent=document.body.dataset.view==='dev'?'חזרה לסידור':'לוח מערכת';
   $('#dvHint').textContent=C.as==='client'?'כך הלקוח רואה את האפליקציה':`${typeName()}${C.mode==='cloud'?'':' (שמירה מקומית)'}`;
@@ -1274,6 +1277,9 @@ async function initCloud(){
   try{const r=await fetch('/api/health',{cache:'no-store'});if(r.ok){hl=await r.json();if(hl.app!=='seating')hl=null}}catch(e){}
   if(hl)C.onServer=true;
   if(hl){C.login=hl.login;
+    // כניסת המפתח: קישור אישי עם מפתח סודי, בלי מייל. הכניסה נשמרת במכשיר
+    const dk=(location.hash.match(/^#dev=([\w-]{20,})$/)||[])[1];
+    if(dk){history.replaceState(null,'',location.pathname+location.search);try{const j=await api('/auth/devkey',{method:'POST',body:{key:dk}});localStorage.setItem(TK,j.token);setTimeout(()=>toast('נכנסת כמפתח. הכפתור הצף פותח את כלי המפתח.',5000),1500)}catch(e){setTimeout(()=>toast('קישור המפתח לא תקין'),1500)}}
     let tries=0;for(;;){try{me=await api('/me');break}catch(e){if(e.auth&&hl.login==='code'&&tries++<20){await showLogin();continue}
       if(e.auth&&hl.login==='none'&&tries++<2){try{const j=await api('/auth/device',{method:'POST',body:{}});localStorage.setItem(TK,j.token)}catch(x){}continue}hl=null;if(!e.auth)toast('אין חיבור לשרת. עובדים מקומית בינתיים.');break}}}
   if(!hl)try{throw 0}catch(e){C.mode='local';C.setup=!!(e.body&&e.body.setup);C.dev=/claude|localhost|127\.0\.0\.1/.test(location.hostname);C.as=ls('seating.as')||'dev';return}
@@ -2003,12 +2009,10 @@ $('#mlOk').addEventListener('click',async()=>{mlErr('');
   catch(x){mlErr((x.body&&x.body.msg)||'האישור לא הצליח')}});
 /* ---------- כניסת מפתח מקומית (5 הקשות על מספר הגרסה) ---------- */
 let verTaps=[];
-$('#ver').addEventListener('click',async()=>{const t=Date.now();verTaps=verTaps.filter(x=>t-x<2500);verTaps.push(t);
-  if(verTaps.length<5)return;verTaps=[];
-  if(C.dev)return toast('את/ה מחובר/ת כמפתח');
-  if(C.mode!=='cloud')return toast('כניסת מפתח עובדת בכתובת של האפליקציה ב-Cloudflare');
-  // תצוגת מפתח נפתחת רק אחרי כניסה עם קוד שנשלח למייל של המפתח
-  if(C.login==='code'){await showLogin();location.reload()}else openMail()});
+$('#devFab').addEventListener('click',()=>{C.devOpen=!C.devOpen;render()});
+addEventListener('hashchange',()=>{if(/^#dev=/.test(location.hash))location.reload()});
+$('#bDevOut').addEventListener('click',async e=>{const b=e.currentTarget;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='ללחוץ שוב ליציאה';return}
+  try{await api('/auth/logout',{method:'POST',body:{}})}catch(x){}try{localStorage.removeItem(TK);sessionStorage.removeItem(TK)}catch(x){}location.reload()});
 /* ---------- כיתובים ונוסחים שהמפתח משנה: לכל הלקוחות (בשרת) או רק אצלו (במכשיר) ---------- */
 C.ui=(()=>{try{return JSON.parse(ls('seating.ui')||'null')||{texts:{},msgs:{}}}catch(e){return{texts:{},msgs:{}}}})();
 const uiDev=()=>{try{return JSON.parse(ls('seating.uidev')||'null')||{texts:{}}}catch(e){return{texts:{}}}};
