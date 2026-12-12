@@ -2,19 +2,21 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('seating.theme')||'light'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#6e1d36">
+<meta name="theme-color" content="#1F6FA6">
 <meta name="robots" content="noindex">
 <title>מנהל אירוע</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;600;700&display=swap">
 <style>
 /* מערכת מנהל האירוע: אפליקציה נפרדת. רק רשימת המוזמנים לסימון הגעה וסקיצת האולם, בשידור חי מול בעלי האירוע. */
-:root{color-scheme:light dark;--paper:light-dark(#f4efed,#131012);--card:light-dark(#fffdfc,#1d1719);--ink:light-dark(#22151a,#f4eaec);--mute:light-dark(#7a676d,#b3a1a7);
---line:light-dark(#e5dad7,#33282b);--wine:light-dark(#6e1d36,#d9789a);--band:light-dark(#6e1d36,#2a0f19);--onband:#fbf0f3;--ok:#1f9d55;--warn:light-dark(#c2410c,#ff8a5c);
---bride:light-dark(#cf4f7b,#f07fa5);--groom:light-dark(#127c86,#5cc8cf);--both:light-dark(#b07d14,#e3b450);--floor:light-dark(#ede5e1,#0d0a0b);--wall:light-dark(#d6c7c3,#2e2326);
---p1:light-dark(#ffffff,#3b2c31);--p2:light-dark(#eee5e2,#211a1c);--sh:light-dark(#3c0f1f38,#000000a0);--d:'Bellefair',Georgia,serif;--b:'IBM Plex Sans Hebrew',Arial,sans-serif}
+:root{color-scheme:light dark;--paper:light-dark(#EAF3F9,#16141F);--card:light-dark(#FFFFFF,#242035);--ink:light-dark(#14283A,#F3EEE6);--mute:light-dark(#4F6475,#ABA3B8);
+--line:light-dark(#DDE8F0,#332E48);--wine:light-dark(#1F6FA6,#8CCBF2);--band:light-dark(#1F6FA6,#242035);--onband:#FFFFFF;--ok:#1f9d55;--warn:light-dark(#C2501F,#FF8A70);
+--bride:light-dark(#D9778A,#F2A7BC);--groom:light-dark(#5E8CC9,#A9C6F2);--both:light-dark(#9A86C9,#C9B8F2);--floor:light-dark(#F5F9FC,#1D1A29);--wall:light-dark(#CFDDE7,#3A3550);
+--p1:light-dark(#ffffff,#2E2944);--p2:light-dark(#E3EEF6,#1D1A29);--sh:light-dark(#14283A30,#000000a0);--d:'Suez One',Georgia,serif;--b:'Rubik',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--b);padding-bottom:84px}
 button,input,select{font:inherit;color:inherit}
