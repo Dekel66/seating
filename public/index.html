@@ -123,7 +123,7 @@ header.band::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;back
 </header>
 <div class="devbar" id="devbar" hidden>
   <div class="seg" id="asSeg"><button data-as="dev">תצוגת מפתח</button><button data-as="client">תצוגת לקוח</button></div>
-  <div class="tools" id="dvTools"><button id="bDevPanel" aria-pressed="false">לוח מערכת</button><button id="bDemos">דוגמאות</button><button id="bCustom">התאמה אישית</button><button id="bMgrView">תצוגת מנהל אירוע</button></div>
+  <div class="tools" id="dvTools"><button id="bDevPanel" aria-pressed="false">לוח מערכת</button><button id="bDemos">דוגמאות</button><button id="bCustom">התאמה אישית</button><button id="bMgrView">תצוגת מנהל אירוע</button><button id="bTexts" aria-pressed="false">עריכת כיתובים</button></div>
   <small id="dvHint"></small>
 </div>
 <div class="note" id="sampleNote" hidden><span>מוצגים נתוני דוגמה כדי לראות איך זה עובד.</span><button id="bFresh">להתחיל אירוע חדש</button></div>
@@ -263,6 +263,9 @@ i.yes{background:#1f9d55}i.maybe{background:#e0a21b}i.no{background:#c2410c}i.wa
 .bkbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bkbar i{display:block;height:100%;background:#1f9d55;width:0;transition:width .3s}
 .bkp{margin:0;font-weight:700}.bkcard{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:14px}.bkcard b{font-size:20px}
 .wbtn.big{display:flex;justify-content:center;align-items:center;min-height:56px;font-size:18px;border-radius:14px}
+.txbadge{position:fixed;inset-inline:12px;bottom:12px;z-index:60;min-height:44px;border-radius:14px;background:#1d3a66;color:#fff;border:0;font-weight:700;box-shadow:0 10px 30px -10px #0008}
+body.edtxt *:hover{outline:1px dashed #2563eb55}
+.txr{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.txr span{flex:1;display:grid}.txr s{color:var(--mute);font-size:13px}.txr small{color:var(--mute);font-size:12px}
 .rb.in{background:#2563eb22;color:#2563eb}
 .att{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.att>div{padding:10px 4px;border-radius:14px;background:light-dark(#0000000a,#ffffff10)}.att b{display:block;font-size:26px;font-weight:800}.att span{font-size:13px}.att .ok b{color:#1f9d55}.att .bad b{color:#c2410c}
 .attl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:10px;font-size:14px}.attl b{text-align:end}
@@ -350,11 +353,16 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
       <div class="dcard"><h3>ההזמנה</h3><div id="waFile"></div><button id="bDet">פרטי האירוע (שמות, תאריך, שעה, מקום)</button></div>
       <div class="dcard"><h3>הודעות בוואטסאפ</h3>
         <div class="chips" id="rvKind"></div>
-        <label>הנוסח<textarea id="msgText" rows="8"></textarea></label>
+        <div id="msgDev" class="devonly">
+          <label>איפה לשנות את הנוסח<select id="msgScope"><option value="event">רק באירוע הזה (בקשה של הלקוח)</option><option value="type">לכל הלקוחות, באירועים מהסוג הזה</option><option value="all">לכל הלקוחות, בכל סוגי האירועים</option></select></label>
+          <label>הנוסח<textarea id="msgText" rows="8"></textarea></label>
+          <div class="row"><button class="pri" id="msgSave">שמירת הנוסח</button><button id="msgReset">חזרה לנוסח המובנה</button></div>
+          <small class="hint" id="msgCustom"></small>
+          <p class="hint">הסימנים בסוגריים מסולסלים, למשל {שם המוזמן} ו־{קישור}, מתמלאים לבד לכל מוזמן. שורה שחסר בה פרט לא נשלחת. רק את/ה רואה את העריכה הזו.</p>
+          <label class="chk"><input type="checkbox" id="rvAgain"> שליחה חוזרת גם למי שכבר קיבל</label>
+        </div>
         <div id="sigBox" class="row" hidden><label class="chk"><input type="checkbox" id="sigP"> חתימה בשמות (למשל האם והאב)</label><label class="chk"><input type="checkbox" id="sigF"> „תודה ממשפחת…”</label></div>
-        <div class="row"><button id="msgReset">חזרה לנוסח המובנה</button><small class="hint" id="msgCustom" hidden>נוסח ששיניתם</small></div>
-        <p class="hint">כך זה ייראה (לדוגמה):</p><pre class="mprev" id="msgPrev"></pre>
-        <p class="hint">הסימנים בסוגריים מסולסלים, למשל {שם המוזמן} ו־{קישור}, מתמלאים לבד לכל מוזמן. שורה שחסר בה פרט לא נשלחת.</p></div>
+        <p class="hint">כך ההודעה תיראה (לדוגמה):</p><pre class="mprev" id="msgPrev"></pre></div>
     </div>
     <div class="rcol">
       <div class="gfbar"><input id="rvQ" type="search" placeholder="חיפוש לפי שם, טלפון או שיוך"><select id="rvSide"></select></div>
@@ -557,6 +565,17 @@ body.locked{overflow:hidden}
 
 
 
+<dialog id="dTxt"><div class="dlg">
+  <h2>שינוי כיתוב</h2>
+  <p class="hint">הכיתוב המקורי:</p><p id="txO" style="margin:0;font-weight:700"></p>
+  <label>הכיתוב החדש<textarea id="txV" rows="3"></textarea></label>
+  <label>למי לשנות<select id="txScope"><option value="all">לכל הלקוחות באפליקציה</option><option value="dev">רק אצלי (בתצוגת מפתח במכשיר הזה)</option></select></label>
+  <p class="warn" id="txErr" hidden></p>
+  <div class="btns"><button class="pri" id="txSave">שמירה</button><button id="txReset">החזרה למקור</button><button class="ghost" id="txClose">סגירה</button></div>
+  <h3 style="margin:14px 0 4px">כל הכיתובים ששונו</h3><div id="txList"></div>
+</div></dialog>
+<button id="txBadge" class="txbadge" hidden>מצב עריכת כיתובים פעיל: לחיצה ארוכה על טקסט. לחיצה כאן לסיום</button>
+
 <dialog id="dSendAll"><div class="dlg">
   <h2 id="bkT">שליחה לכולם</h2>
   <p class="hint" id="bkSub"></p>
@@ -576,13 +595,7 @@ body.locked{overflow:hidden}
   <div class="btns"><button id="snSkip">לא עכשיו</button></div>
 </div></dialog>
 
-<dialog id="dDevIn"><form method="dialog" id="fDevIn">
-  <h2>כניסת מפתח</h2>
-  <p class="hint">עד שהכניסה עם מייל תופעל ב-Cloudflare, אפשר לפתוח את כלי המפתח במכשיר הזה עם המייל של המפתח.</p>
-  <label>המייל שלך<input id="devMail" type="email" inputmode="email" autocomplete="email"></label>
-  <p class="warn" id="devErr" hidden>המייל הזה לא מוגדר כמפתח.</p>
-  <div class="btns"><button class="pri" value="ok">כניסה</button></div>
-</form></dialog>
+
 
 <dialog id="dMail"><div class="dlg">
   <h2>חיבור שליחת קודים במייל</h2>
@@ -673,7 +686,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='5.2',DEV_HASH='4a419c84582641c2a9466bf4c056f345bb193754949fb7a69f73d790f6b5df35';
+const KEY='seating.v1',APP_VERSION='5.3';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1263,8 +1276,8 @@ async function initCloud(){
   if(hl){C.login=hl.login;
     let tries=0;for(;;){try{me=await api('/me');break}catch(e){if(e.auth&&hl.login==='code'&&tries++<20){await showLogin();continue}
       if(e.auth&&hl.login==='none'&&tries++<2){try{const j=await api('/auth/device',{method:'POST',body:{}});localStorage.setItem(TK,j.token)}catch(x){}continue}hl=null;if(!e.auth)toast('אין חיבור לשרת. עובדים מקומית בינתיים.');break}}}
-  if(!hl)try{throw 0}catch(e){C.mode='local';C.setup=!!(e.body&&e.body.setup);C.dev=/claude|localhost|127\.0\.0\.1/.test(location.hostname)||ls('seating.devlocal')==='1';C.as=ls('seating.as')||'dev';return}
-  C.mode='cloud';C.email=me.email;C.device=/^device:/.test(me.email);C.dev=!!me.dev||(C.device&&ls('seating.devlocal')==='1');C.as=C.dev?(ls('seating.as')||'dev'):'client';
+  if(!hl)try{throw 0}catch(e){C.mode='local';C.setup=!!(e.body&&e.body.setup);C.dev=/claude|localhost|127\.0\.0\.1/.test(location.hostname);C.as=ls('seating.as')||'dev';return}
+  C.mode='cloud';C.email=me.email;C.device=/^device:/.test(me.email);C.dev=!!me.dev;C.as=C.dev?(ls('seating.as')||'dev'):'client';
   try{
     await refreshEvents();
     if(!C.events.length&&fresh0){C.firstRun=true}
@@ -1601,7 +1614,8 @@ const KINDS=[['inv','הזמנה'],['rem','תזכורת'],['day','יום לפני
 const FTOK={bride:'{שם הכלה}',groom:'{שם החתן}',chuppah:'{שעת חופה}',p1:'{שם 1}',p2:'{שם 2}',mother:'{שם האם}',father:'{שם האב}',family:'{שם המשפחה}',baby:'{שם התינוקת}',child:'{שם}',parents:'{שמות ההורים}',torah:'{עלייה לתורה}',host:'{מי מזמין}',company:'{שם החברה}',dress:'{לבוש}'};
 const TP=()=>TPL[S.event.type]||TPL.other;
 const defMsg=k=>k==='inv'?TP().inv:MSG_DEF[k];
-const msgTpl=k=>(S.settings.msgs&&S.settings.msgs[k])||defMsg(k);
+const gMsg=k=>{const m=(C.ui&&C.ui.msgs)||{};return m[(S.event.type||'other')+'.'+k]||m['all.'+k]||''};
+const msgTpl=k=>(S.settings.msgs&&S.settings.msgs[k])||gMsg(k)||defMsg(k);
 // השם שמופיע בהודעה: בלי מה שבסוגריים (לרשימה בלבד), ועם „ורעייתו” / „ומשפחתו” אם סומן
 const dispName=g=>(String(g.name||'').replace(/\s*[(\[][^)\]]*[)\]]\s*/g,' ').replace(/\s+/g,' ').trim()+(g.wife?' ורעייתו':'')+(g.fam?' ומשפחתו':'')).trim();
 function evTitle(type,f,typeLabel){const T=TPL[type]||TPL.other;try{const t=T.title(f||{});if(t&&!/undefined|^\s*$/.test(t))return t}catch(e){}return type==='other'?(typeLabel||'אירוע'):TYPES[type]?.label||'אירוע'}
@@ -1676,7 +1690,7 @@ const rst=g=>g.rsvp&&g.rsvp.s||(g.sent?'wait':'none');
 const rb=g=>{if(g.arr)return `<span class="rb in" title="נכח/ה באירוע">נכח ${g.arr.n}</span>`;const s=g.rsvp&&g.rsvp.s;return s==='yes'?`<span class="rb yes" title="אישר/ה הגעה">✓ ${eff(g)}</span>`:s==='no'?'<span class="rb no" title="לא מגיע/ה">✗</span>':s==='maybe'?'<span class="rb maybe" title="אולי">?</span>':''};
 const KF={inv:'sent',rem:'rem',day:'day',thx:'thx'};
 const anyArr=()=>S.guests.some(g=>g.arr);
-function eligible(k,g){if(!hasPhone(g)||g[KF[k]])return false;
+function eligible(k,g){if(!hasPhone(g)||(g[KF[k]]&&!(rv.again&&devUI())))return false;
   if(k==='inv')return true;if(k==='rem')return !!g.sent&&!g.rsvp;if(k==='day')return g.rsvp?.s==='yes';
   if(k==='thx')return anyArr()?!!g.arr:g.rsvp?.s==='yes';return false}
 // נוכחות: כל הזמנה נספרת בקטגוריה אחת בלבד, בלי כפילויות
@@ -1730,8 +1744,10 @@ function renderRsvp(){
   $('#rvLocal').hidden=cloudOn();
   const miss=missing(S.event.type,S.event.f);$('#detWarn').hidden=!miss.length;$('#detWarn').querySelector('span').textContent=miss.length?`חסרים פרטים לשבלונה: ${miss.join(', ')}.`:'';
   $('#rvKind').innerHTML=KINDS.map(([k,l])=>`<button data-kind="${k}" aria-pressed="${rv.kind===k}">${l}</button>`).join('');
-  if(document.activeElement!==$('#msgText'))$('#msgText').value=msgTpl(rv.kind);
-  $('#msgCustom').hidden=!(S.settings.msgs&&S.settings.msgs[rv.kind]);
+  $('#msgDev').hidden=!devUI();
+  if(devUI()&&document.activeElement!==$('#msgText')){const sc=$('#msgScope').value,m=(C.ui&&C.ui.msgs)||{};
+    $('#msgText').value=sc==='event'?msgTpl(rv.kind):sc==='type'?(m[(S.event.type||'other')+'.'+rv.kind]||m['all.'+rv.kind]||defMsg(rv.kind)):(m['all.'+rv.kind]||defMsg(rv.kind))}
+  const ev1=S.settings.msgs&&S.settings.msgs[rv.kind];$('#msgCustom').textContent=ev1?'באירוע הזה יש נוסח מיוחד ששונה ידנית.':gMsg(rv.kind)?'הנוסח שונה לכל הלקוחות.':'זה הנוסח המובנה.';$('#rvAgain').checked=!!rv.again;
   $('#sigBox').hidden=rv.kind!=='thx';const sg=S.settings.sig||{};$('#sigP').checked=sg.parents!==false;$('#sigF').checked=sg.family!==false;
   const sample=G.find(g=>hasPhone(g))||{name:'אורי (עבודה)',wife:true,count:2};
   $('#msgPrev').textContent=msgOf(rv.kind,sample);
@@ -1742,14 +1758,14 @@ function renderRsvp(){
   const kl=KINDS.find(x=>x[0]===rv.kind)[1],nx=G.filter(g=>eligible(rv.kind,g)).length;
   $('#rvNext').textContent=`${kl} לבא בתור (${nx})`;$('#rvNext').disabled=!nx;$('#rvAll').textContent=`שליחת ${kl} עכשיו לכולם (${nx})`;$('#rvAll').disabled=!nx;
   $('#rvList').innerHTML=list.map(g=>{const s=rst(g),r=g.rsvp||{},sentK=g[KF[rv.kind]];
-    const act=!hasPhone(g)?'<span class="hint">אין טלפון</span>':eligible(rv.kind,g)?`<a class="wbtn${rv.kind==='rem'?' rem':''}" target="_blank" rel="noopener" href="${esc(waTo(g,msgOf(rv.kind,g)))}" data-wa="${rv.kind}" data-id="${g.id}">${kl}</a>`:sentK?`<span class="rsent">${kl} נשלח/ה</span>`:'';
+    const act=!hasPhone(g)?'<span class="hint">אין טלפון</span>':eligible(rv.kind,g)?`<a class="wbtn${rv.kind==='rem'?' rem':''}" target="_blank" rel="noopener" href="${esc(waTo(g,msgOf(rv.kind,g)))}" data-wa="${rv.kind}" data-id="${g.id}">${kl}</a>`:sentK?(devUI()?`<a class="wbtn${rv.kind==='rem'?' rem':''}" target="_blank" rel="noopener" href="${esc(waTo(g,msgOf(rv.kind,g)))}" data-wa="${rv.kind}" data-id="${g.id}">${kl} שוב</a>`:`<span class="rsent">${kl} נשלח/ה</span>`):'';
     return `<div class="rvr s-${g.side} st-${s}"><div class="rvn"><b>${esc(g.name)}${g.arr?` <span class="rb in">נכח ${g.arr.n}</span>`:''}</b><small>${esc([g.group,g.phone,g.sent?`הזמנה ${ago(g.sent)}`:'',g.rem?`תזכורת ${ago(g.rem)}`:'',r.via==='link'&&r.t?`ענה בקישור ${ago(r.t)}`:''].filter(Boolean).join(' | '))}</small>${r.note?`<small class="rnote">${esc(r.note)}</small>`:''}</div>
     <div class="rvc"><select data-rs="${g.id}" aria-label="סטטוס">${opt('','טרם ענה',!r.s)}${['yes','maybe','no'].map(k=>opt(k,RSL[k],r.s===k)).join('')}</select>${r.s==='yes'?`<input class="rn" type="number" min="1" max="60" inputmode="numeric" data-rn="${g.id}" value="${eff(g)}" aria-label="כמה מגיעים">`:`<span class="rinv">${+g.count||1} הוזמנו</span>`}</div>
     <div class="rva">${act}${canFiles&&hasPhone(g)&&rv.kind==='inv'?`<button data-share="${g.id}">עם הקובץ</button>`:''}</div></div>`}).join('')||'<div class="empty">אין מוזמנים בסינון הזה.</div>';
   renderInvBox();
 }
 const KLOG={inv:'הזמנה',rem:'תזכורת',day:'הודעת יום לפני',thx:'הודעת תודה'};
-function markSent(id,kind){const g=gById(id);if(!g)return;commit(()=>{g[KF[kind]]=g[KF[kind]]||Date.now()},`שלח/ה ${KLOG[kind]} ל${g.name}`,{layout:false})}
+function markSent(id,kind){const g=gById(id);if(!g)return;commit(()=>{g[KF[kind]]=g[KF[kind]]&&!devUI()?g[KF[kind]]:Date.now()},`שלח/ה ${KLOG[kind]} ל${g.name}`,{layout:false})}
 function setRsvp(id,o){const g=gById(id);if(!g)return;commit(()=>{if(o.s==='')delete g.rsvp;else g.rsvp={...(g.rsvp||{}),...o,t:Date.now(),via:'manual',n:o.n??(g.rsvp?.n||+g.count||1)}},o.s===''?`איפס/ה את אישור ההגעה של ${g.name}`:o.s?`סימן/ה ש${g.name} ${RSL[o.s]}`:`עדכן/ה ש${g.name} מגיעים ${o.n}`,{keep:g.table?[g.table]:[]})}
 async function shareFile(id){const g=gById(id),f=await inviteFile();if(!g||!f)return;try{await navigator.share({files:[f],text:msgFor(g)});markSent(id,'inv')}catch(e){}}
 $('#rsvpView').addEventListener('click',e=>{
@@ -1757,7 +1773,10 @@ $('#rsvpView').addEventListener('click',e=>{
   const s=e.target.closest('[data-share]');if(s)return shareFile(s.dataset.share);
   const st=e.target.closest('[data-rst]');if(st){rv.st=st.dataset.rst;renderRsvp();return}
   const kd=e.target.closest('[data-kind]');if(kd){rv.kind=kd.dataset.kind;renderRsvp();return}
-  if(e.target.id==='msgReset'){commit(()=>{if(S.settings.msgs)delete S.settings.msgs[rv.kind]},'החזיר/ה את הנוסח המובנה',{layout:false});return}
+  if(e.target.id==='msgSave'||e.target.id==='msgReset'){if(!devUI())return;const reset=e.target.id==='msgReset',sc=$('#msgScope').value,v=$('#msgText').value.trim();
+    if(sc==='event'){commit(()=>{S.settings.msgs||={};if(reset||!v)delete S.settings.msgs[rv.kind];else S.settings.msgs[rv.kind]=v},(reset?'החזיר/ה את הנוסח המובנה של ה':'עדכן/ה את נוסח ה')+KLOG[rv.kind],{layout:false});toast(reset?'הנוסח באירוע הזה חזר לרגיל':'הנוסח נשמר לאירוע הזה בלבד');return}
+    const key=(sc==='type'?(S.event.type||'other'):'all')+'.'+rv.kind;C.ui.msgs||={};if(reset||!v)delete C.ui.msgs[key];else C.ui.msgs[key]=v;
+    saveUi().then(()=>{toast(reset?'הנוסח חזר למובנה':sc==='type'?`נשמר לכל הלקוחות באירועי ${TYPES[S.event.type]?.label||'הסוג הזה'}`:'נשמר לכל הלקוחות');renderRsvp()}).catch(x=>toast((x.body&&x.body.msg)||'השמירה לא הצליחה'));return}
   if(e.target.id==='bDet'||e.target.id==='bDet2'){openDetails();return}
   if(e.target.id==='waDel'){if(C.mode==='cloud')fetch(`/api/events/${C.id}/invite`,{method:'DELETE',headers:authH(),credentials:'same-origin'});else try{localStorage.removeItem('seating.invite.'+(C.id||'local'))}catch(err){}
     invCache=null;commit(()=>delete S.event.invite,'הסיר/ה את קובץ ההזמנה',{layout:false})}
@@ -1766,7 +1785,8 @@ $('#rsvpView').addEventListener('change',e=>{const t=e.target;
   if(t.classList.contains('invup')&&t.files[0])return uploadInvite(t.files[0]);
   if(t.dataset.rs!==undefined)return setRsvp(t.dataset.rs,{s:t.value});
   if(t.dataset.rn!==undefined)return setRsvp(t.dataset.rn,{n:Math.max(1,Math.min(60,+t.value||1))});
-  if(t.id==='msgText')return commit(()=>{(S.settings.msgs||={})[rv.kind]=t.value},'עדכן/ה את נוסח ה'+KLOG[rv.kind],{layout:false});
+  if(t.id==='msgScope'){$('#msgText').blur();renderRsvp();return}
+  if(t.id==='rvAgain'){rv.again=t.checked;renderRsvp();return}
   if(t.id==='sigP'||t.id==='sigF')return commit(()=>{S.settings.sig={parents:$('#sigP').checked,family:$('#sigF').checked}},'עדכן/ה את החתימה בהודעת התודה',{layout:false});
   if(t.id==='rvSide'){rv.side=t.value;renderRsvp()}
 });
@@ -1983,14 +2003,59 @@ $('#mlOk').addEventListener('click',async()=>{mlErr('');
   catch(x){mlErr((x.body&&x.body.msg)||'האישור לא הצליח')}});
 /* ---------- כניסת מפתח מקומית (5 הקשות על מספר הגרסה) ---------- */
 let verTaps=[];
-$('#ver').addEventListener('click',()=>{const t=Date.now();verTaps=verTaps.filter(x=>t-x<2500);verTaps.push(t);
-  if(verTaps.length>=5){verTaps=[];if(C.mode==='cloud'&&!C.device)return toast(C.dev?'את/ה כבר מחובר/ת כמפתח':'במצב חשבונות, כלי המפתח נפתחים לפי המייל שאיתו התחברת');
-    if(C.dev){ls('seating.devlocal','0');C.dev=false;render();return toast('כלי המפתח הוסתרו במכשיר הזה')}
-    $('#devMail').value='';$('#devErr').hidden=true;$('#dDevIn').showModal()}});
-$('#fDevIn').addEventListener('submit',async e=>{if(e.submitter?.value!=='ok')return;e.preventDefault();
-  const v=$('#devMail').value.trim().toLowerCase(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-  if(h!==DEV_HASH){$('#devErr').hidden=false;return}
-  ls('seating.devlocal','1');C.dev=true;C.as='dev';ls('seating.as','dev');$('#dDevIn').close();render();toast('כלי המפתח פתוחים במכשיר הזה')});
+$('#ver').addEventListener('click',async()=>{const t=Date.now();verTaps=verTaps.filter(x=>t-x<2500);verTaps.push(t);
+  if(verTaps.length<5)return;verTaps=[];
+  if(C.dev)return toast('את/ה מחובר/ת כמפתח');
+  if(C.mode!=='cloud')return toast('כניסת מפתח עובדת בכתובת של האפליקציה ב-Cloudflare');
+  // תצוגת מפתח נפתחת רק אחרי כניסה עם קוד שנשלח למייל של המפתח
+  if(C.login==='code'){await showLogin();location.reload()}else openMail()});
+/* ---------- כיתובים ונוסחים שהמפתח משנה: לכל הלקוחות (בשרת) או רק אצלו (במכשיר) ---------- */
+C.ui=(()=>{try{return JSON.parse(ls('seating.ui')||'null')||{texts:{},msgs:{}}}catch(e){return{texts:{},msgs:{}}}})();
+const uiDev=()=>{try{return JSON.parse(ls('seating.uidev')||'null')||{texts:{}}}catch(e){return{texts:{}}}};
+let TXT={};const ORIG=new WeakMap();
+function buildTxt(){TXT={...(C.ui.texts||{}),...(C.dev?uiDev().texts:{})}}
+async function loadUi(){if(C.mode!=='cloud')return;try{const j=await api('/ui');C.ui={texts:j.texts||{},msgs:j.msgs||{}};ls('seating.ui',JSON.stringify(C.ui))}catch(e){}buildTxt();render();applyTexts(document.body)}
+async function saveUi(){await api('/ui',{method:'PUT',body:C.ui});ls('seating.ui',JSON.stringify(C.ui))}
+const SKIP='SCRIPT,STYLE,TEXTAREA,INPUT,SELECT,OPTION,svg'.split(',');
+function applyTexts(root){
+  if(!root)return;const keys=Object.keys(TXT);
+  const one=t=>{const p=t.parentElement;if(!p||p.closest('#dTxt,.gn,.mprev,[data-notxt]'))return;
+    const o=ORIG.has(t)?ORIG.get(t):t.nodeValue,k=o.trim();if(!k)return;
+    if(TXT[k]!==undefined){ORIG.set(t,o);const nv=o.replace(k,TXT[k]);if(t.nodeValue!==nv)t.nodeValue=nv}
+    else if(ORIG.has(t)&&t.nodeValue!==o)t.nodeValue=o};
+  if(root.nodeType===3){one(root);return}
+  if(root.nodeType!==1||SKIP.includes(root.nodeName))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&SKIP.includes(n.parentElement.nodeName)?2:1});
+  for(let n=w.nextNode();n;n=w.nextNode())one(n);
+  root.querySelectorAll?.('[placeholder]').forEach(el=>{const o=el.dataset.ph0??el.getAttribute('placeholder'),k=o.trim();if(TXT[k]!==undefined){el.dataset.ph0=o;el.setAttribute('placeholder',TXT[k])}else if(el.dataset.ph0!==undefined){el.setAttribute('placeholder',o);delete el.dataset.ph0}});
+}
+const txtObs=new MutationObserver(ms=>{if(!Object.keys(TXT).length)return;for(const m of ms){if(m.type==='characterData')applyTexts(m.target);else m.addedNodes.forEach(n=>applyTexts(n))}txtObs.takeRecords()});
+txtObs.observe(document.body,{childList:true,subtree:true,characterData:true});
+// מצב עריכת כיתובים (רק למפתח): לחיצה ארוכה או קליק ימני על טקסט
+let txtNode=null,lpT=0,lpXY=null;
+function pickText(x,y){let n=null;if(document.caretPositionFromPoint){const c=document.caretPositionFromPoint(x,y);n=c&&c.offsetNode}else if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);n=r&&r.startContainer}
+  if(n&&n.nodeType!==3){const el=document.elementFromPoint(x,y);n=el&&[...el.childNodes].find(c=>c.nodeType===3&&c.nodeValue.trim())||null}
+  return n&&n.nodeType===3&&n.nodeValue.trim()?n:null}
+function openTxt(n){if(!n||n.parentElement?.closest('#dTxt'))return;txtNode=n;const o=(ORIG.has(n)?ORIG.get(n):n.nodeValue).trim(),d=uiDev().texts;
+  $('#txO').textContent=o;$('#txV').value=TXT[o]??o;$('#txScope').value=d[o]!==undefined?'dev':'all';$('#txErr').hidden=true;$('#dTxt').showModal();$('#txV').focus()}
+document.addEventListener('contextmenu',e=>{if(!C.editTexts||!C.dev)return;const n=pickText(e.clientX,e.clientY);if(!n)return;e.preventDefault();e.stopPropagation();openTxt(n)},true);
+document.addEventListener('pointerdown',e=>{if(!C.editTexts||!C.dev||e.pointerType==='mouse')return;lpXY=[e.clientX,e.clientY];clearTimeout(lpT);lpT=setTimeout(()=>{const n=pickText(...lpXY);if(n){openTxt(n);document.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation()},{capture:true,once:true})}},650)},true);
+['pointerup','pointercancel','pointermove'].forEach(t=>document.addEventListener(t,e=>{if(t==='pointermove'&&lpXY&&Math.hypot(e.clientX-lpXY[0],e.clientY-lpXY[1])<10)return;clearTimeout(lpT)},true));
+async function txtSave(reset){const o=$('#txO').textContent,v=$('#txV').value.trim(),scope=$('#txScope').value,d=uiDev();
+  try{if(scope==='dev'||reset){delete d.texts[o];if(!reset&&v&&v!==o)d.texts[o]=v;ls('seating.uidev',JSON.stringify(d))}
+    if(scope==='all'||reset){const had=C.ui.texts[o]!==undefined;delete C.ui.texts[o];if(!reset&&v&&v!==o)C.ui.texts[o]=v;if(had||C.ui.texts[o]!==undefined)await saveUi()}
+    buildTxt();render();applyTexts(document.body);$('#dTxt').close();renderTxtList();toast(reset?'הכיתוב חזר למקור':scope==='all'?'נשמר לכל הלקוחות':'נשמר רק אצלך')}
+  catch(e){$('#txErr').textContent=(e.body&&e.body.msg)||'השמירה לא הצליחה. רק המפתח, כשהוא מחובר עם המייל שלו, יכול לשמור לכל הלקוחות.';$('#txErr').hidden=false}}
+$('#txSave').addEventListener('click',()=>txtSave(false));$('#txReset').addEventListener('click',()=>txtSave(true));$('#txClose').addEventListener('click',()=>$('#dTxt').close());
+function renderTxtList(){const all=C.ui.texts||{},d=uiDev().texts,rows=[...Object.entries(all).map(([k,v])=>[k,v,'all']),...Object.entries(d).map(([k,v])=>[k,v,'dev'])];
+  $('#txList').innerHTML=rows.length?rows.map(([k,v,s])=>`<div class="txr"><span><s>${esc(k)}</s><b>${esc(v)}</b><small>${s==='all'?'לכל הלקוחות':'רק אצלך'}</small></span><button data-txdel="${esc(k)}" data-sc="${s}">החזרה</button></div>`).join(''):'<p class="hint">עוד לא שונו כיתובים.</p>'}
+$('#txList').addEventListener('click',async e=>{const b=e.target.closest('[data-txdel]');if(!b)return;const k=b.dataset.txdel;
+  if(b.dataset.sc==='dev'){const d=uiDev();delete d.texts[k];ls('seating.uidev',JSON.stringify(d))}else{delete C.ui.texts[k];try{await saveUi()}catch(x){return toast('השמירה לא הצליחה')}}
+  buildTxt();render();applyTexts(document.body);renderTxtList()});
+$('#bTexts').addEventListener('click',()=>{C.editTexts=!C.editTexts;$('#bTexts').setAttribute('aria-pressed',C.editTexts);document.body.classList.toggle('edtxt',!!C.editTexts);$('#txBadge').hidden=!C.editTexts;renderTxtList();if(C.editTexts)toast('לחיצה ארוכה (בטלפון) או קליק ימני (במחשב) על כל כיתוב כדי לשנות אותו',5000)});
+$('#txBadge').addEventListener('click',()=>$('#bTexts').click());
+buildTxt();
+
 /* ---------- הפעלה ---------- */
 $$('dialog').forEach(d=>{const b=document.createElement('button');b.type='button';b.className='x';b.setAttribute('aria-label','סגירה');b.innerHTML=XSVG;b.addEventListener('click',()=>d.close());d.prepend(b)});
 render();setTab(matchMedia('(max-width:900px)').matches?'guests':'hall');
@@ -1998,7 +2063,7 @@ try{if(sessionStorage.getItem('seating.updated')){sessionStorage.removeItem('sea
 if(fresh0){placeNew(S.tables)}
 function settle(){renderHall();if(tidy()){placeAll();saveLocal();if(C.mode==='cloud'){C.dirty=true;C.seq++;pushSoon()}}fitZoom()}
 requestAnimationFrame(settle);
-(async()=>{await initCloud();render();requestAnimationFrame(settle);(document.fonts?.ready||Promise.resolve()).then(settle);if(fresh0&&(C.mode==='local'||C.firstRun))openWizard('first')})();
+(async()=>{await initCloud();render();loadUi();requestAnimationFrame(settle);(document.fonts?.ready||Promise.resolve()).then(settle);if(fresh0&&(C.mode==='local'||C.firstRun))openWizard('first')})();
 }
 </script>
 </body>
