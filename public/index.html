@@ -784,7 +784,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.14';
+const KEY='seating.v1',APP_VERSION='6.15';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1344,14 +1344,18 @@ function ctRender(){if(!$('#ctHowBody'))return;$('#ctHowBody').innerHTML=ctHelpH
   let l=null;try{l=JSON.parse(localStorage.getItem('seating.ctlog')||'null')}catch(e){}$('#ctDbg').textContent=l?`בדיקה: ${l.st} · ${new Date(l.t).toLocaleString('he-IL')} · גרסה ${l.v}${CT_UA?' · כרום '+CT_UA:''}${ctStandalone()?' · מותקנת':''}`:''}
 document.addEventListener('click',async e=>{if(e.target.id==='ctInst'&&instEv){const ev=instEv;instEv=null;try{await ev.prompt()}catch(x){}ctRender()}});
 function ctShowHelp(m){ctLog('help:'+(CT_OK?'ok':'nosup')+(ctBroken?' broken':''));if(!$('#dBulk').open){fillSelects();$('#bText').value='';$('#dBulk').showModal()}ctRender();ctMsg(m);$('#ctHow').open=true;setTimeout(()=>$('#ctBox').scrollIntoView({block:'start'}),50)}
+// אם חוזרים מחלון אנשי הקשר והבחירה לא הגיעה תוך כמה שניות, אומרים את זה במקום לשתוק
+let ctPend=null;document.addEventListener('visibilitychange',()=>{if(document.hidden||!ctPend)return;const me=ctPend;setTimeout(()=>{if(ctPend!==me)return;me.hung=true;ctPend=null;ctLog('hang');
+  ctShowHelp('הטלפון לא העביר לאפליקציה את אנשי הקשר שבחרת. זו תקלה של כרום בחלק מהטלפונים החדשים, ולא משהו שעשית. הדרך שעובדת: שיתוף מאנשי הקשר, ההסבר כאן למטה.')},2500)});
 // פותחים את חלון אנשי הקשר. חייב להיקרא ישר מלחיצה
 async function pickContacts(multiple,quiet){
   if(!CT_OK){if(!quiet)ctShowHelp('בטלפון הזה אין בחירה ישירה מאנשי הקשר. הדרך שעובדת כאן מוסברת למטה.');return null}
-  ctLog('picking');const t0=performance.now();let r;
-  try{r=await navigator.contacts.select(ctProps,{multiple})}catch(e){const n=e&&e.name;ctLog('err:'+n);
-    if(n==='InvalidStateError'){toast('חלון אנשי הקשר כבר פתוח');return null}
+  ctLog('picking');const t0=performance.now();let r;const me={hung:false};ctPend=me;
+  try{r=await navigator.contacts.select(ctProps,{multiple});if(ctPend===me)ctPend=null}catch(e){if(ctPend===me)ctPend=null;const n=e&&e.name;ctLog('err:'+n);
+    if(n==='InvalidStateError'){quiet?toast('הבחירה הקודמת מאנשי הקשר עוד לא חזרה',5000):ctShowHelp('הבחירה הקודמת מאנשי הקשר לא חזרה לאפליקציה, ולכן אי אפשר לפתוח שוב. סוגרים את האפליקציה לגמרי ופותחים מחדש, או מוסיפים בשיתוף מאנשי הקשר, ההסבר כאן למטה.');return null}
     const m='הטלפון לא אפשר לפתוח את אנשי הקשר'+(e&&e.message?` (${e.message})`:'')+'. אפשר להוסיף בדרך שמוסברת כאן למטה.';quiet?toast(m,6000):ctShowHelp(m);return null}
   const dt=Math.round(performance.now()-t0);ctLog(`back:${r?r.length:0} ${dt}ms ${multiple?'multi':'one'}`);
+  if(me.hung&&!(r&&r.length))return null;
   if(r&&r.length){if(ctBroken){ctBroken=false;try{localStorage.removeItem('seating.ctbroken')}catch(e){}ctRender()}
     const list=r.map(c=>({name:String((c.name||[]).find(x=>x&&String(x).trim())||'').trim(),phone:pickPhone(c.tel||[])})).filter(c=>c.name||c.phone);
     // שמירה מיידית, למקרה שהדף נטען מחדש בזמן החזרה מאנשי הקשר
@@ -1360,7 +1364,7 @@ async function pickContacts(multiple,quiet){
   if(dt<2000){ctBroken=true;try{localStorage.setItem('seating.ctbroken',JSON.stringify({ua:CT_UA,t:Date.now()}))}catch(e){}ctRender();
     const m='בטלפון הזה כרום מחזיר את הבחירה מאנשי הקשר ריקה, מיד כשהחלון נפתח. זו תקלה ידועה של כרום בחלק מהטלפונים. אם חלון אנשי הקשר עדיין פתוח, סוגרים אותו. הדרך שעובדת: שיתוף מאנשי הקשר, ההסבר כאן למטה.';
     quiet?toast('בטלפון הזה הבחירה מאנשי הקשר לא חוזרת לאפליקציה (תקלה של כרום). אפשר להוסיף דרך „הדבקה / ייבוא” ← שיתוף מאנשי הקשר.',8000):ctShowHelp(m)}
-  else{const m='אנשי הקשר לא חזרו לאפליקציה. אם בחרת אנשים ולחצת „בוצע”, כנראה שלכרום אין הרשאה לאנשי הקשר: בהגדרות הטלפון ← אפליקציות ← Chrome ← הרשאות ← אנשי קשר ← „לאפשר”, ואז לנסות שוב. בינתיים אפשר להוסיף בשיתוף מאנשי הקשר, כמו שמוסבר כאן למטה.';quiet?toast(m,5000):ctShowHelp(m)}
+  else{const m='אנשי הקשר לא חזרו לאפליקציה. אם בחרת אנשים ולחצת „בוצע”, זו תקלה של כרום בחלק מהטלפונים החדשים. הדרך שעובדת: שיתוף מאנשי הקשר, ההסבר כאן למטה.';quiet?toast(m,5000):ctShowHelp(m)}
   return null}
 function addContacts(list,src,o={}){
   const side=o.side??$('#bSide').value,close=+(o.close??$('#bClose').value),dg=String(o.group??$('#bGroup').value).trim(),have=new Set(S.guests.map(g=>normPhone(g.phone)).filter(Boolean)),add=[];let skip=0;
@@ -1694,7 +1698,7 @@ $('#views').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return
 async function checkVer(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json(),v=j.v;
     if(C.appVer===null){C.appVer=v;C.appT=j.t||'';return}
-    if(v&&v!==C.appVer){const go=()=>{if(P||document.querySelector('dialog[open]')||C.busy||document.activeElement?.matches?.('input,textarea'))return setTimeout(go,4000);$('#updBar').hidden=false;saveLocal();try{sessionStorage.setItem('seating.updated','1')}catch(e){}(async()=>{const t0=Date.now();if(C.dirty)push();while((C.dirty||C.busy)&&Date.now()-t0<10000)await new Promise(r=>setTimeout(r,300));setTimeout(()=>location.reload(),600)})()};go()}}catch(e){}
+    if(v&&v!==C.appVer){const go=()=>{if(P||ctPend||document.querySelector('dialog[open]')||C.busy||document.activeElement?.matches?.('input,textarea'))return setTimeout(go,4000);$('#updBar').hidden=false;saveLocal();try{sessionStorage.setItem('seating.updated','1')}catch(e){}(async()=>{const t0=Date.now();if(C.dirty)push();while((C.dirty||C.busy)&&Date.now()-t0<10000)await new Promise(r=>setTimeout(r,300));setTimeout(()=>location.reload(),600)})()};go()}}catch(e){}
 }
 if(location.protocol==='https:'||location.hostname==='localhost'){
   try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
