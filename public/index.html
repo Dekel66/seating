@@ -326,7 +326,12 @@ body.edtxt *:hover{outline:1px dashed #2563eb55}
 #crop i[data-e=nw]{left:calc(-15px*var(--iz,1));top:calc(-15px*var(--iz,1));cursor:nwse-resize}#crop i[data-e=ne]{right:calc(-15px*var(--iz,1));top:calc(-15px*var(--iz,1));cursor:nesw-resize}
 #crop i[data-e=sw]{left:calc(-15px*var(--iz,1));bottom:calc(-15px*var(--iz,1));cursor:nesw-resize}#crop i[data-e=se]{right:calc(-15px*var(--iz,1));bottom:calc(-15px*var(--iz,1));cursor:nwse-resize}
 #cropBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;width:min(560px,calc(100vw - 24px));padding:12px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -16px #0F3F6688}
-#cropBar span{flex-basis:100%;text-align:center;font-size:13.5px;color:var(--mute)}
+#cropBar span{flex-basis:100%;text-align:center;font-size:12.5px;line-height:1.35;color:var(--mute)}
+#cropBar button{min-height:38px;padding:6px 14px;font-size:14px}
+#cropBar.drag{opacity:.12;pointer-events:none;transition:opacity .15s}
+/* בזמן שינוי הגודל יש מקום לגלול את האולם מעל הסרגל, כדי שהידיות התחתונות לא יוסתרו */
+body.cropping #hallScroll{padding-bottom:150px}
+@media(max-width:900px){body.cropping{padding-bottom:calc(230px + env(safe-area-inset-bottom))}body.cropping #hallScroll{padding-bottom:0}#cropBar{padding:8px 10px;gap:6px;border-radius:16px}}
 @media(min-width:901px){#cropBar{bottom:24px}}
 .pc.in{font-weight:700;color:#2563eb}
 .rb{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;margin-inline-end:4px}.rb.yes{background:#1f9d5520;color:#1f9d55}.rb.no{background:#c2410c20;color:#c2410c}.rb.maybe{background:#e0a21b25;color:#a66f00}
@@ -548,7 +553,7 @@ body.locked{overflow:hidden}
 </form></dialog>
 <datalist id="groupsDL"></datalist>
 
-<div id="cropBar" hidden><span>גוררים את הידיות הכתומות בקצוות כדי לקבוע את גבולות האולם. השולחנות לא זזים.</span><button class="pri" id="crOk">שמירת הגודל</button><button id="crCancel">ביטול</button><button id="crAuto">גודל אוטומטי</button></div>
+<div id="cropBar" hidden><span>גוררים את הידיות הכתומות לגודל הרצוי. השולחנות לא זזים.</span><button class="pri" id="crOk">שמירת הגודל</button><button id="crCancel">ביטול</button><button id="crAuto">גודל אוטומטי</button></div>
 <dialog id="dTable"><div class="dlg">
   <h2 id="tTitle">שולחן</h2>
   <div class="row"><label>שם השולחן<input id="tName" placeholder="למשל: משפחת הכלה"></label>
@@ -784,7 +789,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.15';
+const KEY='seating.v1',APP_VERSION='6.16';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1740,19 +1745,19 @@ $('#shAppCopy').addEventListener('click',async()=>{const d=APP_SHARE();try{await
 /* ---------- שינוי גבולות האולם (חיתוך הקצוות) ---------- */
 function drawCrop(){const c=ui.crop;if(!c)return;let el=$('#crop');if(!el){el=document.createElement('div');el.id='crop';el.innerHTML=['n','s','e','w','nw','ne','sw','se'].map(e=>`<i data-e="${e}"${e.length>1?' class="c"':''}></i>`).join('');$('#hall').appendChild(el)}
   Object.assign(el.style,{left:c.x+'px',top:c.y+'px',width:c.w+'px',height:c.h+'px'})}
-function cropMode(on){if(on){if(ui.tilt)$('#bTilt').click();const {W,H}=hallExt();ui.crop={x:0,y:0,w:W,h:H};fitZoom();setZoom(ui.zoom*.85);renderHall();requestAnimationFrame(()=>$('#hallScroll').scrollIntoView({block:'start',behavior:'smooth'}))}else{ui.crop=null;$('#crop')?.remove();sizeHall()}$('#cropBar').hidden=!on;$('#bHallSize').setAttribute('aria-pressed',!!on)}
+function cropMode(on){if(on){if(ui.tilt)$('#bTilt').click();const {W,H}=hallExt();ui.crop={x:0,y:0,w:W,h:H};fitZoom();setZoom(ui.zoom*.85);renderHall();requestAnimationFrame(()=>$('#hallScroll').scrollIntoView({block:'start',behavior:'smooth'}))}else{ui.crop=null;$('#crop')?.remove();sizeHall()}$('#cropBar').hidden=!on;document.body.classList.toggle('cropping',!!on);$('#bHallSize').setAttribute('aria-pressed',!!on)}
 $('#bHallSize').addEventListener('click',()=>cropMode(!ui.crop));
 $('#crCancel').addEventListener('click',()=>cropMode(false));
 $('#crAuto').addEventListener('click',()=>{cropMode(false);if(S.settings.hsz)commit(()=>{delete S.settings.hsz},'החזיר/ה את האולם לגודל אוטומטי',{layout:false});fitZoom()});
 $('#crOk').addEventListener('click',()=>{const c=ui.crop;if(!c)return;const x=Math.round(c.x),y=Math.round(c.y);cropMode(false);
   commit(()=>{for(const t of S.tables){t.x=Math.max(0,t.x-x);t.y=Math.max(0,t.y-y)}for(const d of S.decor){d.x-=x;d.y-=y}const b=S.settings.bg;if(b){b.x-=x;b.y-=y}S.settings.hsz={w:Math.round(c.w),h:Math.round(c.h)}},'שינה/תה את גבולות האולם',{layout:false});fitZoom();toast('גודל האולם נשמר')});
-$('#hall').addEventListener('pointerdown',e=>{const h=e.target.closest('#crop i');if(!h||!ui.crop)return;e.stopPropagation();e.preventDefault();h.setPointerCapture(e.pointerId);
+$('#hall').addEventListener('pointerdown',e=>{const h=e.target.closest('#crop i');if(!h||!ui.crop)return;e.stopPropagation();e.preventDefault();h.setPointerCapture(e.pointerId);$('#cropBar').classList.add('drag');
   const ed=h.dataset.e,c0={...ui.crop},x0=e.clientX,y0=e.clientY,MIN=200;
   const mv=ev=>{const dx=(ev.clientX-x0)/ui.zoom,dy=(ev.clientY-y0)/ui.zoom,c={...c0};
     if(ed.includes('w')){const nx=Math.min(c0.x+c0.w-MIN,c0.x+dx);c.w=c0.w+(c0.x-nx);c.x=nx}if(ed.includes('e'))c.w=Math.max(MIN,c0.w+dx);
     if(ed.includes('n')){const ny=Math.min(c0.y+c0.h-MIN,c0.y+dy);c.h=c0.h+(c0.y-ny);c.y=ny}if(ed.includes('s'))c.h=Math.max(MIN,c0.h+dy);
     ui.crop=c;drawCrop()};
-  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up)};
+  const up=()=>{$('#cropBar').classList.remove('drag');h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up)};
   h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)},true);
 $('#bAuto').addEventListener('click',autoSeat);$('#bArrange').addEventListener('click',arrange);
 $('#bExport').addEventListener('click',()=>exportXL().catch(()=>toast('הייצוא נכשל, נסו שוב')));
