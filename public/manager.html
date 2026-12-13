@@ -89,9 +89,9 @@ body.moving .tb .cloth{stroke:var(--wine);stroke-dasharray:5 4;stroke-width:2}
 
   <section id="pList">
     <div class="tool">
-      <input id="q" type="search" placeholder="חיפוש לפי שם" autocomplete="off" enterkeyhint="search">
+      <input id="q" type="search" placeholder="חיפוש לפי שם או טלפון" autocomplete="off" enterkeyhint="search">
       <div class="row"><div class="seg" id="sort"><button data-s="abc" aria-pressed="true">לפי א׳ ב׳</button><button data-s="close" aria-pressed="false">לפי קירבה</button></div><button id="bWalk" style="flex:0 0 auto">אורח שלא ברשימה</button></div>
-      <div class="seg" id="flt"><button data-f="all" aria-pressed="true">כולם</button><button data-f="wait" aria-pressed="false">טרם הגיעו</button><button data-f="in" aria-pressed="false">הגיעו</button></div>
+      <div class="row"><div class="seg" id="flt"><button data-f="all" aria-pressed="true">כולם</button><button data-f="wait" aria-pressed="false">טרם הגיעו</button><button data-f="in" aria-pressed="false">הגיעו</button></div><button id="bXl" style="flex:0 0 auto">ייצוא לאקסל</button></div>
     </div>
     <div id="list"></div>
   </section>
@@ -150,7 +150,7 @@ function totals(){
 }
 function renderList(){
   const q=ui.q.trim();
-  let L=D.guests.filter(g=>(!q||g.name.includes(q)||(g.group||'').includes(q))&&(ui.f==='all'||(ui.f==='in'?!!g.arr:!g.arr)));
+  const qd=q.replace(/\D/g,'');let L=D.guests.filter(g=>(!q||g.name.includes(q)||(g.group||'').includes(q)||(qd.length>=3&&String(g.phone||'').replace(/\D/g,'').includes(qd)))&&(ui.f==='all'||(ui.f==='in'?!!g.arr:!g.arr)));
   L.sort(ui.sort==='abc'?(a,b)=>a.name.localeCompare(b.name,'he'):(a,b)=>(a.close-b.close)||(a.group||'').localeCompare(b.group||'','he')||a.name.localeCompare(b.name,'he'));
   let h='',cg=null;
   for(const g of L){
@@ -163,6 +163,16 @@ function renderList(){
   if(focusId){const el=$('#g-'+CSS.escape(focusId));focusId=null;if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}}
 }
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;renderList()});
+// ייצוא הנוכחות בפועל לאקסל
+$('#bXl').addEventListener('click',async()=>{try{toast('מכין קובץ…');
+  if(!window.ExcelJS)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('נוכחות בפועל',{views:[{rightToLeft:true,state:'frozen',ySplit:1}]});
+  ws.columns=[{header:'שם',width:30},{header:'הוזמנו',width:9},{header:'אישרו',width:9},{header:'הגיעו בפועל',width:12},{header:'שולחן',width:9},{header:'טלפון',width:15},{header:'שעת הגעה',width:11}];
+  ws.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1F6FA6'}};c.alignment={horizontal:'center'}});
+  const T=id=>D.tables.find(t=>t.id===id);
+  [...D.guests].sort((a,b)=>(!!b.arr)-(!!a.arr)||a.name.localeCompare(b.name,'he')).forEach(g=>{const r=ws.addRow([g.name,g.count,g.rsvp?.s==='yes'?(g.rsvp.n||g.count):g.rsvp?.s==='no'?'לא מגיע':'',g.arr?g.arr.n:'לא הגיע',T(g.table)?.num||'',g.phone||'',g.arr?new Date(g.arr.t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):'']);if(g.arr)r.eachCell(c=>c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE7F6EC'}})});
+  const inv=D.guests.reduce((a,g)=>a+(+g.count||1),0),inn=D.guests.reduce((a,g)=>a+(g.arr?g.arr.n:0),0);const r=ws.addRow(['סה"כ',inv,'',inn,'','','']);r.font={bold:true};
+  const buf=await wb.xlsx.writeBuffer(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf]));a.download=`נוכחות - ${(D.ev.name||'אירוע').replace(/[\\/:*?"<>|]/g,'')}.xlsx`;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),2000);toast('הקובץ ירד למכשיר')}catch(e){toast('הייצוא נכשל. בדקו חיבור לאינטרנט.')}});
 $('#sort').addEventListener('click',e=>{const s=e.target.dataset.s;if(!s)return;ui.sort=s;$$('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));renderList()});
 $('#flt').addEventListener('click',e=>{const f=e.target.dataset.f;if(!f)return;ui.f=f;$$('#flt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));renderList()});
 $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openGuest(b.dataset.id)});
@@ -206,11 +216,16 @@ $('#bWalk').addEventListener('click',()=>{
 });
 
 /* ---------- סקיצת האולם ---------- */
-const dims=t=>{if(t.shape==='rect'){const c=Math.ceil(t.seats/2);return{w:c*22+32,h:96}}const R=Math.max(42,t.seats*3.3);return{w:2*(R+26),h:2*(R+26),R}};
+const dims=t=>{if(t.shape==='rectv'){const c=Math.ceil(t.seats/2);return{w:96,h:c*22+32}}if(t.shape==='rect'){const c=Math.ceil(t.seats/2);return{w:c*22+32,h:96}}const R=Math.max(42,t.seats*3.3);return{w:2*(R+26),h:2*(R+26),R}};
 const tbW=t=>Math.max(dims(t).w,196);
 function tableSVG(t){
   const gs=D.guests.filter(g=>g.table===t.id),seat=[];gs.forEach(g=>{const k=g.arr?g.arr.n:eff(g);for(let i=0;i<k;i++)seat.push([g.side,!!g.arr])});
   const n=+t.seats,u=seat.length,inn=sum(gs.filter(g=>g.arr),g=>g.arr.n),cls=i=>seat[i]?` s-${seat[i][0]}${seat[i][1]?' in':''}`:'';let s='';
+  if(t.shape==='rectv'){const rows=Math.ceil(n/2),H=rows*22+24,Wd=52,sw=Wd+44,sh=H+8;
+    for(let i=0;i<n;i++){const L=i<rows,k=L?i:i-rows,y=27+k*22,x=L?11:sw-11;s+=`<rect class="ch${cls(i)}" x="${x-5.5}" y="${y-8}" width="11" height="16" rx="3.5"/>`}
+    s+=`<rect class="cloth" x="22" y="4" width="${Wd}" height="${H}" rx="14"/><text class="tn" x="${sw/2}" y="${sh/2-8}">${t.num}</text><text class="tc" x="${sw/2}" y="${sh/2+16}">${inn}/${u}</text>`;
+    return `<svg width="${sw}" height="${sh}" viewBox="0 0 ${sw} ${sh}" aria-hidden="true">${s}</svg>`;
+  }
   if(t.shape==='rect'){const cols=Math.ceil(n/2),W=cols*22+24,H=52,sw=W+8,sh=H+44;
     for(let i=0;i<n;i++){const top=i<cols,k=top?i:i-cols,x=27+k*22,y=top?11:sh-11;s+=`<rect class="ch${cls(i)}" x="${x-8}" y="${y-5.5}" width="16" height="11" rx="3.5"/>`}
     s+=`<rect class="cloth" x="4" y="22" width="${W}" height="${H}" rx="14"/><text class="tn" x="${sw/2-18}" y="${22+H/2+2}">${t.num}</text><text class="tc" x="${sw/2+26}" y="${22+H/2+1}">${inn}/${u}</text>`;
