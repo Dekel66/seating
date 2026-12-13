@@ -311,6 +311,7 @@ body.edtxt *:hover{outline:1px dashed #2563eb55}
 .attl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:10px;font-size:14px}.attl b{text-align:end}
 .mprev{white-space:pre-wrap;font:inherit;font-size:14px;margin:0;padding:10px 12px;border-radius:12px;background:light-dark(#e7f7ec,#16301f);border:1px solid light-dark(#bfe6cb,#24543a);max-height:220px;overflow:auto}
 .mprev1{margin:0;color:#1f9d55;font-weight:600;min-height:1em}
+.gr.isnew{background:light-dark(#FFF3B8,#4A4220);box-shadow:0 0 0 2px #E8B931}
 .shbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;margin-bottom:10px;border-radius:14px;background:var(--soft);border:1.5px solid var(--wine)}.shbox b{flex:1 1 180px}.howto summary{cursor:pointer;color:var(--wine);font-weight:500;margin-top:8px}
 .filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;flex:1 1 auto}
 .bgimg{position:absolute;pointer-events:none;z-index:0;filter:grayscale(1)}
@@ -782,7 +783,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.7';
+const KEY='seating.v1',APP_VERSION='6.8';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1275,12 +1276,15 @@ $('#fBulk').addEventListener('submit',e=>{
   commit(()=>S.guests.push(...add),`הוסיף/ה ${add.length} מוזמנים מרשימה`);toast(`נוספו ${add.length} מוזמנים${dupCache.length?`. שימו לב: ${dupCache.length} כפילויות אפשריות`:''}`);
 });
 /* ---------- הוספה מאנשי הקשר / וואטסאפ ---------- */
+function showNew(ids){try{if(matchMedia('(max-width:900px)').matches)setTab('guests')}catch(e){}
+  requestAnimationFrame(()=>{const els=ids.map(id=>$(`#glist [data-guest="${CSS.escape(id)}"]`)).filter(Boolean);els.forEach(el=>el.classList.add('isnew'));if(els[0])els[0].scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>els.forEach(el=>el.classList.remove('isnew')),9000)})}
 function addContacts(list,src){
   const side=$('#bSide').value,close=+$('#bClose').value,dg=$('#bGroup').value.trim(),have=new Set(S.guests.map(g=>normPhone(g.phone)).filter(Boolean)),add=[];let skip=0;
   for(const c of list){const name=String(c.name||'').trim(),phone=fmtPhone(c.phone||''),np=normPhone(phone);if(!name&&!phone)continue;if(np&&have.has(np)){skip++;continue}if(np)have.add(np);
     const sg=splitGrp(name||phone);add.push({id:uid(),name:sg.name||name||phone,count:1,side,group:sg.grp||dg,close,phone,note:'',table:null})}
   if(!add.length){const m=skip?`כל ${skip} אנשי הקשר שנבחרו כבר נמצאים ברשימה (לפי מספר הטלפון)`:'לא נמצאו אנשי קשר';$('#bCtHint').textContent=m;return toast(m,5000)}
-  $('#dBulk').close();commit(()=>S.guests.push(...add),`הוסיף/ה ${add.length} מוזמנים ${src}`);toast(`נוספו ${add.length} מוזמנים${skip?`, ${skip} כבר היו ברשימה`:''}`);
+  $('#dBulk').close();ui.q='';ui.side='all';ui.onlyFree=false;try{$('#q').value='';$('#onlyFree').checked=false}catch(e){}
+  commit(()=>S.guests.push(...add),`הוסיף/ה ${add.length} מוזמנים ${src}`);showNew(add.map(g=>g.id));toast(`נוספו ${add.length} מוזמנים לרשימה${skip?`, ${skip} כבר היו בה`:''}. הם מסומנים בצהוב.`,5000);
 }
 {const ok='contacts' in navigator&&navigator.contacts&&'select' in navigator.contacts;
   $('#bContacts').hidden=!ok;$('#bCtHint').textContent=ok?'':'בטלפון הזה אי אפשר לבחור ישר מאנשי הקשר. אפשר לשתף אנשי קשר מוואטסאפ או מאנשי הקשר כקובץ (vcf) ולהעלות אותו כאן.';
@@ -1291,7 +1295,7 @@ function addContacts(list,src){
     const list=r.map(c=>{const tels=(c.tel||[]).map(x=>String(x).trim()).filter(Boolean),mob=t=>/^(\+?972|0)?5/.test(t.replace(/[^\d+]/g,''));return {name:String((c.name||[]).find(Boolean)||'').trim(),phone:tels.find(mob)||tels[0]||''}});
     // שמירה מיידית, כדי שלא ילך לאיבוד גם אם הדף נטען מחדש בזמן החזרה מאנשי הקשר
     try{localStorage.setItem('seating.share',JSON.stringify({t:Date.now(),picked:list}))}catch(e){}
-    try{addContacts(list,'מאנשי הקשר');localStorage.removeItem('seating.share')}catch(e){msg('ההוספה נכשלה: '+(e&&e.message||e))}});
+    shared=list;$('#bShTxt').textContent=`נבחרו ${list.length} אנשי קשר: ${list.slice(0,4).map(c=>c.name||c.phone).join(', ')}${list.length>4?'…':''}`;$('#bShared').hidden=false;$('#bShAdd').textContent=`הוספת ${list.length} לרשימה`;$('#bCtHint').textContent='';$('#bShared').scrollIntoView({block:'center'})});
 }
 function parseVcf(raw){const t=String(raw).replace(/\r?\n[ \t]/g,'');
   return t.split(/BEGIN:VCARD/i).slice(1).map(c=>{const fn=(c.match(/^FN[^:\n]*:(.*)$/im)||[])[1]||'',n=(c.match(/^N(?:;[^:\n]*)?:(.*)$/im)||[])[1]||'',tels=[...c.matchAll(/^(?:item\d+\.)?TEL[^:\n]*:(.*)$/gim)].map(m=>m[1].trim());
@@ -1308,9 +1312,9 @@ function takeShare(){let d=null;try{d=JSON.parse(localStorage.getItem('seating.s
   if(/BEGIN:VCARD/i.test(txt))list.push(...parseVcf(txt));
   else if(txt.trim()){// טקסט ששותף: שורה עם שם וטלפון, או רשימת שמות
     for(const line of txt.split(/\n/)){const m=line.match(/(\+?972[\d\s-]{8,}|0?5\d[\d\s-]{7,})/);const ph=m?m[1]:'';const nm=line.replace(ph,'').replace(/[:\-–‎‏]+/g,' ').replace(/https?:\/\/\S+/g,'').trim();if(nm||ph)list.push({name:nm,phone:ph})}}
-  if(!list.length)return toast('לא נמצאו אנשי קשר בשיתוף');
+  localStorage.removeItem('seating.share');if(!list.length)return toast('לא נמצאו אנשי קשר בשיתוף');
   shared=list;fillSelects();$('#bText').value='';$('#bShTxt').textContent=`${d.picked?'נבחרו':'התקבלו'} ${list.length} אנשי קשר: ${list.slice(0,3).map(c=>c.name||c.phone).join(', ')}${list.length>3?'…':''}`;$('#bShared').hidden=false;$('#dBulk').showModal()}
-$('#bShAdd').addEventListener('click',()=>{if(!shared)return;const l=shared;shared=null;$('#bShared').hidden=true;addContacts(l,'ששותפו מוואטסאפ')});
+$('#bShAdd').addEventListener('click',()=>{if(!shared)return;const l=shared;try{addContacts(l,'מאנשי הקשר');shared=null;$('#bShared').hidden=true;localStorage.removeItem('seating.share')}catch(e){toast('ההוספה נכשלה: '+(e&&e.message||e),6000)}});
 $('#bJoinWa').addEventListener('click',()=>{if(!cloudOn()||!S.event.pub)return toast('קישור ההרשמה פעיל רק באירוע שנשמר בענן');
   const ev=S.event,u=`${location.origin}/r/${ev.pub}`,txt=`${ev.name||'הוזמנתם לאירוע'}${ev.date?' · '+ev.date.split('-').reverse().join('.'):''}\nנשמח לראותכם! לאישור הגעה ממלאים שם וכמה מגיעים בקישור:\n${u}`;
   open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')});
