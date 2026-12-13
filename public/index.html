@@ -311,6 +311,7 @@ body.edtxt *:hover{outline:1px dashed #2563eb55}
 .attl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:10px;font-size:14px}.attl b{text-align:end}
 .mprev{white-space:pre-wrap;font:inherit;font-size:14px;margin:0;padding:10px 12px;border-radius:12px;background:light-dark(#e7f7ec,#16301f);border:1px solid light-dark(#bfe6cb,#24543a);max-height:220px;overflow:auto}
 .mprev1{margin:0;color:#1f9d55;font-weight:600;min-height:1em}
+.filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;flex:1 1 auto}
 .bgimg{position:absolute;pointer-events:none;z-index:0;filter:grayscale(1)}
 #hall.clip{overflow:hidden}
 #crop{position:absolute;z-index:30;outline:calc(3px*var(--iz,1)) dashed var(--acc);box-shadow:0 0 0 99999px #0F3F6655;pointer-events:none}
@@ -578,15 +579,22 @@ body.locked{overflow:hidden}
 
 <dialog id="dBulk"><form method="dialog" id="fBulk">
   <h2>הוספת רשימה</h2>
+  <fieldset><legend>ייבוא מקובץ אקסל</legend>
+    <p class="hint">עמודות מזוהות לפי הכותרת: שם, נפשות, צד, שיוך, קירבה, טלפון, הערות, שולחן. גם קובץ שיוצא מכאן נקלט חזרה.</p>
+    <label class="filebtn" style="background:var(--wine);color:#fff;border-color:transparent;width:100%">בחירת קובץ אקסל<input type="file" id="bFile" accept=".xlsx" hidden></label>
+  </fieldset>
+  <fieldset><legend>מוואטסאפ ומאנשי הקשר</legend>
+    <p class="hint">בוחרים אנשים מהטלפון כמו ברשימת תפוצה. השם והטלפון נכנסים לבד, עם הצד, הקירבה והשיוך שנבחרו למטה.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" id="bContacts">בחירה מאנשי הקשר</button><label class="filebtn">קובץ אנשי קשר (vcf)<input type="file" id="bVcf" accept=".vcf,text/vcard,text/x-vcard" hidden></label></div>
+    <small class="hint" id="bCtHint"></small>
+    <div class="row" style="margin-top:8px"><button type="button" class="wbtn" id="bJoinWa" style="width:100%">שליחת קישור הרשמה לקבוצה בוואטסאפ</button></div>
+    <small class="hint">מי שלוחץ על הקישור בקבוצה או ברשימת התפוצה ממלא שם וטלפון, ונוסף לבד לרשימה תחת „נרשמו דרך הקישור”.</small>
+  </fieldset>
   <p class="hint">שורה לכל מוזמן: שם, נפשות, שיוך. אפשר להדביק ישר מאקסל או מוואטסאפ. השם כפי שכתוב יופיע בהודעה, ומה שבסוגריים, למשל „אורי (עבודה)”, נשאר רק לרשימות.</p>
   <textarea id="bText" rows="7" placeholder="משפחת אברהם, 4, שכנים&#10;דנה ורועי, 2, חברים מהעבודה&#10;סבתא רחל"></textarea>
   <div class="row"><label>צד<select id="bSide"></select></label><label>קירבה<select id="bClose"></select></label></div>
   <label>שיוך ברירת מחדל<input id="bGroup" list="groupsDL" placeholder="אם לא נכתב בשורה"></label>
   <div class="btns"><button class="pri" value="ok">הוספה לרשימה</button><button value="cancel" formnovalidate class="ghost">ביטול</button></div>
-  <fieldset><legend>ייבוא מקובץ אקסל</legend>
-    <p class="hint">עמודות מזוהות לפי הכותרת: שם, נפשות, צד, שיוך, קירבה, טלפון, הערות, שולחן. גם קובץ שיוצא מכאן נקלט חזרה.</p>
-    <input type="file" id="bFile" accept=".xlsx">
-  </fieldset>
 </form></dialog>
 
 <dialog id="dSet"><div class="dlg">
@@ -771,7 +779,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.4';
+const KEY='seating.v1',APP_VERSION='6.5';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1263,6 +1271,26 @@ $('#fBulk').addEventListener('submit',e=>{
   if(!add.length)return toast('לא נמצאו שורות להוספה');
   commit(()=>S.guests.push(...add),`הוסיף/ה ${add.length} מוזמנים מרשימה`);toast(`נוספו ${add.length} מוזמנים${dupCache.length?`. שימו לב: ${dupCache.length} כפילויות אפשריות`:''}`);
 });
+/* ---------- הוספה מאנשי הקשר / וואטסאפ ---------- */
+function addContacts(list,src){
+  const side=$('#bSide').value,close=+$('#bClose').value,dg=$('#bGroup').value.trim(),have=new Set(S.guests.map(g=>normPhone(g.phone)).filter(Boolean)),add=[];let skip=0;
+  for(const c of list){const name=String(c.name||'').trim(),phone=fmtPhone(c.phone||''),np=normPhone(phone);if(!name&&!phone)continue;if(np&&have.has(np)){skip++;continue}if(np)have.add(np);
+    const sg=splitGrp(name||phone);add.push({id:uid(),name:sg.name||name||phone,count:1,side,group:sg.grp||dg,close,phone,note:'',table:null})}
+  if(!add.length)return toast(skip?'כל אנשי הקשר שנבחרו כבר ברשימה':'לא נמצאו אנשי קשר');
+  $('#dBulk').close();commit(()=>S.guests.push(...add),`הוסיף/ה ${add.length} מוזמנים ${src}`);toast(`נוספו ${add.length} מוזמנים${skip?`, ${skip} כבר היו ברשימה`:''}`);
+}
+{const ok='contacts' in navigator&&navigator.contacts&&'select' in navigator.contacts;
+  $('#bContacts').hidden=!ok;$('#bCtHint').textContent=ok?'':'בטלפון הזה אי אפשר לבחור ישר מאנשי הקשר. אפשר לשתף אנשי קשר מוואטסאפ או מאנשי הקשר כקובץ (vcf) ולהעלות אותו כאן.';
+  $('#bContacts').addEventListener('click',async()=>{try{const r=await navigator.contacts.select(['name','tel'],{multiple:true});
+    addContacts(r.map(c=>({name:(c.name||[])[0]||'',phone:(c.tel||[]).find(t=>/^(\+?972|0)?5/.test(String(t).replace(/[^\d+]/g,'')))||(c.tel||[])[0]||''})),'מאנשי הקשר')}catch(e){}})}
+$('#bVcf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const t=(await f.text()).replace(/\r?\n[ \t]/g,'');
+  const list=t.split(/BEGIN:VCARD/i).slice(1).map(c=>{const fn=(c.match(/^FN[^:\n]*:(.*)$/im)||[])[1]||'',n=(c.match(/^N(?:;[^:\n]*)?:(.*)$/im)||[])[1]||'',tels=[...c.matchAll(/^(?:item\d+\.)?TEL[^:\n]*:(.*)$/gim)].map(m=>m[1].trim());
+    const dec=v=>{try{return /=[0-9A-F]{2}/i.test(v)?decodeURIComponent(v.replace(/=([0-9A-F]{2})/gi,'%$1')):v}catch(x){return v}};
+    return {name:dec(fn||n.split(';').filter(Boolean).reverse().join(' ')).trim(),phone:tels.find(x=>/^(\+?972|0)?5/.test(x.replace(/[^\d+]/g,'')))||tels[0]||''}});
+  addContacts(list,'מקובץ אנשי קשר')});
+$('#bJoinWa').addEventListener('click',()=>{if(!cloudOn()||!S.event.pub)return toast('קישור ההרשמה פעיל רק באירוע שנשמר בענן');
+  const ev=S.event,u=`${location.origin}/r/${ev.pub}`,txt=`${ev.name||'הוזמנתם לאירוע'}${ev.date?' · '+ev.date.split('-').reverse().join('.'):''}\nנשמח לראותכם! לאישור הגעה ממלאים שם וכמה מגיעים בקישור:\n${u}`;
+  open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')});
 $('#bFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('#dBulk').close();try{await importXL(f)}catch(err){toast('לא הצלחתי לקרוא את הקובץ. ודאו שזה קובץ ‎.xlsx‎')}});
 // מילים שהן שיוך ולא שם (חברים, עבודה…): לא נכנסות לשם שמופיע בהזמנה
 const GRPRX=/^(?:ו?מ?ה?)(?:חברים|חברות|עבודה|צבא|מילואים|משפחה|שכנים|שכנות|לימודים|אוניברסיטה|מכללה|כיתה|ילדות|תיכון|ישיבה|אולפנה|קהילה|קולגות|עמיתים|ספורט|מכרים|ידידים|ידידות|בית כנסת|צופים)(?=\s|$)(?:\s+\S+){0,3}$/;
