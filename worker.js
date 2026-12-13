@@ -25,6 +25,7 @@ export default {
       return new Response(`<!DOCTYPE html><meta charset="utf-8"><script>try{localStorage.setItem('seating.share',${JSON.stringify(data).replace(/</g, '\\u003c')})}catch(e){}location.replace('/?share=1')</script>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
     }
     const store = () => env.STORE.get(env.STORE.idFromName('main'));
+    if (p === '/diag') return store().fetch(new Request('https://internal/__diag', { method: request.method === 'POST' ? 'POST' : 'GET', body: request.method === 'POST' ? (await request.text()).slice(0, 2000) : undefined }));
     // נעילת הצוות של Cloudflare Access בכניסה הראשונה (בקשה פנימית בלבד, לא נגישה מבחוץ)
     const pin = async (team, aud, email) => (await (await store().fetch(new Request('https://internal/__pin', { method: 'POST', body: JSON.stringify({ team, aud, email }) }))).json()).ok;
     if (p === '/api/health') {
