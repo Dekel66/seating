@@ -194,7 +194,7 @@ body[data-view=dev] main,body[data-view=gifts] main,body[data-view=rsvp] main{di
     <div class="chips" id="sideF"></div>
     <label class="chk"><input type="checkbox" id="onlyFree"> רק מי שעדיין לא הושב</label>
   </div>
-  <div class="gfoot"><button class="pri" id="bAddG">מוזמן חדש</button><button id="bCtQuick">מאנשי הקשר</button><button id="bBulk">הדבקה / ייבוא</button><button id="bWa">וואטסאפ</button><button id="bExport">ייצוא לאקסל</button></div>
+  <div class="gfoot"><button class="pri" id="bAddG">מוזמן חדש</button><button id="bBulk">הדבקה / ייבוא</button><button id="bWa">וואטסאפ</button><button id="bExport">ייצוא לאקסל</button></div>
   <div class="dupb" id="dupBar" hidden><span id="dupTxt"></span><button id="dupOpen">בדיקה</button></div>
   <div id="glist"></div>
 </section>
@@ -235,7 +235,7 @@ body.moving .tb,body.moving .decor{touch-action:none}body.moving .tb .cloth{stro
 #hall.tilt .tb{transform-style:preserve-3d}
 #hall.tilt .tb .cloth{filter:drop-shadow(0 3px 0 light-dark(#C9D6E0,#3A3550)) drop-shadow(0 5px 0 light-dark(#B5C5D2,#2E2944)) drop-shadow(0 22px 12px #14283A55)}
 #hall.tilt .ch{filter:drop-shadow(0 3px 0 #14283A40) drop-shadow(0 6px 4px #14283A30)}
-#hall.tilt .cap{transform:rotateX(-42deg);transform-origin:50% 0}
+#hall.tilt .cap{transform:rotateX(-36deg);transform-origin:50% 0}
 #hall.tilt .cap .pc{box-shadow:0 6px 10px -6px #14283A80}
 #hall.tilt .decor{box-shadow:0 4px 0 light-dark(#C9D6E0,#3A3550),0 26px 30px -14px #14283A66;background:linear-gradient(180deg,light-dark(#FFFFFF,#2E2944),light-dark(#E6F0F8,#24203A))}
 #hall.tilt .bgimg{opacity:.18!important}
@@ -587,6 +587,10 @@ body.locked{overflow:hidden}
 
 <dialog id="dBulk"><form method="dialog" id="fBulk">
   <h2>הוספת רשימה</h2>
+  <fieldset><legend>ייבוא מקובץ אקסל</legend>
+    <p class="hint">עמודות מזוהות לפי הכותרת: שם, נפשות, צד, שיוך, קירבה, טלפון, הערות, שולחן. גם קובץ שיוצא מכאן נקלט חזרה, וגם קובץ אנשי קשר (‎.vcf‎).</p>
+    <label class="filebtn" style="background:var(--wine);color:#fff;border-color:transparent;width:100%">בחירת קובץ אקסל<input type="file" id="bFile" accept=".xlsx,.vcf,text/vcard,text/x-vcard" hidden></label>
+  </fieldset>
   <fieldset id="ctBox"><legend>מאנשי הקשר ומוואטסאפ</legend>
     <div class="shbox" id="bShared" hidden><b id="bShTxt"></b><button type="button" class="pri" id="bShAdd">הוספה לרשימה</button></div>
     <p class="hint">בוחרים אנשים, ושם וטלפון נכנסים לבד, עם הצד, הקירבה והשיוך שנבחרו למטה.</p>
@@ -595,10 +599,6 @@ body.locked{overflow:hidden}
     <details class="howto" id="ctHow"><summary>הדרך שעובדת בכל טלפון: שיתוף מאנשי הקשר</summary><div id="ctHowBody"></div><small class="hint" id="ctDbg" style="display:block;opacity:.6;margin-top:6px"></small></details>
     <div class="row" style="margin-top:8px"><button type="button" class="wbtn" id="bJoinWa" style="width:100%">שליחת קישור הרשמה לקבוצה בוואטסאפ</button></div>
     <small class="hint">מי שלוחץ על הקישור בקבוצה או ברשימת התפוצה ממלא שם וטלפון, ונוסף לבד לרשימה תחת „נרשמו דרך הקישור”.</small>
-  </fieldset>
-  <fieldset><legend>ייבוא מקובץ אקסל</legend>
-    <p class="hint">עמודות מזוהות לפי הכותרת: שם, נפשות, צד, שיוך, קירבה, טלפון, הערות, שולחן. גם קובץ שיוצא מכאן נקלט חזרה.</p>
-    <label class="filebtn" style="background:var(--wine);color:#fff;border-color:transparent;width:100%">בחירת קובץ אקסל<input type="file" id="bFile" accept=".xlsx" hidden></label>
   </fieldset>
   <p class="hint">שורה לכל מוזמן: שם, נפשות, שיוך. אפשר להדביק ישר מאקסל או מוואטסאפ. השם כפי שכתוב יופיע בהודעה, ומה שבסוגריים, למשל „אורי (עבודה)”, נשאר רק לרשימות.</p>
   <textarea id="bText" rows="7" placeholder="משפחת אברהם, 4, שכנים&#10;דנה ורועי, 2, חברים מהעבודה&#10;סבתא רחל"></textarea>
@@ -789,7 +789,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.16';
+const KEY='seating.v1',APP_VERSION='6.17';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1044,13 +1044,22 @@ function tableSVG(t){
   return `<svg width="${w}" height="${w}" viewBox="0 0 ${w} ${w}" aria-hidden="true">${s}</svg>`;
 }
 function hallExt(){const hz=S.settings.hsz;if(hz){let W=hz.w,H=hz.h;for(const t of S.tables){W=Math.max(W,t.x+tbW(t)+10);H=Math.max(H,t.y+dims(t).h+10)}return{W,H}}let W=1240,H=860;for(const t of S.tables){W=Math.max(W,t.x+tbW(t)+160);H=Math.max(H,t.y+dims(t).h+260)}for(const d of S.decor){W=Math.max(W,d.x+d.w+100);H=Math.max(H,d.y+d.h+120)}const b=S.settings.bg;if(b&&b.on){W=Math.max(W,b.x+b.w+40);H=Math.max(H,b.y+b.h+40)}return{W,H}}
+const TILT=36;
+function tiltFit(){if(!ui.tilt)return;const sc=$('#hallScroll'),mob=innerWidth<=900,hr=$('#hall').getBoundingClientRect(),aw=sc.clientWidth-(mob?24:56),ah=mob?innerHeight*.75:sc.clientHeight-56;
+  const k=Math.min(aw/hr.width,ah>200?ah/hr.height:9);if(k<1||k>1.25)setZoom(ui.zoom*k);requestAnimationFrame(()=>{sc.scrollTop=0;sc.scrollLeft=sc.scrollWidth*(getComputedStyle(sc).direction==='rtl'?-1:0)})}
 function sizeHall(){
   const {W,H}=hallExt(),z=ui.zoom,hall=$('#hall');
   hall.style.width=W+'px';hall.style.height=H+'px';
-  hall.style.transformOrigin=ui.tilt?'50% 0':'0 0';
-  hall.style.transform=ui.tilt?`translateX(${-(W-W*z)/2+W*z*.08}px) scale(${z}) perspective(2200px) rotateX(42deg)`:`scale(${z})`;
   hall.classList.toggle('tilt',ui.tilt);hall.classList.toggle('clip',!!S.settings.hsz&&!ui.crop);hall.style.setProperty('--iz',1/z);
-  $('#hallSize').style.width=W*z*(ui.tilt?1.22:1)+56+'px';$('#hallSize').style.height=(ui.tilt?H*z*.78:H*z)+56+'px';
+  if(ui.tilt){
+    // תלת-ממד: מטים את כל האולם סביב המרכז, מודדים את הצורה שיצאה ומזיזים אותה כך שתתחיל בפינה ותיכנס כולה למסגרת
+    const base=`scale(${z}) perspective(${Math.round(Math.max(W,H)*1.9)}px) rotateX(${TILT}deg)`;
+    hall.style.transformOrigin='50% 50%';hall.style.transform='translate(0px,0px) '+base;
+    const hs=$('#hallSize'),hr=hall.getBoundingClientRect(),sr=hs.getBoundingClientRect();
+    hall.style.transform=`translate(${(28-(hr.left-sr.left)).toFixed(1)}px,${(28-(hr.top-sr.top)).toFixed(1)}px) `+base;
+    hs.style.width=hr.width+56+'px';hs.style.height=hr.height+56+'px';hs.style.margin='0 auto';
+  }else{$('#hallSize').style.margin='';hall.style.transformOrigin='0 0';hall.style.transform=`scale(${z})`;
+  $('#hallSize').style.width=W*z+56+'px';$('#hallSize').style.height=H*z+56+'px';}
 }
 function renderHall(){
   sizeHall();
@@ -1388,7 +1397,6 @@ $('#bShAdd').addEventListener('click',()=>{if(!shared)return;const l=shared;try{
 async function ctPickMany(){const l=await pickContacts(true);if(l)showPicked(l)}
 $('#bContacts').addEventListener('click',ctPickMany);
 $('#bContact1').addEventListener('click',async()=>{const l=await pickContacts(false);if(l)showPicked([...(shared||[]),...l].filter((c,i,a)=>a.findIndex(x=>(normPhone(x.phone)||x.name)===(normPhone(c.phone)||c.name))===i))});
-$('#bCtQuick').addEventListener('click',()=>{if(CT_OK&&!ctBroken)return ctPickMany();ctShowHelp(CT_OK?'בטלפון הזה הבחירה הישירה מאנשי הקשר לא חוזרת לאפליקציה (תקלה של כרום). הדרך שעובדת מוסברת כאן למטה.':'')});
 $('#bVcf').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;let l=[];
   for(const f of fs){try{l.push(...parseVcf(await f.text()))}catch(x){}}
   if(!l.length)return ctMsg('לא מצאתי אנשי קשר בקובץ. צריך קובץ vcf (כרטיס איש קשר).');addContacts(l,'מקובץ אנשי קשר')});
@@ -1409,7 +1417,7 @@ ctRender();
 $('#bJoinWa').addEventListener('click',()=>{if(!cloudOn()||!S.event.pub)return toast('קישור ההרשמה פעיל רק באירוע שנשמר בענן');
   const ev=S.event,u=`${location.origin}/r/${ev.pub}`,txt=`${ev.name||'הוזמנתם לאירוע'}${ev.date?' · '+ev.date.split('-').reverse().join('.'):''}\nנשמח לראותכם! לאישור הגעה ממלאים שם וכמה מגיעים בקישור:\n${u}`;
   open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')});
-$('#bFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('#dBulk').close();try{await importXL(f)}catch(err){toast('לא הצלחתי לקרוא את הקובץ. ודאו שזה קובץ ‎.xlsx‎')}});
+$('#bFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';if(/\.vcf$/i.test(f.name)||/vcard/i.test(f.type)){addContacts(parseVcf(await f.text()),'מקובץ אנשי קשר');return}$('#dBulk').close();try{await importXL(f)}catch(err){toast('לא הצלחתי לקרוא את הקובץ. ודאו שזה קובץ ‎.xlsx‎')}});
 // מילים שהן שיוך ולא שם (חברים, עבודה…): לא נכנסות לשם שמופיע בהזמנה
 const GRPRX=/^(?:ו?מ?ה?)(?:חברים|חברות|עבודה|צבא|מילואים|משפחה|שכנים|שכנות|לימודים|אוניברסיטה|מכללה|כיתה|ילדות|תיכון|ישיבה|אולפנה|קהילה|קולגות|עמיתים|ספורט|מכרים|ידידים|ידידות|בית כנסת|צופים)(?=\s|$)(?:\s+\S+){0,3}$/;
 function splitGrp(raw){let name=String(raw||'').trim(),grp='';
@@ -1716,7 +1724,7 @@ function setZoom(z,cx,cy){const sc=$('#hallScroll'),r=sc.getBoundingClientRect()
   const b=$('#hall').getBoundingClientRect();sc.scrollLeft+=b.left+hx*ui.zoom-cx;if(mob)scrollBy(0,b.top+hy*ui.zoom-cy);else sc.scrollTop+=b.top+hy*ui.zoom-cy}
 function fitZoom(){const sc=$('#hallScroll');if(!sc.clientWidth)return;const {W}=hallExt(),mob=sc.clientWidth<600;const {H}=hallExt();ui.zoom=Math.min(1,Math.max(.05,Math.min((sc.clientWidth-(mob?30:60))/W,(mob?innerHeight*.7:(sc.clientHeight||innerHeight)-40)/H)));sizeHall()}
 $('#zIn').addEventListener('click',()=>setZoom(ui.zoom*1.2));$('#zOut').addEventListener('click',()=>setZoom(ui.zoom/1.2));$('#zFit').addEventListener('click',fitZoom);
-$('#bTilt').addEventListener('click',e=>{ui.tilt=!ui.tilt;e.currentTarget.setAttribute('aria-pressed',ui.tilt);sizeHall();if(ui.tilt)toast('מבט תלת-ממד. אפשר לגרור אורחים לשולחנות; להזזת שולחנות חוזרים למבט רגיל.')});
+$('#bTilt').addEventListener('click',e=>{ui.tilt=!ui.tilt;e.currentTarget.setAttribute('aria-pressed',ui.tilt);sizeHall();tiltFit();if(ui.tilt)toast('מבט תלת-ממד. אפשר לגרור אורחים לשולחנות; להזזת שולחנות חוזרים למבט רגיל.')});
 $('#hallScroll').addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZoom(ui.zoom*(e.deltaY<0?1.1:1/1.1))}},{passive:false});
 function setTab(t){
   // כל מעבר בין לשוניות מתחיל מראש הדף
