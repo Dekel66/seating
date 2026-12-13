@@ -783,7 +783,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.9';
+const KEY='seating.v1',APP_VERSION='6.10';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1295,7 +1295,7 @@ function addContacts(list,src){
   $('#bContacts').addEventListener('click',async()=>{let r;const msg=m=>{if(!$('#dBulk').open){fillSelects();$('#dBulk').showModal()}$('#bCtHint').textContent=m;toast(m,6000)};
     ctLog('picking');
     try{r=await navigator.contacts.select(['name','tel'],{multiple:true});ctLog('back:'+(r?r.length:'null'))}catch(e){ctLog('err:'+(e&&e.name)+':'+(e&&e.message));msg(e&&e.name==='AbortError'?'הבחירה בוטלה':'הטלפון לא אפשר לפתוח את אנשי הקשר: '+(e&&e.message||e));return}
-    if(!r||!r.length)return msg('לא נבחרו אנשי קשר');
+    if(!r||!r.length)return msg('לא סומן אף איש קשר. במסך אנשי הקשר לוחצים על כל אדם עד שמופיע ✓ בעיגול שלו, ורק אחר כך „בוצע”.');
     // הטלפון הראשי בלבד: הראשון ברשימה של איש הקשר (ואם הוא לא נייד, הנייד הראשון)
     const list=r.map(c=>{const tels=(c.tel||[]).map(x=>String(x).trim()).filter(Boolean),mob=t=>/^(\+?972|0)?5/.test(t.replace(/[^\d+]/g,''));return {name:String((c.name||[]).find(Boolean)||'').trim(),phone:tels.find(mob)||tels[0]||''}});
     // שמירה מיידית, כדי שלא ילך לאיבוד גם אם הדף נטען מחדש בזמן החזרה מאנשי הקשר
