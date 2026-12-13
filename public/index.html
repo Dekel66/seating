@@ -866,11 +866,12 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='7.8';
+const KEY='seating.v1',APP_VERSION='7.9';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-const short=e=>/^device:/.test(String(e))?'מכשיר':String(e||'').split('@')[0];
+// שם קריא למי שעשה שינוי: המפתח, לקוח לפי השם או הטלפון, או מייל בלי הסיומת
+const short=e=>{e=String(e||'');if(e==='dev:owner')return C.dev&&C.as!=='client'?'המפתח':'צוות האפליקציה';if(/^device:/.test(e))return 'מכשיר';if(/^ph:/.test(e)){if(C.client&&e==='ph:'+C.client.phone)return C.client.name||'את/ה';const c=window.__CL?CL.clients.find(x=>'ph:'+x.phone===e):null;const p=e.slice(3);return c?.name||(p.length===10?p.slice(0,3)+'-'+p.slice(3):p)}return e.split('@')[0]};
 const hue=e=>[...String(e)].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
 function ago(t){if(!t)return '';const s=(Date.now()-t)/1000;if(s<45)return 'עכשיו';if(s<3600){const m=Math.round(s/60);return m<=1?'לפני דקה':m===2?'לפני שתי דקות':`לפני ${m} דקות`}if(s<86400){const h=Math.round(s/3600);return h===1?'לפני שעה':h===2?'לפני שעתיים':`לפני ${h} שעות`}return new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' '+new Date(t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}
 
@@ -1527,7 +1528,7 @@ async function importXL(file){
   const X=await loadXL(),wb=new X.Workbook();await wb.xlsx.load(await file.arrayBuffer());
   const ws=wb.worksheets.find(w=>/מוזמנים|אורחים/.test(w.name))||wb.worksheets.find(w=>!/רשימות|הסבר/.test(w.name))||wb.worksheets[0];
   const isF=v=>v&&typeof v==='object'&&(v.formula||v.sharedFormula);
-  // זיהוי העמודות לפי הכותרת. הסדר חשוב: „שיוך למשפחה” הוא שיוך ולא שם משפחה, „הגיעו בפועל” זו הגעה ולא כמות
+  // זיהוי העמודות לפי הכותרת. הסדר חשוב: ”שיוך למשפחה” הוא שיוך ולא שם משפחה, ”הגיעו בפועל” זו הגעה ולא כמות
   const kind=v=>{v=v.replace(/\s+/g,' ').trim();if(!v)return '';
     if(/טלפון|נייד|פלאפון|סלולר|^פלא|מס.? ?טל|phone|mobile|tel/i.test(v))return 'phone';
     if(/תוספת|ורעייתו|בן זוג/.test(v))return 'sfx';
@@ -1548,12 +1549,14 @@ async function importXL(file){
   // עמודת טלפון לפי התוכן, אם אין לה כותרת מוכרת
   if(!m.phone){const sc={};ws.eachRow((row,r)=>{if(r<=hr||r>hr+80)return;row.eachCell((c,i)=>{const d=txt(c.value).replace(/\D/g,'');if(/^(972)?0?5\d{8}$/.test(d))sc[i]=(sc[i]||0)+1})});const best=Object.entries(sc).sort((a,b)=>b[1]-a[1])[0];if(best&&best[1]>=2)m.phone=+best[0];for(const k of Object.keys(m))if(k!=='phone'&&m[k]===m.phone)delete m[k]}
   const countIsRsvp=m.count&&/מגיע|אישר|אישור/.test(txt(ws.getRow(hr||1).getCell(m.count).value));
-  // הצד לפי השם שאחרי המקף בשיוך („משפחה - הילה”), מול שמות החתן והכלה באירוע
+  // הצד לפי השם שאחרי המקף בשיוך (”משפחה - הילה”), מול שמות החתן והכלה באירוע
   const f=S.event.f||{},first=x=>String(x||'').trim().split(/\s+/)[0]||'';
   const who={};for(const sd of SIDES){const nm=sd==='bride'?f.bride:sd==='groom'?f.groom:'';if(first(nm))who[first(nm)]=sd;const lab=sideName(sd).replace(/^צד\s*/,'').trim();if(lab)who[lab]=sd}
   const sideOf=t=>{for(const [k,v] of Object.entries(who))if(k&&new RegExp('(^|[\\s\\-–])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[\\s\\-–])').test(t))return v;return /חתן/.test(t)?'groom':/כלה/.test(t)?'bride':''};
   const num=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(/[^\d.\-]/g,''));return isFinite(n)?n:null};
   const add=[],newT=[],now=Date.now();let curG='',st={rsvp:0,arr:0,gift:0,phone:0};
+  // עמודת ”הגיעו בפועל” נקלטת רק אם האירוע כבר התקיים. לפני האירוע רק מנהל האירוע מסמן מי הגיע
+  const evPast=!!S.event.date&&new Date(S.event.date+'T23:59')<new Date();
   ws.eachRow((row,r)=>{
     if(r<=hr)return;const cell=i=>i?row.getCell(i).value:null,g=i=>i&&!isF(cell(i))?txt(cell(i)).replace(/\s+/g,' ').trim():'';
     const raw=[g(m.name),GRPRX.test(g(m.last))?'':g(m.last)].filter(Boolean).join(' ');if(!raw||/^שולחן \d|^לא הושבו|^סה"?כ/.test(raw))return;
@@ -1566,7 +1569,7 @@ async function importXL(file){
     const cv=g(m.close);let close=+cv||[1,2,3,4,5].find(i=>cl(i)===cv)||0;if(!(close>=1&&close<=5))close=3;
     let table=null;const tn=parseInt(g(m.table));
     if(tn>0){let t=S.tables.find(t=>t.num===tn)||newT.find(t=>t.num===tn);if(!t){t={id:uid(),num:tn,seats:12,shape:'round',x:0,y:0,name:''};newT.push(t)}table=t.id}
-    // טלפון: מספר אמיתי נכנס כטלפון; „מגיעים”, „לא מגיע”, „חו״ל” וכו׳ הופכים לאישור הגעה או להערה
+    // טלפון: מספר אמיתי נכנס כטלפון; ”מגיעים”, ”לא מגיע”, ”חו״ל” וכו׳ הופכים לאישור הגעה או להערה
     const pv=g(m.phone),pd=pv.replace(/\D/g,''),notes=[g(m.note)].filter(Boolean);let phone='',rs=null;
     if(/^(972)?0?\d{8,9}$/.test(pd)&&pd.length>=9){phone=fmtPhone(pv);st.phone++}
     else if(pv){if(/לא\s*מגיע/.test(pv))rs={s:'no'};else if(/מגיע/.test(pv))rs={s:'yes'};else notes.push(pv)}
@@ -1578,12 +1581,13 @@ async function importXL(file){
     const G={id:uid(),name:sg.name,count,side,group:grp,close,phone,note:notes.join(' · '),table};
     const sx=g(m.sfx);if(sx){if(/רעייתו/.test(sx))G.wife=true;else if(/בן זוג/.test(sx))G.partner=true;else if(/משפחתו/.test(sx))G.fam=true;else G.sfx=sx.slice(0,40)}
     if(rs){G.rsvp={...rs,t:now,via:'import'};st.rsvp++}
-    if(an>0){G.arr={n:an,t:now,by:'ייבוא מאקסל'};st.arr++}
+    if(an>0){if(evPast){G.arr={n:an,t:now,by:'ייבוא מאקסל'};st.arr++}else st.arrSkip=(st.arrSkip||0)+1}
     if(gv>0){G.gift={amount:Math.round(gv),method:''};st.gift++}
     add.push(G);
   });
   commit(()=>{S.tables.push(...newT);placeNew(newT);S.guests.push(...add)},`ייבא/ה ${add.length} מוזמנים מאקסל`);
   const ex=[st.phone&&`${st.phone} טלפונים`,st.rsvp&&`${st.rsvp} אישורי הגעה`,st.arr&&`${st.arr} שהגיעו בפועל`,st.gift&&`${st.gift} מתנות`].filter(Boolean).join(', ');
+  if(st.arrSkip)setTimeout(()=>toast(`בקובץ יש עמודת ”הגיעו בפועל”, אבל האירוע עוד לא התקיים, אז היא לא נקלטה. מי שהגיע יסומן ביום האירוע אצל מנהל האירוע.`,7000),7200);
   toast(`יובאו ${add.length} מוזמנים${ex?' עם '+ex:''}${newT.length?` ו־${newT.length} שולחנות`:''}${dupCache.length?`. שימו לב: ${dupCache.length} כפילויות אפשריות`:''}`,7000);
   window.__lastImport={m,st,n:add.length};
 }
@@ -1625,7 +1629,7 @@ async function downloadTemplate(){
     row.getCell(8).dataValidation={type:'list',allowBlank:true,formulae:[lSfx],showErrorMessage:false}}
   // גיליון הסבר עם דוגמה (לא נקלט בייבוא)
   const H=wb.addWorksheet('הסבר',{views:[{rightToLeft:true}]});H.columns=[{width:24},{width:70}];
-  const lines=[['איך ממלאים',''],['1','בגיליון „מוזמנים” כותבים שורה לכל מוזמן או זוג. שם פרטי הוא השדה היחיד שחובה.'],['2','צד, שיוך וקירבה נבחרים מהרשימה שנפתחת בתא. בשיוך אפשר גם לכתוב קבוצה חדשה.'],['3','כמה נפשות: כמה אנשים מוזמנים בשורה הזו (זוג = 2). אם ריק, נחשב 1.'],['4','טלפון נייד בכל צורה: 050-1234567, 0501234567 או ‎+972501234567.'],['5','תוספת לשם בהזמנה: ורעייתו, ובן זוגה או ומשפחתו מופיעים אחרי השם בהודעה.'],['6','מה שכותבים בסוגריים בשם, למשל „אורי (עבודה)”, נשאר רק ברשימות ולא נכנס להודעה.'],['7','בסוף: באפליקציה, בלשונית המוזמנים ← „הדבקה / ייבוא” ← „בחירת קובץ אקסל”.'],['',''],['דוגמה',''],['שם פרטי','דנה ורועי'],['שם משפחה','לוי'],['צד',sides[0]||''],['שיוך / קבוצה',grs[0]||'חברים מהעבודה'],['קירבה',closes[3]||closes[0]||''],['כמה נפשות','2'],['טלפון','050-1234567'],['תוספת לשם בהזמנה','']];
+  const lines=[['איך ממלאים',''],['1','בגיליון ”מוזמנים” כותבים שורה לכל מוזמן או זוג. שם פרטי הוא השדה היחיד שחובה.'],['2','צד, שיוך וקירבה נבחרים מהרשימה שנפתחת בתא. בשיוך אפשר גם לכתוב קבוצה חדשה.'],['3','כמה נפשות: כמה אנשים מוזמנים בשורה הזו (זוג = 2). אם ריק, נחשב 1.'],['4','טלפון נייד בכל צורה: 050-1234567, 0501234567 או ‎+972501234567.'],['5','תוספת לשם בהזמנה: ורעייתו, ובן זוגה או ומשפחתו מופיעים אחרי השם בהודעה.'],['6','מה שכותבים בסוגריים בשם, למשל ”אורי (עבודה)”, נשאר רק ברשימות ולא נכנס להודעה.'],['7','בסוף: באפליקציה, בלשונית המוזמנים ← ”הדבקה / ייבוא” ← ”בחירת קובץ אקסל”.'],['',''],['דוגמה',''],['שם פרטי','דנה ורועי'],['שם משפחה','לוי'],['צד',sides[0]||''],['שיוך / קבוצה',grs[0]||'חברים מהעבודה'],['קירבה',closes[3]||closes[0]||''],['כמה נפשות','2'],['טלפון','050-1234567'],['תוספת לשם בהזמנה','']];
   lines.forEach(([a,b],i)=>{const r=H.getRow(i+1);r.getCell(1).value=a;r.getCell(2).value=b;r.font={name:F,size:12,bold:!b||i===0};r.alignment={vertical:'middle',wrapText:true,horizontal:'right'};if(!b&&a){r.getCell(1).font={name:F,size:15,bold:true,color:{argb:BLUE}}}});
   const buf=await wb.xlsx.writeBuffer();
   await saveFile(`סקיצת מוזמנים - ${(S.event.name||'אירוע').replace(/[\\/:*?"<>|]/g,'').slice(0,60)}.xlsx`,new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
@@ -1854,14 +1858,14 @@ async function renderDev(){
 let CL=null,clEdit=null;
 const telFmt=p=>p.length===10?p.slice(0,3)+'-'+p.slice(3):p,waPh=(p,t)=>`https://wa.me/972${p.slice(1)}?text=${encodeURIComponent(t)}`;
 const minsLeft=t=>{const m=Math.round((t-Date.now())/6e4);return m>=120?`עוד ${Math.round(m/60)} שעות`:`עוד ${Math.max(1,m)} דק׳`};
-async function loadClients(){try{CL=await api('/admin/clients')}catch(e){CL=null}}
+async function loadClients(){try{CL=await api('/admin/clients')}catch(e){CL=null}window.__CL=CL}
 async function renderClients(force){
   if(!(C.mode==='cloud'&&C.dev)){$('#clCard').hidden=true;return}$('#clCard').hidden=false;
   if(!CL||force)await loadClients();if(!CL){$('#clList').innerHTML='<p class="devnote">לא הצלחתי לטעון את רשימת הלקוחות.</p>';return}
   const q=$('#clQ').value.trim(),qd=q.replace(/\D/g,''),L=CL.clients.filter(c=>!q||c.name.includes(q)||(qd&&c.phone.includes(qd)));
   const on=CL.clients.filter(c=>c.lastLogin).length,pend=CL.clients.filter(c=>c.otp&&c.otp.kind==='req').length;
   $('#clStats').innerHTML=`<span><b>${CL.clients.length}</b>לקוחות</span><span><b>${on}</b>נכנסו</span>${pend?`<span style="background:light-dark(#FFF1C2,#4A4220)"><b>${pend}</b>מחכים לקוד</span>`:''}`;
-  const KO=`<option value="">איפוס שליחה…</option><option value="inv">הזמנות</option><option value="rem">תזכורות</option><option value="day">יום האירוע</option><option value="thx">תודה</option><option value="all">הכל</option>`;
+  const KO=`<option value="">איפוס סימונים…</option><option value="inv">הזמנות</option><option value="rem">תזכורות</option><option value="day">יום האירוע</option><option value="thx">תודה</option><option value="all">כל השליחות</option><option value="arr">ניקוי ”נכח” (הגעה בפועל)</option>`;
   $('#clList').innerHTML=L.map(c=>{const st=c.disabled?'<span class="clc no">חסום</span>':c.lastLogin?`<span class="clc ok">נכנס ${c.logins} פעמים · ${esc(ago(c.lastLogin))}</span>`:'<span class="clc">עוד לא נכנס</span>';
     const o=c.otp,msg=o?`קוד הכניסה שלך לסידורי הושבה: ${o.code}`:'';
     return `<div class="cli${c.disabled?' off':''}" data-ph="${c.phone}">
@@ -1892,7 +1896,7 @@ $('#clList').addEventListener('click',async e=>{const card=e.target.closest('.cl
   if(e.target.hasAttribute('data-cldel')){const b=e.target;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='ללחוץ שוב להסרה';setTimeout(()=>{b.dataset.armed='';b.textContent='הסרה'},4000);return}
     try{await api('/admin/clients?phone='+ph,{method:'DELETE'});toast('הלקוח הוסר ונותק. האירועים שלו נשמרים.');renderClients(true)}catch(x){toast('לא הצליח')}}});
 $('#clList').addEventListener('change',async e=>{const id=e.target.dataset.clreset,k=e.target.value;if(!id||!k)return;
-  try{const j=await api('/admin/resetsent',{method:'POST',body:{event:id,kind:k}});toast(`אופס סימון השליחה אצל ${j.n} מוזמנים. הלקוח יכול לשלוח שוב.`,4500);if(id===C.id)poll()}catch(x){toast('האיפוס לא הצליח')}e.target.value=''});
+  try{const j=await api('/admin/resetsent',{method:'POST',body:{event:id,kind:k}});toast(k==='arr'?`נוקו סימוני ”נכח” אצל ${j.n} מוזמנים`:`אופס סימון השליחה אצל ${j.n} מוזמנים. הלקוח יכול לשלוח שוב.`,4500);if(id===C.id)poll()}catch(x){toast('האיפוס לא הצליח')}e.target.value=''});
 $('#clOrph').addEventListener('change',async e=>{const id=e.target.dataset.orsel,ph=e.target.value;if(!id||!ph)return;
   try{await api('/admin/assign',{method:'POST',body:{event:id,phone:ph}});toast('האירוע שויך ללקוח');renderClients(true)}catch(x){toast(x.body?.msg||'השיוך לא הצליח')}});
 $('#fClEdit').addEventListener('submit',async e=>{if(e.submitter?.value!=='ok'||!clEdit)return;
@@ -2403,7 +2407,7 @@ $('#rsvpView').addEventListener('change',e=>{const t=e.target;
 $('#msgText').addEventListener('input',e=>{const G=S.guests,sample=G.find(g=>hasPhone(g))||{name:'אורי (עבודה)',wife:true};$('#msgPrev').textContent=fill(e.target.value,sample)});
 $('#rvQ').addEventListener('input',e=>{rv.q=e.target.value;renderRsvp()});
 $('#rvNext').addEventListener('click',()=>{const a=$(`#rvList a[data-wa="${rv.kind}"]`);if(a)a.click();else{rv.st='all';rv.q='';$('#rvQ').value='';renderRsvp();setTimeout(()=>$(`#rvList a[data-wa="${rv.kind}"]`)?.click(),50)}});
-// הכפתור בסרגל המוזמנים („עריכת הזמנה” / „וואטסאפ”) פותח ישר את דף עריכת ההזמנה
+// הכפתור בסרגל המוזמנים (”עריכת הזמנה” / ”וואטסאפ”) פותח ישר את דף עריכת ההזמנה
 $('#bWa').addEventListener('click',()=>openInvEdit());
 // שליחה לכולם: וואטסאפ לא מאפשר שליחה אוטומטית מקישור, לכן התור עובר מוזמן אחרי מוזמן ולוחצים "שלח" בכל אחד
 let bk=null;
