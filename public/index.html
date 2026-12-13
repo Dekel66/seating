@@ -311,6 +311,7 @@ body.edtxt *:hover{outline:1px dashed #2563eb55}
 .attl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:10px;font-size:14px}.attl b{text-align:end}
 .mprev{white-space:pre-wrap;font:inherit;font-size:14px;margin:0;padding:10px 12px;border-radius:12px;background:light-dark(#e7f7ec,#16301f);border:1px solid light-dark(#bfe6cb,#24543a);max-height:220px;overflow:auto}
 .mprev1{margin:0;color:#1f9d55;font-weight:600;min-height:1em}
+.shbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;margin-bottom:10px;border-radius:14px;background:var(--soft);border:1.5px solid var(--wine)}.shbox b{flex:1 1 180px}.howto summary{cursor:pointer;color:var(--wine);font-weight:500;margin-top:8px}
 .filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;flex:1 1 auto}
 .bgimg{position:absolute;pointer-events:none;z-index:0;filter:grayscale(1)}
 #hall.clip{overflow:hidden}
@@ -584,9 +585,11 @@ body.locked{overflow:hidden}
     <label class="filebtn" style="background:var(--wine);color:#fff;border-color:transparent;width:100%">בחירת קובץ אקסל<input type="file" id="bFile" accept=".xlsx" hidden></label>
   </fieldset>
   <fieldset><legend>מוואטסאפ ומאנשי הקשר</legend>
-    <p class="hint">בוחרים אנשים מהטלפון כמו ברשימת תפוצה. השם והטלפון נכנסים לבד, עם הצד, הקירבה והשיוך שנבחרו למטה.</p>
-    <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" id="bContacts">בחירה מאנשי הקשר</button><label class="filebtn">קובץ אנשי קשר (vcf)<input type="file" id="bVcf" accept=".vcf,text/vcard,text/x-vcard" hidden></label></div>
+    <div class="shbox" id="bShared" hidden><b id="bShTxt"></b><button type="button" class="pri" id="bShAdd">הוספה לרשימה</button></div>
+    <p class="hint">בוחרים אנשים כמו ברשימת תפוצה. השם והטלפון נכנסים לבד, עם הצד, הקירבה והשיוך שנבחרו למטה.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" id="bContacts">בחירה מאנשי הקשר</button><label class="filebtn">העלאת קובץ אנשי קשר<input type="file" id="bVcf" accept=".vcf,text/vcard,text/x-vcard" hidden></label></div>
     <small class="hint" id="bCtHint"></small>
+    <details class="howto"><summary>איך מעבירים אנשי קשר ישר מוואטסאפ?</summary><p class="hint">באנדרואיד, כשהאפליקציה מותקנת במסך הבית: בוואטסאפ מסמנים כרטיסי איש קשר בצ'אט (או באפליקציית אנשי הקשר מסמנים כמה אנשים), לוחצים „שיתוף” ובוחרים באפליקציה „הושבה”. האפליקציה נפתחת ומציעה להוסיף אותם. וואטסאפ לא מאפשר לאפליקציות אחרות לקרוא את רשימת אנשי הקשר או חברי הקבוצות שלו ישירות, ולכן זו הדרך.</p></details>
     <div class="row" style="margin-top:8px"><button type="button" class="wbtn" id="bJoinWa" style="width:100%">שליחת קישור הרשמה לקבוצה בוואטסאפ</button></div>
     <small class="hint">מי שלוחץ על הקישור בקבוצה או ברשימת התפוצה ממלא שם וטלפון, ונוסף לבד לרשימה תחת „נרשמו דרך הקישור”.</small>
   </fieldset>
@@ -779,7 +782,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.5';
+const KEY='seating.v1',APP_VERSION='6.6';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1255,7 +1258,7 @@ $('#fDecor').addEventListener('submit',e=>{if(e.submitter?.value!=='ok')return;c
 $('#dDel').addEventListener('click',()=>{const id=dId;$('#dDecor').close();commit(()=>{S.decor=S.decor.filter(d=>d.id!==id)},'הסיר/ה אזור מהאולם')});
 
 /* ---------- הדבקה וייבוא ---------- */
-$('#bBulk').addEventListener('click',()=>{fillSelects();$('#bText').value='';$('#bFile').value='';$('#dBulk').showModal()});
+$('#bBulk').addEventListener('click',()=>{fillSelects();shared=null;$('#bShared').hidden=true;$('#bText').value='';$('#bFile').value='';$('#dBulk').showModal()});
 $('#fBulk').addEventListener('submit',e=>{
   if(e.submitter?.value!=='ok')return;
   const side=$('#bSide').value,close=+$('#bClose').value,dg=$('#bGroup').value.trim(),add=[];let curG='';
@@ -1281,13 +1284,30 @@ function addContacts(list,src){
 }
 {const ok='contacts' in navigator&&navigator.contacts&&'select' in navigator.contacts;
   $('#bContacts').hidden=!ok;$('#bCtHint').textContent=ok?'':'בטלפון הזה אי אפשר לבחור ישר מאנשי הקשר. אפשר לשתף אנשי קשר מוואטסאפ או מאנשי הקשר כקובץ (vcf) ולהעלות אותו כאן.';
-  $('#bContacts').addEventListener('click',async()=>{try{const r=await navigator.contacts.select(['name','tel'],{multiple:true});
-    addContacts(r.map(c=>({name:(c.name||[])[0]||'',phone:(c.tel||[]).find(t=>/^(\+?972|0)?5/.test(String(t).replace(/[^\d+]/g,'')))||(c.tel||[])[0]||''})),'מאנשי הקשר')}catch(e){}})}
-$('#bVcf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const t=(await f.text()).replace(/\r?\n[ \t]/g,'');
-  const list=t.split(/BEGIN:VCARD/i).slice(1).map(c=>{const fn=(c.match(/^FN[^:\n]*:(.*)$/im)||[])[1]||'',n=(c.match(/^N(?:;[^:\n]*)?:(.*)$/im)||[])[1]||'',tels=[...c.matchAll(/^(?:item\d+\.)?TEL[^:\n]*:(.*)$/gim)].map(m=>m[1].trim());
+  $('#bContacts').addEventListener('click',async()=>{let r;
+    try{r=await navigator.contacts.select(['name','tel'],{multiple:true})}catch(e){toast(e&&e.name==='AbortError'?'הבחירה בוטלה':'הטלפון לא אפשר לפתוח את אנשי הקשר: '+(e&&e.message||e),5000);return}
+    if(!r||!r.length)return toast('לא נבחרו אנשי קשר');
+    const list=r.map(c=>{const tels=(c.tel||[]).map(String);return {name:String((c.name||[]).find(Boolean)||''),phone:tels.find(t=>/^(\+?972|0)?5/.test(t.replace(/[^\d+]/g,'')))||tels[0]||''}});
+    try{addContacts(list,'מאנשי הקשר')}catch(e){toast('ההוספה נכשלה: '+(e&&e.message||e),6000)}});
+}
+function parseVcf(raw){const t=String(raw).replace(/\r?\n[ \t]/g,'');
+  return t.split(/BEGIN:VCARD/i).slice(1).map(c=>{const fn=(c.match(/^FN[^:\n]*:(.*)$/im)||[])[1]||'',n=(c.match(/^N(?:;[^:\n]*)?:(.*)$/im)||[])[1]||'',tels=[...c.matchAll(/^(?:item\d+\.)?TEL[^:\n]*:(.*)$/gim)].map(m=>m[1].trim());
     const dec=v=>{try{return /=[0-9A-F]{2}/i.test(v)?decodeURIComponent(v.replace(/=([0-9A-F]{2})/gi,'%$1')):v}catch(x){return v}};
-    return {name:dec(fn||n.split(';').filter(Boolean).reverse().join(' ')).trim(),phone:tels.find(x=>/^(\+?972|0)?5/.test(x.replace(/[^\d+]/g,'')))||tels[0]||''}});
-  addContacts(list,'מקובץ אנשי קשר')});
+    return {name:dec(fn||n.split(';').filter(Boolean).reverse().join(' ')).trim(),phone:tels.find(x=>/^(\+?972|0)?5/.test(x.replace(/[^\d+]/g,'')))||tels[0]||''}}).filter(c=>c.name||c.phone)}
+$('#bVcf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;addContacts(parseVcf(await f.text()),'מקובץ אנשי קשר')});
+/* ---------- קבלת אנשי קשר ששותפו לאפליקציה (מוואטסאפ / אנשי הקשר) ---------- */
+let shared=null;
+function takeShare(){let d=null;try{d=JSON.parse(localStorage.getItem('seating.share')||'null');localStorage.removeItem('seating.share')}catch(e){}
+  if(/[?&]share=/.test(location.search))history.replaceState(null,'',location.pathname);
+  if(!d||Date.now()-d.t>10*60e3)return;
+  let list=[];for(const f of d.files||[])if(/BEGIN:VCARD/i.test(f))list.push(...parseVcf(f));
+  const txt=[d.text||'',...(d.files||[]).filter(f=>!/BEGIN:VCARD/i.test(f))].join('\n');
+  if(/BEGIN:VCARD/i.test(txt))list.push(...parseVcf(txt));
+  else if(txt.trim()){// טקסט ששותף: שורה עם שם וטלפון, או רשימת שמות
+    for(const line of txt.split(/\n/)){const m=line.match(/(\+?972[\d\s-]{8,}|0?5\d[\d\s-]{7,})/);const ph=m?m[1]:'';const nm=line.replace(ph,'').replace(/[:\-–‎‏]+/g,' ').replace(/https?:\/\/\S+/g,'').trim();if(nm||ph)list.push({name:nm,phone:ph})}}
+  if(!list.length)return toast('לא נמצאו אנשי קשר בשיתוף');
+  shared=list;fillSelects();$('#bText').value='';$('#bShTxt').textContent=`התקבלו ${list.length} אנשי קשר: ${list.slice(0,3).map(c=>c.name||c.phone).join(', ')}${list.length>3?'…':''}`;$('#bShared').hidden=false;$('#dBulk').showModal()}
+$('#bShAdd').addEventListener('click',()=>{if(!shared)return;const l=shared;shared=null;$('#bShared').hidden=true;addContacts(l,'ששותפו מוואטסאפ')});
 $('#bJoinWa').addEventListener('click',()=>{if(!cloudOn()||!S.event.pub)return toast('קישור ההרשמה פעיל רק באירוע שנשמר בענן');
   const ev=S.event,u=`${location.origin}/r/${ev.pub}`,txt=`${ev.name||'הוזמנתם לאירוע'}${ev.date?' · '+ev.date.split('-').reverse().join('.'):''}\nנשמח לראותכם! לאישור הגעה ממלאים שם וכמה מגיעים בקישור:\n${u}`;
   open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')});
@@ -2379,7 +2399,7 @@ try{if(sessionStorage.getItem('seating.updated')){sessionStorage.removeItem('sea
 if(fresh0){placeNew(S.tables)}
 function settle(){renderHall();if(tidy()){placeAll();saveLocal();if(C.mode==='cloud'){C.dirty=true;C.seq++;pushSoon()}}fitZoom()}
 requestAnimationFrame(settle);
-(async()=>{await initCloud();render();loadUi();requestAnimationFrame(settle);(document.fonts?.ready||Promise.resolve()).then(settle);if(fresh0&&(C.mode==='local'||C.firstRun))openWizard('first')})();
+(async()=>{await initCloud();render();loadUi();requestAnimationFrame(settle);(document.fonts?.ready||Promise.resolve()).then(settle);if(fresh0&&(C.mode==='local'||C.firstRun))openWizard('first');else setTimeout(takeShare,600)})();
 }
 </script>
 </body>
