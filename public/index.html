@@ -440,7 +440,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
 <section id="giftsView" aria-label="מתנות">
   <div class="dcard" style="margin-bottom:16px"><h3>נוכחות באירוע</h3><div id="attBox"></div></div>
   <div class="ghead">
-    <div class="gtot"><span>סה״כ התקבל</span><b id="gfTotal">0 ₪</b><small id="gfSub"></small></div>
+    <div class="gtot"><span>סה״כ התקבל</span><b id="gfTotal">0 ש״ח</b><small id="gfSub"></small></div>
     <div class="gbars" id="gfBars"></div>
   </div>
   <div class="row" style="margin:10px 0"><button class="pri" id="bXlGifts">ייצוא המתנות והכסף לאקסל</button></div>
@@ -725,7 +725,7 @@ body.locked{overflow:hidden}
   <h2>מתנה ממי שלא ברשימה</h2>
   <label>שם<input id="xName" required autocomplete="off"></label>
   <div class="row"><label>טלפון<input id="xPhone" type="tel" inputmode="tel"></label><label>צד<select id="xSide"></select></label></div>
-  <div class="row"><label>סכום (₪)<input id="xAmount" inputmode="numeric"></label><label>אמצעי<select id="xMethod"></select></label></div>
+  <div class="row"><label>סכום (ש״ח)<input id="xAmount" inputmode="numeric"></label><label>אמצעי<select id="xMethod"></select></label></div>
   <label>הערה<input id="xNote"></label>
   <p class="warn" id="xWarn" hidden></p>
   <div class="btns"><button class="pri" value="ok" id="xSave">הוספה</button></div>
@@ -856,7 +856,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='7.2';
+const KEY='seating.v1',APP_VERSION='7.3';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1494,7 +1494,9 @@ function takeShare(){let d=null;try{d=JSON.parse(localStorage.getItem('seating.s
   if(!list.length)return toast('לא נמצאו אנשי קשר בשיתוף',5000);
   showPicked(list,d.picked?'מאנשי הקשר':'משיתוף אנשי קשר')}
 ctRender();
-$('#bJoinWa').addEventListener('click',()=>{if(!cloudOn()||!S.event.pub)return toast('קישור ההרשמה פעיל רק באירוע שנשמר בענן');
+$('#bJoinWa').addEventListener('click',async()=>{if(!cloudOn()||!S.event.pub)return toast('קישור ההרשמה פעיל רק באירוע שנשמר בענן');
+  if(!await soAsk('רגע לפני השליחה','כדאי לבדוק קודם את ההזמנה: שם האירוע, התאריך, השעה והמקום, ואיך נראה דף האישור שהאורחים יקבלו.','בדקתי, להמשיך','לבדיקת ההזמנה')){$('#dBulk').close();openInvEdit();return}
+  if(!await soAsk('לשלוח את קישור ההרשמה?','הקישור יישלח לקבוצה או לרשימת התפוצה שתבחרו בוואטסאפ. כל מי שלוחץ עליו יכול להירשם ולאשר הגעה.','כן, לשלוח','עוד לא'))return;
   const ev=S.event,u=`${location.origin}/r/${ev.pub}`,txt=`${ev.name||'הוזמנתם לאירוע'}${ev.date?' · '+ev.date.split('-').reverse().join('.'):''}\nנשמח לראותכם! לאישור הגעה ממלאים שם וכמה מגיעים בקישור:\n${u}`;
   open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')});
 $('#bFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';if(/\.vcf$/i.test(f.name)||/vcard/i.test(f.type)){addContacts(parseVcf(await f.text()),'מקובץ אנשי קשר');return}$('#dBulk').close();try{await importXL(f)}catch(err){toast('לא הצלחתי לקרוא את הקובץ. ודאו שזה קובץ ‎.xlsx‎')}});
@@ -1513,31 +1515,65 @@ const txt=v=>v==null?'':typeof v==='object'?(v.richText?v.richText.map(r=>r.text
 async function importXL(file){
   toast('קורא את הקובץ…');
   const X=await loadXL(),wb=new X.Workbook();await wb.xlsx.load(await file.arrayBuffer());
-  const ws=wb.worksheets.find(w=>/מוזמנים/.test(w.name))||wb.worksheets[0];
+  const ws=wb.worksheets.find(w=>/מוזמנים|אורחים/.test(w.name))||wb.worksheets[0];
+  const isF=v=>v&&typeof v==='object'&&(v.formula||v.sharedFormula);
+  // זיהוי העמודות לפי הכותרת. הסדר חשוב: „שיוך למשפחה” הוא שיוך ולא שם משפחה, „הגיעו בפועל” זו הגעה ולא כמות
+  const kind=v=>{v=v.replace(/\s+/g,' ').trim();if(!v)return '';
+    if(/טלפון|נייד|פלאפון|סלולר|^פלא|מס.? ?טל|phone|mobile|tel/i.test(v))return 'phone';
+    if(/שיוך|קבוצ|קשר ל|^קשר$|group/i.test(v))return 'group';
+    if(/בפועל|הגיעו|נכח|arrived/i.test(v))return 'arr';
+    if(/כסף|מתנ|סכום|צ.?ק|₪|ש"ח|ש״ח|gift|amount/i.test(v))return 'gift';
+    if(/שולחן|table/i.test(v))return 'table';
+    if(/^שם משפחה$|^משפחה$|last/i.test(v))return 'last';
+    if(/^צד|side/i.test(v))return 'side';
+    if(/קירב|קרבה|close/i.test(v))return 'close';
+    if(/הער|note/i.test(v))return 'note';
+    if(/אישור|סטטוס|rsvp|status/i.test(v))return 'rsvp';
+    if(/נפש|כמות|כמה|מוזמנים|מגיעים|count/i.test(v))return 'count';
+    if(/שם|name|אורח|מוזמן/i.test(v))return 'name';return ''};
   let hr=0,m={};
-  for(let r=1;r<=Math.min(12,ws.rowCount);r++){
-    const k={};ws.getRow(r).eachCell((c,i)=>{const v=txt(c.value).trim();
-      if(/טלפון|נייד|פלאפון|סלולר|פלא|מס.? ?טל|phone|mobile/i.test(v))k.phone??=i;else if(/שולחן/.test(v))k.table??=i;else if(/שם משפחה|משפחה/.test(v)&&!/^שם$/.test(v))k.last??=i;else if(/שם/.test(v))k.name??=i;else if(/נפש|כמות|מוזמנים|מגיעים/.test(v))k.count??=i;else if(/^צד/.test(v))k.side??=i;
-      else if(/קבוצ|שיוך/.test(v))k.group??=i;else if(/קירב|קרבה/.test(v))k.close??=i;else if(/הער/.test(v))k.note??=i});
-    if(k.name){hr=r;m=k;break}
-  }
+  for(let r=1;r<=Math.min(12,ws.rowCount);r++){const k={};ws.getRow(r).eachCell((c,i)=>{if(isF(c.value))return;const t=kind(txt(c.value));if(t&&k[t]===undefined)k[t]=i});if(k.name){hr=r;m=k;break}}
   if(!hr)m={name:1,count:2,group:3};
   // עמודת טלפון לפי התוכן, אם אין לה כותרת מוכרת
-  if(!m.phone){const sc={};ws.eachRow((row,r)=>{if(r<=hr||r>hr+60)return;row.eachCell((c,i)=>{const d=txt(c.value).replace(/\D/g,'');if(/^(972)?0?5\d{8}$/.test(d))sc[i]=(sc[i]||0)+1})});const best=Object.entries(sc).sort((a,b)=>b[1]-a[1])[0];if(best&&best[1]>=2)m.phone=+best[0];if(m.phone&&m.count===m.phone)delete m.count;if(m.phone&&m.group===m.phone)delete m.group}
-  const add=[],newT=[];let curG='';
+  if(!m.phone){const sc={};ws.eachRow((row,r)=>{if(r<=hr||r>hr+80)return;row.eachCell((c,i)=>{const d=txt(c.value).replace(/\D/g,'');if(/^(972)?0?5\d{8}$/.test(d))sc[i]=(sc[i]||0)+1})});const best=Object.entries(sc).sort((a,b)=>b[1]-a[1])[0];if(best&&best[1]>=2)m.phone=+best[0];for(const k of Object.keys(m))if(k!=='phone'&&m[k]===m.phone)delete m[k]}
+  const countIsRsvp=m.count&&/מגיע|אישר|אישור/.test(txt(ws.getRow(hr||1).getCell(m.count).value));
+  // הצד לפי השם שאחרי המקף בשיוך („משפחה - הילה”), מול שמות החתן והכלה באירוע
+  const f=S.event.f||{},first=x=>String(x||'').trim().split(/\s+/)[0]||'';
+  const who={};for(const sd of SIDES){const nm=sd==='bride'?f.bride:sd==='groom'?f.groom:'';if(first(nm))who[first(nm)]=sd;const lab=sideName(sd).replace(/^צד\s*/,'').trim();if(lab)who[lab]=sd}
+  const sideOf=t=>{for(const [k,v] of Object.entries(who))if(k&&new RegExp('(^|[\\s\\-–])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[\\s\\-–])').test(t))return v;return /חתן/.test(t)?'groom':/כלה/.test(t)?'bride':''};
+  const num=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(/[^\d.\-]/g,''));return isFinite(n)?n:null};
+  const add=[],newT=[],now=Date.now();let curG='',st={rsvp:0,arr:0,gift:0,phone:0};
   ws.eachRow((row,r)=>{
-    if(r<=hr)return;const g=i=>i?txt(row.getCell(i).value).trim():'';
-    const raw=[g(m.name),GRPRX.test(g(m.last))?'':g(m.last)].filter(Boolean).join(' ');if(!raw||/^שולחן \d|^לא הושבו|^סה"כ/.test(raw))return;
+    if(r<=hr)return;const cell=i=>i?row.getCell(i).value:null,g=i=>i&&!isF(cell(i))?txt(cell(i)).replace(/\s+/g,' ').trim():'';
+    const raw=[g(m.name),GRPRX.test(g(m.last))?'':g(m.last)].filter(Boolean).join(' ');if(!raw||/^שולחן \d|^לא הושבו|^סה"?כ/.test(raw))return;
     const sg=splitGrp(raw),lg=GRPRX.test(g(m.last))?g(m.last):'';
-    if(!sg.name){if(!g(m.phone)&&!parseInt(g(m.count)))curG=sg.grp;return}const name=sg.name;
-    const sv=g(m.side),side=SIDES.find(s=>sv&&sv===sideName(s))||(/חתן/.test(sv)?'groom':/כלה/.test(sv)?'bride':sv?'both':'bride');
+    if(!sg.name){if(!g(m.phone)&&!num(g(m.count)))curG=sg.grp;return}
+    // שיוך: מסדרים רווחים סביב המקף, ומוציאים ממנו את הצד
+    let grp=(g(m.group)||sg.grp||lg||curG).replace(/\s*[-–]\s*/g,' - ').trim(),side='';
+    const gs=grp.match(/^(.*?)\s-\s([^-]+)$/);if(gs){const sd=sideOf(gs[2]);if(sd){side=sd;grp=gs[1].trim()}}
+    if(!side){const sv=g(m.side);side=SIDES.find(s=>sv&&sv===sideName(s))||(sv?sideOf(sv)||(/חתן/.test(sv)?'groom':/כלה/.test(sv)?'bride':'both'):'')||sideOf(grp)||'bride'}
     const cv=g(m.close);let close=+cv||[1,2,3,4,5].find(i=>cl(i)===cv)||0;if(!(close>=1&&close<=5))close=3;
     let table=null;const tn=parseInt(g(m.table));
     if(tn>0){let t=S.tables.find(t=>t.num===tn)||newT.find(t=>t.num===tn);if(!t){t={id:uid(),num:tn,seats:12,shape:'round',x:0,y:0,name:''};newT.push(t)}table=t.id}
-    add.push({id:uid(),name,count:Math.max(1,parseInt(g(m.count))||1),side,group:g(m.group)||sg.grp||lg||curG,close,phone:fmtPhone(g(m.phone)),note:g(m.note),table});
+    // טלפון: מספר אמיתי נכנס כטלפון; „מגיעים”, „לא מגיע”, „חו״ל” וכו׳ הופכים לאישור הגעה או להערה
+    const pv=g(m.phone),pd=pv.replace(/\D/g,''),notes=[g(m.note)].filter(Boolean);let phone='',rs=null;
+    if(/^(972)?0?\d{8,9}$/.test(pd)&&pd.length>=9){phone=fmtPhone(pv);st.phone++}
+    else if(pv){if(/לא\s*מגיע/.test(pv))rs={s:'no'};else if(/מגיע/.test(pv))rs={s:'yes'};else notes.push(pv)}
+    const cn=num(g(m.count)),an=num(g(m.arr)),gv=num(g(m.gift));
+    let count=Math.max(1,cn||0,an||0);
+    const rv=g(m.rsvp);if(rv){if(/לא/.test(rv))rs={s:'no'};else if(/אולי/.test(rv))rs={s:'maybe'};else if(/כן|מגיע|אישר/.test(rv))rs={s:'yes'}}
+    if(countIsRsvp&&cn!==null&&!rs)rs=cn>0?{s:'yes',n:cn}:an>0?{s:'yes',n:an}:{s:'no'};
+    if(rs&&rs.s==='yes'&&!rs.n)rs.n=Math.max(cn||0,an||0)||count;
+    const G={id:uid(),name:sg.name,count,side,group:grp,close,phone,note:notes.join(' · '),table};
+    if(rs){G.rsvp={...rs,t:now,via:'import'};st.rsvp++}
+    if(an>0){G.arr={n:an,t:now,by:'ייבוא מאקסל'};st.arr++}
+    if(gv>0){G.gift={amount:Math.round(gv),method:''};st.gift++}
+    add.push(G);
   });
   commit(()=>{S.tables.push(...newT);placeNew(newT);S.guests.push(...add)},`ייבא/ה ${add.length} מוזמנים מאקסל`);
-  toast(`יובאו ${add.length} מוזמנים${newT.length?` ו־${newT.length} שולחנות`:''}${dupCache.length?`. שימו לב: ${dupCache.length} כפילויות אפשריות`:''}`);
+  const ex=[st.phone&&`${st.phone} טלפונים`,st.rsvp&&`${st.rsvp} אישורי הגעה`,st.arr&&`${st.arr} שהגיעו בפועל`,st.gift&&`${st.gift} מתנות`].filter(Boolean).join(', ');
+  toast(`יובאו ${add.length} מוזמנים${ex?' עם '+ex:''}${newT.length?` ו־${newT.length} שולחנות`:''}${dupCache.length?`. שימו לב: ${dupCache.length} כפילויות אפשריות`:''}`,7000);
+  window.__lastImport={m,st,n:add.length};
 }
 
 /* ---------- ייצוא לאקסל ---------- */
@@ -1583,7 +1619,7 @@ async function exportXL(focus){
     if(u>t.seats)r.getCell(5).font={name:F,size:11,bold:true,color:{argb:'FFC2410C'}}});
   put(w3,['סה"כ','',sum(ts,t=>+t.seats),sum(ts,t=>used(t.id)),sum(ts,t=>t.seats-used(t.id)),'',''],{bold:true,fill:BAND,center:[3,4,5]});fit(w3,{7:50});
   const gr=giftRows().filter(r=>r.amount>0).sort((a,b)=>SO[a.side]-SO[b.side]||(a.group||'').localeCompare(b.group||'','he')||a.name.localeCompare(b.name,'he'));
-  if(gr.length){const C4=['שם','צד','שיוך / קבוצה','טלפון','סכום (₪)','אמצעי'],w4=mk('מתנות',C4);
+  if(gr.length){const C4=['שם','צד','שיוך / קבוצה','טלפון','סכום (ש״ח)','אמצעי'],w4=mk('מתנות',C4);
     gr.forEach((r,i)=>put(w4,[r.name,sideName(r.side),r.group,r.phone,r.amount,r.method],{fill:i%2?ALT:null,center:[5,6]}));
     put(w4,['סה"כ','','','',sum(gr,r=>r.amount),''],{bold:true,fill:BAND,center:[5]});
     band(w4,'לפי אמצעי תשלום',C4.length);const bym={};gr.forEach(r=>bym[r.method||'לא צוין']=(bym[r.method||'לא צוין']||0)+r.amount);Object.entries(bym).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>put(w4,[k,'','','',v,''],{center:[5]}));
@@ -1800,7 +1836,7 @@ $('#fClAdd').addEventListener('submit',async e=>{e.preventDefault();const phone=
   catch(x){toast(x.body?.msg||'ההוספה לא הצליחה')}});
 $('#clList').addEventListener('click',async e=>{const card=e.target.closest('.cli'),ph=card?.dataset.ph,c=CL?.clients.find(x=>x.phone===ph);
   if(e.target.dataset.clcopy){try{await navigator.clipboard.writeText(e.target.dataset.clcopy);toast('הקוד הועתק')}catch(x){toast(e.target.dataset.clcopy)}return}
-  if(e.target.dataset.clinv){await openEvent(e.target.dataset.clinv);setView('rsvp');setTimeout(()=>{const d=$('#rSet');if(!d.open)d.open=true;else d.scrollIntoView({behavior:'smooth',block:'start'})},150);toast(`עריכת ההזמנה של ${c?.name||ph}`,3000);return}
+  if(e.target.dataset.clinv){await openEvent(e.target.dataset.clinv);openInvEdit();toast(`עריכת ההזמנה של ${c?.name||ph}`,3000);return}
   if(e.target.dataset.cldelev){const b=e.target,id=b.dataset.cldelev;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='ללחוץ שוב למחיקה';setTimeout(()=>{if(b.isConnected){b.dataset.armed='';b.textContent='מחיקה'}},4000);return}
     try{await api('/events/'+id,{method:'DELETE'});toast('האירוע נמחק');if(id===C.id){await refreshEvents();if(C.events[0])await openEvent(C.events[0].id)}renderClients(true)}catch(x){toast('המחיקה לא הצליחה')}return}
   if(e.target.dataset.clopen){await openEvent(e.target.dataset.clopen);setTab(matchMedia('(max-width:900px)').matches?'guests':'hall');toast(`נפתח האירוע של ${c?.name||ph}. כל שינוי נשמר אצל הלקוח.`,4500);return}
@@ -2042,7 +2078,7 @@ $('#dupList').addEventListener('click',e=>{
 
 /* ---------- מתנות: כמה כל אחד הביא ---------- */
 const METHODS=['מזומן','צ׳ק','העברה','ביט','פייבוקס','שובר / מתנה'];
-const nis=n=>(Math.round(+n)||0).toLocaleString('he-IL')+'\u00A0₪';
+const nis=n=>(Math.round(+n)||0).toLocaleString('he-IL')+'\u00A0ש״ח';
 const XSVG='<svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 let gf={q:'',side:'all',group:'',status:'all'},gfFocus=null;
 function giftRows(){return [...S.guests.map(g=>({k:'g',id:g.id,name:g.name,phone:g.phone,side:g.side,group:g.group,count:+g.count||1,amount:+(g.gift?.amount)||0,method:g.gift?.method||''})),
@@ -2064,7 +2100,7 @@ function renderGifts(){renderAtt();
   const list=all.filter(r=>(gf.side==='all'||r.side===gf.side)&&(!gf.group||r.group===gf.group)&&(gf.status==='all'||(gf.status==='paid'?r.amount>0:!r.amount))&&(!q||r.name.includes(q)||(r.group||'').includes(q)||(qd.length>=3&&normPhone(r.phone).includes(qd))))
     .sort((a,b)=>SO[a.side]-SO[b.side]||(a.group||'').localeCompare(b.group||'','he')||a.name.localeCompare(b.name,'he'));
   $('#gfFiltered').textContent=`מוצגים ${list.length}. סה״כ בתצוגה: ${nis(sum(list,r=>r.amount))}`;
-  $('#gfList').innerHTML=list.map((r,i)=>`<div class="gfr s-${r.side}${r.amount?' paid':''}"><div class="gfn"><b>${esc(r.name)}${r.count>1?` <small>(${r.count})</small>`:''}</b><small>${esc([r.group,r.phone].filter(Boolean).join(' | '))}</small></div><input class="amt" inputmode="numeric" enterkeyhint="next" data-k="${r.k}" data-id="${r.id}" data-i="${i}" value="${r.amount||''}" placeholder="₪" aria-label="סכום מ${esc(r.name)}"><select class="mth" data-k="${r.k}" data-id="${r.id}" aria-label="אמצעי תשלום">${opt('','אמצעי')}${METHODS.map(m=>opt(m,m,m===r.method)).join('')}</select>${r.k==='x'?`<button class="ed" data-delx="${r.id}" aria-label="מחיקה">${XSVG}</button>`:'<span></span>'}</div>`).join('')||'<div class="empty">אין תוצאות לסינון הזה.</div>';
+  $('#gfList').innerHTML=list.map((r,i)=>`<div class="gfr s-${r.side}${r.amount?' paid':''}"><div class="gfn"><b>${esc(r.name)}${r.count>1?` <small>(${r.count})</small>`:''}</b><small>${esc([r.group,r.phone].filter(Boolean).join(' | '))}</small></div><input class="amt" inputmode="numeric" enterkeyhint="next" data-k="${r.k}" data-id="${r.id}" data-i="${i}" value="${r.amount||''}" placeholder="ש״ח" aria-label="סכום מ${esc(r.name)}"><select class="mth" data-k="${r.k}" data-id="${r.id}" aria-label="אמצעי תשלום">${opt('','אמצעי')}${METHODS.map(m=>opt(m,m,m===r.method)).join('')}</select>${r.k==='x'?`<button class="ed" data-delx="${r.id}" aria-label="מחיקה">${XSVG}</button>`:'<span></span>'}</div>`).join('')||'<div class="empty">אין תוצאות לסינון הזה.</div>';
 }
 function setGift(k,id,o){
   const r=k==='g'?gById(id):(S.gifts||[]).find(x=>x.id===id);if(!r)return;
@@ -2285,8 +2321,11 @@ const KLOG={inv:'הזמנה',rem:'תזכורת',day:'הודעת יום לפני'
 function markSent(id,kind){const g=gById(id);if(!g)return;commit(()=>{g[KF[kind]]=g[KF[kind]]&&!devUI()?g[KF[kind]]:Date.now()},`שלח/ה ${KLOG[kind]} ל${g.name}`,{layout:false})}
 function setRsvp(id,o){const g=gById(id);if(!g)return;commit(()=>{if(o.s==='')delete g.rsvp;else g.rsvp={...(g.rsvp||{}),...o,t:Date.now(),via:'manual',n:o.n??(g.rsvp?.n||+g.count||1)}},o.s===''?`איפס/ה את אישור ההגעה של ${g.name}`:o.s?`סימן/ה ש${g.name} ${RSL[o.s]}`:`עדכן/ה ש${g.name} מגיעים ${o.n}`,{keep:g.table?[g.table]:[]})}
 async function shareFile(id){const g=gById(id),f=await inviteFile();if(!g||!f)return;try{await navigator.share({files:[f],text:msgFor(g)});markSent(id,'inv')}catch(e){}}
+function openInvEdit(){if(document.body.dataset.view!=='rsvp')setTab('rsvp');const d=$('#rSet');if(!d.open)d.open=true;rsTab('inv');invScroll()}
+// גלילה לאזור עריכת ההזמנה. פעמיים, כי תמונות ותוכן שנפתח משנים את הגובה תוך כדי
+function invScroll(){const go=()=>{const d=$('#rSet');if(!d||!d.isConnected)return;const y=d.getBoundingClientRect().top+scrollY-10;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})};setTimeout(go,120);setTimeout(go,520);setTimeout(go,1100)}
 function rsTab(t){$('#rsBody').dataset.tab=t;$$('[data-rstab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rstab===t))}
-$('#rSet').addEventListener('toggle',e=>{if(e.target.open){rsTab('inv');setTimeout(()=>e.target.scrollIntoView({behavior:'smooth',block:'start'}),60)}});
+$('#rSet').addEventListener('toggle',e=>{if(e.target.open){rsTab('inv');invScroll()}});
 $('#rsvpView').addEventListener('click',e=>{const tb=e.target.closest('[data-rstab]');if(tb){rsTab(tb.dataset.rstab);return}
   const a=e.target.closest('[data-wa]');if(a){const id=a.dataset.id,k=a.dataset.wa;if(k==='inv'&&Date.now()-sendOkAt>=20*6e4){e.preventDefault();confirmSend(k,1).then(ok=>{if(ok){window.open(a.href,'_blank','noopener');setTimeout(()=>markSent(id,k),400)}});return}setTimeout(()=>markSent(id,k),400);return}
   const s=e.target.closest('[data-share]');if(s)return shareFile(s.dataset.share);
