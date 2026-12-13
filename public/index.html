@@ -243,7 +243,7 @@ body.moving .tb,body.moving .decor{touch-action:none}body.moving .tb .cloth{stro
 body.dragging,body.dragging *{cursor:grabbing!important}
 #selBar{position:fixed;inset-inline:12px;bottom:12px;z-index:30;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:var(--ink);color:var(--paper);box-shadow:0 12px 40px #0005;max-width:640px;margin-inline:auto}
 #selBar button{min-height:36px;padding:4px 12px;background:transparent;color:inherit;border-color:currentColor}
-#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-180%);z-index:60;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:14px;transition:transform .25s;max-width:92vw;font-weight:500}
+#toast{inset:auto;margin:0;border:0;overflow:visible;position:fixed;top:14px;left:50%;transform:translate(-50%,-180%);z-index:60;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:14px;transition:transform .25s;max-width:92vw;font-weight:500}
 #toast.on{transform:translate(-50%,0)}
 </style>
 <section id="hallWrap" aria-label="מפת האולם">
@@ -774,7 +774,7 @@ body.locked{overflow:hidden}
   <div class="btns"><button class="pri" id="cuSave">שמירה</button><button class="ghost" id="cuCancel">ביטול</button><span class="sp"></span><button id="cuDef">ברירת המחדל של הסוג</button></div>
 </div></dialog>
 <div id="selBar" hidden></div>
-<div id="toast" role="status"></div>
+<div id="toast" role="status" popover="manual"></div>
 <div id="updBar" hidden>גרסה חדשה הותקנה — מרענן…</div>
 
 <script>
@@ -782,7 +782,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.6';
+const KEY='seating.v1',APP_VERSION='6.7';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -966,7 +966,7 @@ function sorted(list){
 }
 function dims(t){if(t.shape==='rectv'){const c=Math.ceil(t.seats/2);return{w:96,h:c*22+32}}if(t.shape==='rect'){const c=Math.ceil(t.seats/2);return{w:c*22+32,h:96}}const R=Math.max(42,t.seats*3.3);return{w:2*(R+26),h:2*(R+26),R}}
 const tbW=t=>Math.max(dims(t).w,196);
-let toastT;function toast(m,ms=2800){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
+let toastT;function toast(m,ms=2800){const t=$('#toast');t.textContent=m;try{if(t.matches(':popover-open'))t.hidePopover();t.showPopover()}catch(e){}t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
 
 /* ---------- כותרת ומונים ---------- */
 function renderTop(){
@@ -1279,16 +1279,19 @@ function addContacts(list,src){
   const side=$('#bSide').value,close=+$('#bClose').value,dg=$('#bGroup').value.trim(),have=new Set(S.guests.map(g=>normPhone(g.phone)).filter(Boolean)),add=[];let skip=0;
   for(const c of list){const name=String(c.name||'').trim(),phone=fmtPhone(c.phone||''),np=normPhone(phone);if(!name&&!phone)continue;if(np&&have.has(np)){skip++;continue}if(np)have.add(np);
     const sg=splitGrp(name||phone);add.push({id:uid(),name:sg.name||name||phone,count:1,side,group:sg.grp||dg,close,phone,note:'',table:null})}
-  if(!add.length)return toast(skip?'כל אנשי הקשר שנבחרו כבר ברשימה':'לא נמצאו אנשי קשר');
+  if(!add.length){const m=skip?`כל ${skip} אנשי הקשר שנבחרו כבר נמצאים ברשימה (לפי מספר הטלפון)`:'לא נמצאו אנשי קשר';$('#bCtHint').textContent=m;return toast(m,5000)}
   $('#dBulk').close();commit(()=>S.guests.push(...add),`הוסיף/ה ${add.length} מוזמנים ${src}`);toast(`נוספו ${add.length} מוזמנים${skip?`, ${skip} כבר היו ברשימה`:''}`);
 }
 {const ok='contacts' in navigator&&navigator.contacts&&'select' in navigator.contacts;
   $('#bContacts').hidden=!ok;$('#bCtHint').textContent=ok?'':'בטלפון הזה אי אפשר לבחור ישר מאנשי הקשר. אפשר לשתף אנשי קשר מוואטסאפ או מאנשי הקשר כקובץ (vcf) ולהעלות אותו כאן.';
-  $('#bContacts').addEventListener('click',async()=>{let r;
-    try{r=await navigator.contacts.select(['name','tel'],{multiple:true})}catch(e){toast(e&&e.name==='AbortError'?'הבחירה בוטלה':'הטלפון לא אפשר לפתוח את אנשי הקשר: '+(e&&e.message||e),5000);return}
-    if(!r||!r.length)return toast('לא נבחרו אנשי קשר');
-    const list=r.map(c=>{const tels=(c.tel||[]).map(String);return {name:String((c.name||[]).find(Boolean)||''),phone:tels.find(t=>/^(\+?972|0)?5/.test(t.replace(/[^\d+]/g,'')))||tels[0]||''}});
-    try{addContacts(list,'מאנשי הקשר')}catch(e){toast('ההוספה נכשלה: '+(e&&e.message||e),6000)}});
+  $('#bContacts').addEventListener('click',async()=>{let r;const msg=m=>{$('#bCtHint').textContent=m;toast(m,5000)};
+    try{r=await navigator.contacts.select(['name','tel'],{multiple:true})}catch(e){msg(e&&e.name==='AbortError'?'הבחירה בוטלה':'הטלפון לא אפשר לפתוח את אנשי הקשר: '+(e&&e.message||e));return}
+    if(!r||!r.length)return msg('לא נבחרו אנשי קשר');
+    // הטלפון הראשי בלבד: הראשון ברשימה של איש הקשר (ואם הוא לא נייד, הנייד הראשון)
+    const list=r.map(c=>{const tels=(c.tel||[]).map(x=>String(x).trim()).filter(Boolean),mob=t=>/^(\+?972|0)?5/.test(t.replace(/[^\d+]/g,''));return {name:String((c.name||[]).find(Boolean)||'').trim(),phone:tels.find(mob)||tels[0]||''}});
+    // שמירה מיידית, כדי שלא ילך לאיבוד גם אם הדף נטען מחדש בזמן החזרה מאנשי הקשר
+    try{localStorage.setItem('seating.share',JSON.stringify({t:Date.now(),picked:list}))}catch(e){}
+    try{addContacts(list,'מאנשי הקשר');localStorage.removeItem('seating.share')}catch(e){msg('ההוספה נכשלה: '+(e&&e.message||e))}});
 }
 function parseVcf(raw){const t=String(raw).replace(/\r?\n[ \t]/g,'');
   return t.split(/BEGIN:VCARD/i).slice(1).map(c=>{const fn=(c.match(/^FN[^:\n]*:(.*)$/im)||[])[1]||'',n=(c.match(/^N(?:;[^:\n]*)?:(.*)$/im)||[])[1]||'',tels=[...c.matchAll(/^(?:item\d+\.)?TEL[^:\n]*:(.*)$/gim)].map(m=>m[1].trim());
@@ -1300,13 +1303,13 @@ let shared=null;
 function takeShare(){let d=null;try{d=JSON.parse(localStorage.getItem('seating.share')||'null');localStorage.removeItem('seating.share')}catch(e){}
   if(/[?&]share=/.test(location.search))history.replaceState(null,'',location.pathname);
   if(!d||Date.now()-d.t>10*60e3)return;
-  let list=[];for(const f of d.files||[])if(/BEGIN:VCARD/i.test(f))list.push(...parseVcf(f));
-  const txt=[d.text||'',...(d.files||[]).filter(f=>!/BEGIN:VCARD/i.test(f))].join('\n');
+  let list=[...(d.picked||[])];for(const f of d.files||[])if(/BEGIN:VCARD/i.test(f))list.push(...parseVcf(f));
+  const txt=d.picked?'':[d.text||'',...(d.files||[]).filter(f=>!/BEGIN:VCARD/i.test(f))].join('\n');
   if(/BEGIN:VCARD/i.test(txt))list.push(...parseVcf(txt));
   else if(txt.trim()){// טקסט ששותף: שורה עם שם וטלפון, או רשימת שמות
     for(const line of txt.split(/\n/)){const m=line.match(/(\+?972[\d\s-]{8,}|0?5\d[\d\s-]{7,})/);const ph=m?m[1]:'';const nm=line.replace(ph,'').replace(/[:\-–‎‏]+/g,' ').replace(/https?:\/\/\S+/g,'').trim();if(nm||ph)list.push({name:nm,phone:ph})}}
   if(!list.length)return toast('לא נמצאו אנשי קשר בשיתוף');
-  shared=list;fillSelects();$('#bText').value='';$('#bShTxt').textContent=`התקבלו ${list.length} אנשי קשר: ${list.slice(0,3).map(c=>c.name||c.phone).join(', ')}${list.length>3?'…':''}`;$('#bShared').hidden=false;$('#dBulk').showModal()}
+  shared=list;fillSelects();$('#bText').value='';$('#bShTxt').textContent=`${d.picked?'נבחרו':'התקבלו'} ${list.length} אנשי קשר: ${list.slice(0,3).map(c=>c.name||c.phone).join(', ')}${list.length>3?'…':''}`;$('#bShared').hidden=false;$('#dBulk').showModal()}
 $('#bShAdd').addEventListener('click',()=>{if(!shared)return;const l=shared;shared=null;$('#bShared').hidden=true;addContacts(l,'ששותפו מוואטסאפ')});
 $('#bJoinWa').addEventListener('click',()=>{if(!cloudOn()||!S.event.pub)return toast('קישור ההרשמה פעיל רק באירוע שנשמר בענן');
   const ev=S.event,u=`${location.origin}/r/${ev.pub}`,txt=`${ev.name||'הוזמנתם לאירוע'}${ev.date?' · '+ev.date.split('-').reverse().join('.'):''}\nנשמח לראותכם! לאישור הגעה ממלאים שם וכמה מגיעים בקישור:\n${u}`;
@@ -1605,7 +1608,7 @@ $('#views').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return
 async function checkVer(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json(),v=j.v;
     if(C.appVer===null){C.appVer=v;C.appT=j.t||'';return}
-    if(v&&v!==C.appVer){const go=()=>{if(P||document.querySelector('dialog[open]')||C.busy||document.activeElement?.matches?.('input,textarea'))return setTimeout(go,4000);$('#updBar').hidden=false;saveLocal();try{sessionStorage.setItem('seating.updated','1')}catch(e){}if(C.dirty)push();setTimeout(()=>location.reload(),1600)};go()}}catch(e){}
+    if(v&&v!==C.appVer){const go=()=>{if(P||document.querySelector('dialog[open]')||C.busy||document.activeElement?.matches?.('input,textarea'))return setTimeout(go,4000);$('#updBar').hidden=false;saveLocal();try{sessionStorage.setItem('seating.updated','1')}catch(e){}(async()=>{const t0=Date.now();if(C.dirty)push();while((C.dirty||C.busy)&&Date.now()-t0<10000)await new Promise(r=>setTimeout(r,300));setTimeout(()=>location.reload(),600)})()};go()}}catch(e){}
 }
 if(location.protocol==='https:'||location.hostname==='localhost'){
   try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
