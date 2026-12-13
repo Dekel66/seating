@@ -173,7 +173,7 @@ body[data-view=dev] main,body[data-view=gifts] main,body[data-view=rsvp] main{di
 .gr.on{background:var(--soft);box-shadow:0 0 0 2px var(--wine)}
 .gr .gn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
 .gr .gc{font-size:12.5px;color:var(--mute);white-space:nowrap}
-.tp{min-width:36px;height:34px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font:400 18px/1 var(--d);color:var(--wine);background:var(--soft)}
+.tp{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;align-content:center;color:var(--wine);background:var(--soft);border:1.5px solid currentColor;line-height:1}.tp b{font:400 17px/1 var(--d)}.tp small{font:500 8.5px/1 var(--b);margin-top:1px}
 .tp.no{width:auto;height:28px;border-radius:10px;padding:0 9px;background:light-dark(#EEF2F5,#2E2A3D);color:var(--mute);font:500 11.5px var(--b)}
 .rb.wait{background:light-dark(#EEF2F5,#2E2A3D);color:var(--mute);font-weight:500}.rb.no{background:light-dark(#FDE2DE,#4A1F1C)!important;color:light-dark(#C0392B,#FF9B8F)!important}.gr.st-no .gn{opacity:.55;text-decoration:line-through}
 .gr .ed{min-height:32px;width:32px;padding:0;border:0;background:none;color:var(--mute);display:grid;place-items:center}
@@ -184,7 +184,7 @@ body[data-view=dev] main,body[data-view=gifts] main,body[data-view=rsvp] main{di
 .tmap .tt.on circle,.tmap .tt.on rect{fill:var(--wine);stroke:var(--wine)}.tmap .tn{font-size:38px;font-weight:800;text-anchor:middle;dominant-baseline:middle;fill:#222}.tmap .tf{font-size:17px;text-anchor:middle;fill:#444}.tmap .tt.on text{fill:#fff}
 .pips{display:inline-flex;flex-wrap:wrap;max-width:64px;gap:2px;margin-inline-start:7px;vertical-align:middle}.pips i.y{background:#1f9d55}.pips b{font-size:11px;color:var(--mute);margin-inline-start:2px}.pips i{width:4px;height:10px;border-radius:2px;background:var(--line)}.pips i.f{background:var(--sc)}
 .empty{padding:30px 20px;color:var(--mute);text-align:center}
-.gfoot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--paper);flex-wrap:wrap}
+.gfoot{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper);flex-wrap:wrap}
 .gfoot button{flex:1 1 auto}
 </style>
 <main>
@@ -194,9 +194,9 @@ body[data-view=dev] main,body[data-view=gifts] main,body[data-view=rsvp] main{di
     <div class="chips" id="sideF"></div>
     <label class="chk"><input type="checkbox" id="onlyFree"> רק מי שעדיין לא הושב</label>
   </div>
+  <div class="gfoot"><button class="pri" id="bAddG">מוזמן חדש</button><button id="bBulk">הדבקה / ייבוא</button><button id="bWa">וואטסאפ</button><button id="bExport">ייצוא לאקסל</button></div>
   <div class="dupb" id="dupBar" hidden><span id="dupTxt"></span><button id="dupOpen">בדיקה</button></div>
   <div id="glist"></div>
-  <div class="gfoot"><button class="pri" id="bAddG">מוזמן חדש</button><button id="bBulk">הדבקה / ייבוא</button><button id="bWa">וואטסאפ</button><button id="bExport">ייצוא לאקסל</button></div>
 </section>
 
 <style>
@@ -227,7 +227,7 @@ body[data-view=dev] main,body[data-view=gifts] main,body[data-view=rsvp] main{di
 .tb.hot{background:light-dark(#1F6FA614,#ffffff10);box-shadow:0 0 0 2px var(--wine)}
 .tb.moving{opacity:.85;cursor:grabbing;z-index:5}
 .cap{direction:rtl;text-align:center;width:100%;margin-top:5px;display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
-.cap b{width:100%;font:400 17px/1.2 var(--d);color:var(--ink)}.cap b.tnum{font:600 14px/1.2 var(--b);color:var(--wine)}
+.rz{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--acc);color:#fff;font:700 11px/1 var(--b);font-style:normal;vertical-align:1px}.cap b{width:100%;font:400 17px/1.2 var(--d);color:var(--ink)}.cap b.tnum{font:600 14px/1.2 var(--b);color:var(--wine)}
 .pc{-webkit-touch-callout:none;font-size:12px;line-height:1.35;padding:2px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--sc);cursor:grab;white-space:nowrap}
 body.nonames .cap .pc{display:none}
 body.moving .tb,body.moving .decor{touch-action:none}body.moving .tb .cloth{stroke:var(--wine);stroke-dasharray:5 4;stroke-width:2}
@@ -346,17 +346,17 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
  main{display:block}
  #glist{overflow:visible;flex:none;padding-bottom:20px}
  #guests{min-height:calc(100dvh - 58px)}
- .gfoot{position:static;padding-bottom:84px}
+ .gfoot{position:static}#glist{padding-bottom:90px}
  .sd h3{top:0}
  #hallWrap{height:auto}
- #hallScroll{flex:none;overflow-x:auto;overflow-y:hidden}
+ #hallScroll{flex:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior:auto;overscroll-behavior-x:contain}
  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
  .tabs{display:flex;position:fixed;inset:auto 0 0 0;z-index:40;height:calc(74px + env(safe-area-inset-bottom));padding:6px 8px env(safe-area-inset-bottom);background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -12px 30px -20px #14283A99}
  .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--mute);font-size:12px;font-weight:500;padding:4px 2px;min-height:60px}
  .tabs button i{display:grid;place-items:center;padding:4px 16px;border-radius:999px;transition:background .2s}
  .tabs button[aria-pressed=true]{color:var(--wine);font-weight:700}.tabs button[aria-pressed=true] i{background:var(--soft)}
- #bAddG{position:fixed;left:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:35;min-height:56px;padding:0 22px;border-radius:18px;background:var(--acc);color:var(--onacc);font-size:16px;font-weight:700;box-shadow:0 14px 28px -12px #C2501FAA;flex:none}
- body:not([data-tab=guests]) #bAddG,body[data-view=gifts] #bAddG,body[data-view=rsvp] #bAddG,body.hassel #bAddG,body:has(dialog[open]) #bAddG{display:none}
+ #bAddG{flex-basis:100%;min-height:48px;border-radius:14px;background:var(--acc);color:var(--onacc);font-size:16px;font-weight:700;border-color:transparent}
+
  #selBar .tohall{background:var(--acc);color:var(--onacc);border-color:transparent;font-weight:700}
   .devbar{bottom:calc(160px + env(safe-area-inset-bottom))}
  #selBar{bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -385,9 +385,9 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
     <div class="gtot"><span>סה״כ התקבל</span><b id="gfTotal">0 ₪</b><small id="gfSub"></small></div>
     <div class="gbars" id="gfBars"></div>
   </div>
+  <div class="row" style="margin:10px 0"><button class="pri" id="bXlGifts">ייצוא המתנות והכסף לאקסל</button></div>
   <div class="gfbar"><input id="gfQ" type="search" placeholder="חיפוש לפי שם, טלפון או שיוך"><select id="gfStatus"><option value="all">כולם</option><option value="paid">רק מי שנתן</option><option value="none">רק מי שעוד לא נרשם</option></select><select id="gfGroup"></select><button class="pri" id="gfAdd">מתנה ממי שלא ברשימה</button></div>
   <div class="chips" id="gfSide"></div>
-  <div class="row" style="margin:10px 0"><button class="pri" id="bXlGifts">ייצוא המתנות והכסף לאקסל</button></div>
   <p class="gfsum" id="gfFiltered"></p>
   <div id="gfList"></div>
 </section>
@@ -423,6 +423,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
     </div>
   </details>
     <div class="rcol">
+      <div class="row" style="margin:0 0 10px"><button id="bXlRsvp">ייצוא אישורי הגעה לאקסל</button></div>
       <div class="gfbar"><input id="rvQ" type="search" placeholder="חיפוש לפי שם, טלפון או שיוך"><select id="rvSide"></select></div>
       <div class="chips" id="rvSt"></div>
       <div class="kindrow"><span>שליחת:</span><div class="chips" id="rvKind"></div></div>
@@ -430,7 +431,6 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
       <div id="rvList"></div>
     </div>
   </div>
-  <div class="row" style="margin-top:14px"><button id="bXlRsvp">ייצוא אישורי הגעה לאקסל</button></div>
 </section>
 <section id="devView" aria-label="לוח מפתח">
   <div class="devhead">
@@ -536,6 +536,7 @@ body.locked{overflow:hidden}
   <div class="row"><label>שם השולחן<input id="tName" placeholder="למשל: משפחת הכלה"></label>
   <label>מספר<input id="tNum" type="number" min="1" inputmode="numeric"></label></div>
   <div class="row"><label>כיסאות<input id="tSeats" type="number" min="1" max="60" inputmode="numeric"></label>
+  <label class="chk" style="align-self:end"><input type="checkbox" id="tRes"> שולחן רזרבה (R)</label>
   <label>צורה<select id="tShape"><option value="round">עגול</option><option value="rect">אבירים לרוחב</option><option value="rectv">אבירים לאורך</option></select></label></div>
   <p class="hint" id="tInfo"></p>
   <div class="tlist" id="tList"></div>
@@ -590,7 +591,10 @@ body.locked{overflow:hidden}
 </div></dialog>
 
 <dialog id="dShare"><div class="dlg">
-  <h2>שיתוף האירוע</h2>
+  <h2>שיתוף</h2>
+  <h3 style="margin:4px 0 0">שיתוף האפליקציה</h3>
+  <p class="hint">שולחים לחברים קישור לאפליקציה, כדי שיפתחו אירוע משלהם.</p>
+  <div class="row" style="gap:8px"><button class="pri" id="shApp">שיתוף האפליקציה</button><button id="shAppWa">בוואטסאפ</button><button id="shAppCopy">העתקת קישור</button></div>
   <h3 style="margin:4px 0 0">עם בעלי השמחה</h3>
   <p class="hint">מי שמוסיפים כאן מנהל את האירוע איתך: רואה ועורך הכל (מוזמנים, שולחנות, אישורי הגעה ומתנות), וכל שינוי נשמר אצל כולם. הוא נכנס לאותה כתובת של האפליקציה, מתחבר עם המייל שלו, והאירוע מחכה לו.</p>
   <div id="shMembers"><div id="shList"></div>
@@ -753,7 +757,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.2';
+const KEY='seating.v1',APP_VERSION='6.3';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -978,7 +982,7 @@ function renderGuests(){
     if(g.group!==cg){cg=g.group;const all=S.guests.filter(x=>x.side===cs&&x.group===cg);
       h+=`<div class="grp"><h4><span>${esc(cg||'ללא שיוך')}</span><span>${sum(all.filter(x=>x.table),x=>+x.count||1)} מתוך ${sum(all,x=>+x.count||1)}</span></h4></div>`}
     const t=g.table&&tById(g.table);
-    h+=`<div class="gr s-${g.side}${g.rsvp?.s==='no'?' st-no':''}${sel===g.id?' on':''}" data-guest="${g.id}"><span class="gn">${esc(g.name)}${pips(g)}</span><span class="gc">${rb(g)}</span>${t?`<span class="tp" title="שולחן ${t.num}">${t.num}</span>`:g.rsvp?.s==='no'?'':'<span class="tp no">בלי שולחן</span>'}<button class="ed" data-edit="${g.id}" aria-label="עריכת ${esc(g.name)}"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M11 2.5l2.5 2.5-7.5 7.5H3.5V10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>`;
+    h+=`<div class="gr s-${g.side}${g.rsvp?.s==='no'?' st-no':''}${sel===g.id?' on':''}" data-guest="${g.id}"><span class="gn">${esc(g.name)}${pips(g)}</span><span class="gc">${rb(g)}</span>${t?`<span class="tp" title="שולחן ${t.num}"><b>${t.num}${t.res?'R':''}</b><small>שולחן</small></span>`:g.rsvp?.s==='no'?'':'<span class="tp no">בלי שולחן</span>'}<button class="ed" data-edit="${g.id}" aria-label="עריכת ${esc(g.name)}"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M11 2.5l2.5 2.5-7.5 7.5H3.5V10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>`;
   }
   $('#glist').innerHTML=h+'</div></section>';
   $('#groupsDL').innerHTML=[...new Set([...groups(),...(S.settings.groupHints||[])])].map(g=>`<option value="${esc(g)}">`).join('');
@@ -990,21 +994,21 @@ function tableSVG(t){
   const n=+t.seats,u=seat.length,cls=i=>seat[i]?' s-'+seat[i]:'';let s='';
   if(t.shape==='rectv'){const rows=Math.ceil(n/2),H=rows*22+24,Wd=52,sw=Wd+44,sh=H+8;
     for(let i=0;i<n;i++){const L=i<rows,k=L?i:i-rows,y=27+k*22,x=L?11:sw-11;s+=`<rect class="ch${cls(i)}" x="${x-5.5}" y="${y-8}" width="11" height="16" rx="3.5"/>`}
-    s+=`<rect class="cloth" x="22" y="4" width="${Wd}" height="${H}" rx="14"/><rect class="rim" x="29" y="11" width="${Wd-14}" height="${H-14}" rx="9"/><text class="tn" x="${sw/2}" y="${sh/2-8}">${t.num}</text><text class="tc" x="${sw/2}" y="${sh/2+16}">${u}/${n}</text>`;
+    s+=`<rect class="cloth" x="22" y="4" width="${Wd}" height="${H}" rx="14"/><rect class="rim" x="29" y="11" width="${Wd-14}" height="${H-14}" rx="9"/><text class="tn" x="${sw/2}" y="${sh/2-8}">${t.num}${t.res?'R':''}</text><text class="tc" x="${sw/2}" y="${sh/2+16}">${u}/${n}</text>`;
     return `<svg width="${sw}" height="${sh}" viewBox="0 0 ${sw} ${sh}" aria-hidden="true">${s}</svg>`;
   }
   if(t.shape==='rect'){
     const cols=Math.ceil(n/2),W=cols*22+24,H=52,sw=W+8,sh=H+44;
     for(let i=0;i<n;i++){const top=i<cols,k=top?i:i-cols,x=27+k*22,y=top?11:sh-11;s+=`<rect class="ch${cls(i)}" x="${x-8}" y="${y-5.5}" width="16" height="11" rx="3.5"/>`}
     s+=`<rect class="cloth" x="4" y="22" width="${W}" height="${H}" rx="14"/><rect class="rim" x="11" y="29" width="${W-14}" height="${H-14}" rx="9"/>
-    <text class="tn" x="${sw/2-18}" y="${22+H/2+2}">${t.num}</text><text class="tc" x="${sw/2+24}" y="${22+H/2+1}">${u}/${n}</text>`;
+    <text class="tn" x="${sw/2-18}" y="${22+H/2+2}">${t.num}${t.res?'R':''}</text><text class="tc" x="${sw/2+24}" y="${22+H/2+1}">${u}/${n}</text>`;
     return `<svg width="${sw}" height="${sh}" viewBox="0 0 ${sw} ${sh}" aria-hidden="true">${s}</svg>`;
   }
   const {w,R}=dims(t),c=w/2,cw=Math.min(15,2*Math.PI*(R+13)/n*.72);
   for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,x=c+(R+13)*Math.cos(a),y=c+(R+13)*Math.sin(a);
     s+=`<rect class="ch${cls(i)}" x="${-cw/2}" y="-5.5" width="${cw}" height="11" rx="3.5" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a*180/Math.PI+90).toFixed(1)})"/>`}
   s+=`<circle class="cloth" cx="${c}" cy="${c}" r="${R}"/><circle class="rim" cx="${c}" cy="${c}" r="${R-8}"/>
-  <text class="tn" x="${c}" y="${c-3}">${t.num}</text><text class="tc" x="${c}" y="${c+R*.5}">${u}/${n}</text>`;
+  <text class="tn" x="${c}" y="${c-3}">${t.num}${t.res?'R':''}</text><text class="tc" x="${c}" y="${c+R*.5}">${u}/${n}</text>`;
   return `<svg width="${w}" height="${w}" viewBox="0 0 ${w} ${w}" aria-hidden="true">${s}</svg>`;
 }
 function hallExt(){let W=1240,H=860;for(const t of S.tables){W=Math.max(W,t.x+tbW(t)+160);H=Math.max(H,t.y+dims(t).h+260)}for(const d of S.decor){W=Math.max(W,d.x+d.w+100);H=Math.max(H,d.y+d.h+120)}const b=S.settings.bg;if(b&&b.on){W=Math.max(W,b.x+b.w+40);H=Math.max(H,b.y+b.h+40)}return{W,H}}
@@ -1022,7 +1026,7 @@ function renderHall(){
   for(const t of S.tables){
     const u=used(t.id),gs=sorted(S.guests.filter(g=>g.table===t.id));
     h+=`<div class="tb${u>t.seats?' over':u===+t.seats?' full':''}" data-table="${t.id}" style="left:${t.x}px;top:${t.y}px;width:${tbW(t)}px" role="button" tabindex="0" aria-label="שולחן ${t.num}, ${u} מתוך ${t.seats}">${tableSVG(t)}
-    <div class="cap"><b class="tnum">שולחן ${t.num}${t.name?' · '+esc(t.name):''}</b>${gs.map(g=>`<span class="pc s-${g.side}${g.rsvp&&g.rsvp.s==='no'?' no':''}${g.arr?' in':''}" data-guest="${g.id}">${g.arr?'✓ ':''}${esc(g.name)}${eff(g)>1?' ('+eff(g)+')':''}</span>`).join('')}</div></div>`;
+    <div class="cap"><b class="tnum">שולחן ${t.num}${t.res?' <i class="rz">R</i>':''}${t.name?' · '+esc(t.name):''}</b>${gs.map(g=>`<span class="pc s-${g.side}${g.rsvp&&g.rsvp.s==='no'?' no':''}${g.arr?' in':''}" data-guest="${g.id}">${g.arr?'✓ ':''}${esc(g.name)}${eff(g)>1?' ('+eff(g)+')':''}</span>`).join('')}</div></div>`;
   }
   if(!S.tables.length)h+=`<div class="empty" style="position:absolute;left:60px;top:${S.decor.length?300:90}px;width:440px;direction:rtl;font-size:18px">עוד אין שולחנות. לחצו על „הוספת שולחנות” והגדירו כמה כיסאות האולם נותן לכל שולחן.</div>`;
   $('#hall').innerHTML=h;
@@ -1077,7 +1081,7 @@ function autoSeat(){
   if(!todo.length)return toast('כולם כבר יושבים');if(!S.tables.length)return toast('קודם מוסיפים שולחנות');
   let placed=0;
   commit(()=>{
-    const tabs=[...S.tables].sort((a,b)=>a.num-b.num),free=t=>t.seats-used(t.id),at=t=>S.guests.filter(g=>g.table===t.id);
+    const tabs=[...S.tables].filter(t=>!t.res).sort((a,b)=>a.num-b.num),free=t=>t.seats-used(t.id),at=t=>S.guests.filter(g=>g.table===t.id);
     for(const g of todo){const c=eff(g)||1;
       const t=tabs.find(t=>free(t)>=c&&at(t).some(x=>x.group===g.group&&x.side===g.side))||tabs.find(t=>!at(t).length&&t.seats>=c)
         ||tabs.find(t=>free(t)>=c&&at(t).some(x=>x.side===g.side&&Math.abs(x.close-g.close)<=1))||tabs.find(t=>free(t)>=c&&at(t).some(x=>x.side===g.side))||tabs.find(t=>free(t)>=c);
@@ -1175,7 +1179,7 @@ function drawTMap(){
   const x0=Math.min(...B.map(b=>b[0]))-20,y0=Math.min(...B.map(b=>b[1]))-20,x1=Math.max(...B.map(b=>b[2]))+20,y1=Math.max(...B.map(b=>b[3]))+20;
   let h=S.decor.map(d=>`<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="10" class="dz"/><text x="${d.x+d.w/2}" y="${d.y+d.h/2}" class="dzt">${esc(d.label||'')}</text>`).join('');
   for(const t of T){const d=dims(t),cx=t.x+tbW(t)/2,cy=t.y+d.h/2,u=used(t.id)-(me&&me.table===t.id?eff(me):0),free=t.seats-u,on=t.id===cur,st=on?'on':free>=need?'ok':'full';
-    h+=`<g class="tt ${st}" data-tpick="${t.id}" role="button" aria-label="שולחן ${t.num}, ${Math.max(0,free)} מקומות פנויים">${/rect/.test(t.shape)?`<rect x="${cx-d.w/2+10}" y="${cy-d.h/2+14}" width="${d.w-20}" height="${d.h-28}" rx="12"/>`:`<circle cx="${cx}" cy="${cy}" r="${d.R+26}"/>`}<text x="${cx}" y="${cy-12}" class="tn">${t.num}</text><text x="${cx}" y="${cy+30}" class="tf">${free>0?free+' פנויים':'מלא'}</text></g>`}
+    h+=`<g class="tt ${st}" data-tpick="${t.id}" role="button" aria-label="שולחן ${t.num}, ${Math.max(0,free)} מקומות פנויים">${/rect/.test(t.shape)?`<rect x="${cx-d.w/2+10}" y="${cy-d.h/2+14}" width="${d.w-20}" height="${d.h-28}" rx="12"/>`:`<circle cx="${cx}" cy="${cy}" r="${d.R+26}"/>`}<text x="${cx}" y="${cy-12}" class="tn">${t.num}${t.res?'R':''}</text><text x="${cx}" y="${cy+30}" class="tf">${free>0?free+' פנויים':'מלא'}</text></g>`}
   $('#gMap').innerHTML=`<svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" preserveAspectRatio="xMidYMid meet">${h}</svg>`;
 }
 $('#gMap').addEventListener('click',e=>{const g=e.target.closest('[data-tpick]');if(!g)return;$('#gTable').value=g.dataset.tpick;drawTMap()});
@@ -1191,7 +1195,7 @@ let tId=null;
 function openTable(id){tId=id;fillTable();$('#tDel').textContent='מחיקת השולחן';$('#tDel').dataset.armed='';$('#dTable').showModal()}
 function fillTable(){
   const t=tById(tId);if(!t){$('#dTable').close();return}const gs=sorted(S.guests.filter(g=>g.table===t.id)),u=used(t.id);
-  $('#tTitle').textContent='שולחן '+t.num;$('#tName').value=t.name||'';$('#tNum').value=t.num;$('#tSeats').value=t.seats;$('#tShape').value=t.shape;
+  $('#tTitle').textContent='שולחן '+t.num+(t.res?' · רזרבה':'');$('#tName').value=t.name||'';$('#tNum').value=t.num;$('#tSeats').value=t.seats;$('#tShape').value=t.shape;$('#tRes').checked=!!t.res;
   $('#tInfo').textContent=u>t.seats?`יש ${u} נפשות על ${t.seats} כיסאות — חסרים ${u-t.seats} כיסאות.`:`תפוסים ${u} מתוך ${t.seats}, נשארו ${t.seats-u} כיסאות.`;
   $('#tList').innerHTML=gs.length?gs.map(g=>`<div class="tl s-${g.side}"><span>${esc(g.name)}${g.count>1?' ('+g.count+')':''} <small style="color:var(--mute)">${esc(g.group)}</small></span><button data-out="${g.id}">הוצאה</button></div>`).join(''):'<p class="hint">השולחן ריק. גררו לכאן מוזמנים מהרשימה או בחרו מטה.</p>';
   const free=sorted(S.guests.filter(g=>!g.table||!tById(g.table)));
@@ -1202,6 +1206,7 @@ $('#tName').addEventListener('change',e=>tUpd(t=>t.name=e.target.value.trim(),'�
 $('#tNum').addEventListener('change',e=>tUpd(t=>t.num=Math.max(1,+e.target.value||t.num),'המספר'));
 $('#tSeats').addEventListener('change',e=>tUpd(t=>t.seats=Math.min(60,Math.max(1,+e.target.value||t.seats)),'מספר הכיסאות'));
 $('#tShape').addEventListener('change',e=>tUpd(t=>t.shape=e.target.value,'הצורה'));
+$('#tRes').addEventListener('change',e=>tUpd(t=>{if(e.target.checked)t.res=1;else delete t.res},'הרזרבה'));
 $('#tAdd').addEventListener('change',e=>{if(e.target.value){seat(e.target.value,tId);fillTable()}});
 $('#tList').addEventListener('click',e=>{const id=e.target.dataset.out;if(id){unseat(id);fillTable()}});
 $('#tClose').addEventListener('click',()=>$('#dTable').close());
@@ -1533,9 +1538,9 @@ if(location.protocol==='https:'||location.hostname==='localhost'){
 
 /* ---------- זום, תלת-ממד וטאבים ---------- */
 function setZoom(z,cx,cy){const sc=$('#hallScroll'),r=sc.getBoundingClientRect(),mob=matchMedia('(max-width:900px)').matches;cx??=r.left+sc.clientWidth/2;cy??=mob?innerHeight/2:r.top+sc.clientHeight/2;
-  const a=$('#hall').getBoundingClientRect(),hx=(cx-a.left)/ui.zoom,hy=(cy-a.top)/ui.zoom;ui.zoom=Math.min(2.2,Math.max(.25,z));sizeHall();
+  const a=$('#hall').getBoundingClientRect(),hx=(cx-a.left)/ui.zoom,hy=(cy-a.top)/ui.zoom;ui.zoom=Math.min(2.2,Math.max(.05,z));sizeHall();
   const b=$('#hall').getBoundingClientRect();sc.scrollLeft+=b.left+hx*ui.zoom-cx;if(mob)scrollBy(0,b.top+hy*ui.zoom-cy);else sc.scrollTop+=b.top+hy*ui.zoom-cy}
-function fitZoom(){const sc=$('#hallScroll');if(!sc.clientWidth)return;const {W}=hallExt(),mob=sc.clientWidth<600;ui.zoom=Math.min(1,Math.max(.3,(sc.clientWidth-(mob?30:60))/W));sizeHall()}
+function fitZoom(){const sc=$('#hallScroll');if(!sc.clientWidth)return;const {W}=hallExt(),mob=sc.clientWidth<600;const {H}=hallExt();ui.zoom=Math.min(1,Math.max(.05,Math.min((sc.clientWidth-(mob?30:60))/W,(mob?innerHeight*.7:(sc.clientHeight||innerHeight)-40)/H)));sizeHall()}
 $('#zIn').addEventListener('click',()=>setZoom(ui.zoom*1.2));$('#zOut').addEventListener('click',()=>setZoom(ui.zoom/1.2));$('#zFit').addEventListener('click',fitZoom);
 $('#bTilt').addEventListener('click',e=>{ui.tilt=!ui.tilt;e.currentTarget.setAttribute('aria-pressed',ui.tilt);sizeHall();if(ui.tilt)toast('מבט תלת-ממד. אפשר לגרור אורחים לשולחנות; להזזת שולחנות חוזרים למבט רגיל.')});
 $('#hallScroll').addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZoom(ui.zoom*(e.deltaY<0?1.1:1/1.1))}},{passive:false});
@@ -1559,6 +1564,10 @@ $('#onlyFree').addEventListener('change',e=>{ui.onlyFree=e.target.checked;render
 $('#showNames').addEventListener('change',e=>{document.body.classList.toggle('nonames',!e.target.checked);if(e.target.checked&&tidy()){placeAll();persist()}});
 $('#glist').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openGuest(b.dataset.edit)});
 $('#bAddG').addEventListener('click',()=>openGuest(null));
+const APP_SHARE=()=>({title:'סידורי הושבה',text:'אפליקציה לסידורי הושבה ואישורי הגעה לאירועים:',url:location.origin+'/'});
+$('#shApp').addEventListener('click',async()=>{const d=APP_SHARE();if(navigator.share){try{await navigator.share(d)}catch(e){}}else{try{await navigator.clipboard.writeText(d.url);toast('הקישור הועתק')}catch(e){toast(d.url)}}});
+$('#shAppWa').addEventListener('click',()=>{const d=APP_SHARE();open('https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url),'_blank')});
+$('#shAppCopy').addEventListener('click',async()=>{const d=APP_SHARE();try{await navigator.clipboard.writeText(d.url);toast('הקישור הועתק')}catch(e){toast(d.url)}});
 $('#bAuto').addEventListener('click',autoSeat);$('#bArrange').addEventListener('click',arrange);
 $('#bExport').addEventListener('click',()=>exportXL().catch(()=>toast('הייצוא נכשל, נסו שוב')));
 $('#bXlRsvp').addEventListener('click',()=>exportXL('rsvp').catch(()=>toast('הייצוא נכשל, נסו שוב')));$('#bXlGifts').addEventListener('click',()=>exportXL('gifts').catch(()=>toast('הייצוא נכשל, נסו שוב')));
@@ -1704,7 +1713,7 @@ function giftRows(){return [...S.guests.map(g=>({k:'g',id:g.id,name:g.name,phone
   ...(S.gifts||[]).map(x=>({k:'x',id:x.id,name:x.name,phone:x.phone,side:x.side||'both',group:x.group||'לא ברשימת המוזמנים',count:1,amount:+x.amount||0,method:x.method||''}))]}
 function renderAtt(){const a=attendance();
   $('#attBox').innerHTML=`<div class="att"><div><b>${a.inv}</b><span>הוזמנו סה״כ</span></div><div class="ok"><b>${a.in}</b><span>נכחו בפועל</span></div><div class="bad"><b>${a.notIn}</b><span>סה״כ לא הגיעו</span></div></div>
-    <p class="hint" style="margin:10px 0 0">„סה״כ לא הגיעו” הם כל מי שמנהל האירוע לא סימן שהגיע: ${a.yesNo} אישרו ולא הגיעו, ${a.decl} הודיעו מראש שלא יגיעו, ${a.noAns} לא ענו.${a.walk?` ${a.walk} הגיעו בלי לאשר (כלולים ב„נכחו”).`:''}</p>`}
+    <p class="hint" style="margin:10px 0 0">„סה״כ לא הגיעו” הם כל מי שמנהל האירוע לא סימן שהגיע: ${a.yesNo} אישרו ולא הגיעו, ${a.decl} הודיעו מראש שלא יגיעו, ${a.noAns} לא ענו${a.part?`, ועוד ${a.part} חסרו ממשפחות שהגיעו חלקית`:''}.${a.walk?` ${a.walk} הגיעו בלי לאשר מראש (כלולים ב„נכחו”). נכחו + לא הגיעו = הוזמנו סה״כ.`:''}</p>`}
 function renderGifts(){renderAtt();
   const all=giftRows(),tot=sum(all,r=>r.amount),giv=all.filter(r=>r.amount>0);
   $('#gfTotal').textContent=nis(tot);
@@ -1865,12 +1874,14 @@ function eligible(k,g){if(!hasPhone(g)||(g[KF[k]]&&!(rv.again&&devUI())))return 
   if(k==='thx')return anyArr()?!!g.arr:g.rsvp?.s==='yes';return false}
 // נוכחות: כל הזמנה נספרת בקטגוריה אחת בלבד, בלי כפילויות
 function attendance(){
-  const G=S.guests,A=G.filter(g=>g.arr),NA=G.filter(g=>!g.arr);
-  const yesNo=NA.filter(g=>g.rsvp?.s==='yes'),decl=NA.filter(g=>g.rsvp?.s==='no'),noAns=NA.filter(g=>!g.rsvp||g.rsvp.s==='maybe');
-  const r={inv:sum(G,g=>+g.count||1),invN:G.length,in:sum(A,g=>g.arr.n),inN:A.length,
-    yesNo:sum(yesNo,eff),yesNoN:yesNo.length,decl:sum(decl,g=>+g.count||1),declN:decl.length,noAns:sum(noAns,g=>+g.count||1),noAnsN:noAns.length,
-    walk:sum(A.filter(g=>g.rsvp?.s!=='yes'),g=>g.arr.n),walkN:A.filter(g=>g.rsvp?.s!=='yes').length};
-  r.notIn=r.yesNo+r.decl+r.noAns;r.notInN=r.yesNoN+r.declN+r.noAnsN;return r;
+  // לכל מוזמן: כמה היו צפויים (הוזמנו, או יותר אם אישרו/הגיעו יותר), כמה הגיעו, וכמה חסרו. כך הגיעו+לא הגיעו = הוזמנו סה״כ, בלי כפילויות.
+  const G=S.guests,exp=g=>Math.max(+g.count||1,g.rsvp?.s==='yes'?eff(g):0,g.arr?+g.arr.n||0:0),miss=g=>Math.max(0,exp(g)-(g.arr?+g.arr.n||0:0));
+  const A=G.filter(g=>g.arr),NA=G.filter(g=>!g.arr),part=A.filter(g=>miss(g)>0);
+  const yesNo=NA.filter(g=>g.rsvp?.s==='yes'),decl=NA.filter(g=>g.rsvp?.s==='no'),noAns=NA.filter(g=>!g.rsvp||g.rsvp.s!=='yes'&&g.rsvp.s!=='no');
+  const r={inv:sum(G,exp),invN:G.length,in:sum(A,g=>+g.arr.n||0),inN:A.length,
+    yesNo:sum(yesNo,exp),yesNoN:yesNo.length,decl:sum(decl,exp),declN:decl.length,noAns:sum(noAns,exp),noAnsN:noAns.length,
+    part:sum(part,miss),partN:part.length,walk:sum(A.filter(g=>g.rsvp?.s!=='yes'),g=>+g.arr.n||0),walkN:A.filter(g=>g.rsvp?.s!=='yes').length};
+  r.notIn=r.yesNo+r.decl+r.noAns+r.part;r.notInN=r.yesNoN+r.declN+r.noAnsN;return r;
 }
 async function inviteFile(){
   if(invCache)return invCache;if(!S.event.invite)return null;
