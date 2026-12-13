@@ -30,7 +30,7 @@ export default {
     const pin = async (team, aud, email) => (await (await store().fetch(new Request('https://internal/__pin', { method: 'POST', body: JSON.stringify({ team, aud, email }) }))).json()).ok;
     if (p === '/api/health') {
       const email = await userEmail(request, env, pin);
-      return json({ ok: true, app: 'seating', login: email ? 'access' : (await (await store().fetch(new Request('https://internal/__mailok'))).json()).ok ? 'code' : 'none' });
+      return json({ ok: true, app: 'seating', login: email ? 'access' : 'phone' });
     }
     if (p.startsWith('/i/')) return store().fetch(new Request(request.url, { method: 'GET' }));
     // אפליקציית מנהל האירוע: דף נפרד לגמרי מהאפליקציה של הלקוח
