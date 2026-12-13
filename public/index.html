@@ -254,6 +254,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     <button id="bAuto">הושבה אוטומטית</button>
     <button id="bArrange">יישור השולחנות</button>
     <button id="bPlan">העלאת סקיצה של האולם</button>
+    <button id="bHallSize">גודל האולם</button>
     <button id="bTilt" aria-pressed="false">מבט תלת-ממד</button>
     <label class="chk"><input type="checkbox" id="showNames" checked> שמות ליד השולחן</label>
   </div>
@@ -311,6 +312,18 @@ body.edtxt *:hover{outline:1px dashed #2563eb55}
 .mprev{white-space:pre-wrap;font:inherit;font-size:14px;margin:0;padding:10px 12px;border-radius:12px;background:light-dark(#e7f7ec,#16301f);border:1px solid light-dark(#bfe6cb,#24543a);max-height:220px;overflow:auto}
 .mprev1{margin:0;color:#1f9d55;font-weight:600;min-height:1em}
 .bgimg{position:absolute;pointer-events:none;z-index:0;filter:grayscale(1)}
+#hall.clip{overflow:hidden}
+#crop{position:absolute;z-index:30;outline:calc(3px*var(--iz,1)) dashed var(--acc);box-shadow:0 0 0 99999px #0F3F6655;pointer-events:none}
+#crop i{position:absolute;pointer-events:auto;touch-action:none;background:var(--acc);border:calc(3px*var(--iz,1)) solid #fff;border-radius:calc(14px*var(--iz,1));box-shadow:0 2px 8px #0004}
+#crop i[data-e=n],#crop i[data-e=s]{left:50%;width:calc(70px*var(--iz,1));height:calc(26px*var(--iz,1));margin-left:calc(-35px*var(--iz,1));cursor:ns-resize}
+#crop i[data-e=e],#crop i[data-e=w]{top:50%;height:calc(70px*var(--iz,1));width:calc(26px*var(--iz,1));margin-top:calc(-35px*var(--iz,1));cursor:ew-resize}
+#crop i[data-e=n]{top:calc(-13px*var(--iz,1))}#crop i[data-e=s]{bottom:calc(-13px*var(--iz,1))}#crop i[data-e=w]{left:calc(-13px*var(--iz,1))}#crop i[data-e=e]{right:calc(-13px*var(--iz,1))}
+#crop i.c{width:calc(30px*var(--iz,1));height:calc(30px*var(--iz,1));border-radius:50%}
+#crop i[data-e=nw]{left:calc(-15px*var(--iz,1));top:calc(-15px*var(--iz,1));cursor:nwse-resize}#crop i[data-e=ne]{right:calc(-15px*var(--iz,1));top:calc(-15px*var(--iz,1));cursor:nesw-resize}
+#crop i[data-e=sw]{left:calc(-15px*var(--iz,1));bottom:calc(-15px*var(--iz,1));cursor:nesw-resize}#crop i[data-e=se]{right:calc(-15px*var(--iz,1));bottom:calc(-15px*var(--iz,1));cursor:nwse-resize}
+#cropBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;width:min(560px,calc(100vw - 24px));padding:12px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -16px #0F3F6688}
+#cropBar span{flex-basis:100%;text-align:center;font-size:13.5px;color:var(--mute)}
+@media(min-width:901px){#cropBar{bottom:24px}}
 .pc.in{font-weight:700;color:#2563eb}
 .rb{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;margin-inline-end:4px}.rb.yes{background:#1f9d5520;color:#1f9d55}.rb.no{background:#c2410c20;color:#c2410c}.rb.maybe{background:#e0a21b25;color:#a66f00}
 .pc.no{text-decoration:line-through;opacity:.5}
@@ -531,6 +544,7 @@ body.locked{overflow:hidden}
 </form></dialog>
 <datalist id="groupsDL"></datalist>
 
+<div id="cropBar" hidden><span>גוררים את הידיות הכתומות בקצוות כדי לקבוע את גבולות האולם. השולחנות לא זזים.</span><button class="pri" id="crOk">שמירת הגודל</button><button id="crCancel">ביטול</button><button id="crAuto">גודל אוטומטי</button></div>
 <dialog id="dTable"><div class="dlg">
   <h2 id="tTitle">שולחן</h2>
   <div class="row"><label>שם השולחן<input id="tName" placeholder="למשל: משפחת הכלה"></label>
@@ -757,7 +771,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.3';
+const KEY='seating.v1',APP_VERSION='6.4';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1011,13 +1025,13 @@ function tableSVG(t){
   <text class="tn" x="${c}" y="${c-3}">${t.num}${t.res?'R':''}</text><text class="tc" x="${c}" y="${c+R*.5}">${u}/${n}</text>`;
   return `<svg width="${w}" height="${w}" viewBox="0 0 ${w} ${w}" aria-hidden="true">${s}</svg>`;
 }
-function hallExt(){let W=1240,H=860;for(const t of S.tables){W=Math.max(W,t.x+tbW(t)+160);H=Math.max(H,t.y+dims(t).h+260)}for(const d of S.decor){W=Math.max(W,d.x+d.w+100);H=Math.max(H,d.y+d.h+120)}const b=S.settings.bg;if(b&&b.on){W=Math.max(W,b.x+b.w+40);H=Math.max(H,b.y+b.h+40)}return{W,H}}
+function hallExt(){const hz=S.settings.hsz;if(hz){let W=hz.w,H=hz.h;for(const t of S.tables){W=Math.max(W,t.x+tbW(t)+10);H=Math.max(H,t.y+dims(t).h+10)}return{W,H}}let W=1240,H=860;for(const t of S.tables){W=Math.max(W,t.x+tbW(t)+160);H=Math.max(H,t.y+dims(t).h+260)}for(const d of S.decor){W=Math.max(W,d.x+d.w+100);H=Math.max(H,d.y+d.h+120)}const b=S.settings.bg;if(b&&b.on){W=Math.max(W,b.x+b.w+40);H=Math.max(H,b.y+b.h+40)}return{W,H}}
 function sizeHall(){
   const {W,H}=hallExt(),z=ui.zoom,hall=$('#hall');
   hall.style.width=W+'px';hall.style.height=H+'px';
   hall.style.transformOrigin=ui.tilt?'50% 0':'0 0';
   hall.style.transform=ui.tilt?`translateX(${-(W-W*z)/2+W*z*.08}px) scale(${z}) perspective(2200px) rotateX(42deg)`:`scale(${z})`;
-  hall.classList.toggle('tilt',ui.tilt);
+  hall.classList.toggle('tilt',ui.tilt);hall.classList.toggle('clip',!!S.settings.hsz&&!ui.crop);hall.style.setProperty('--iz',1/z);
   $('#hallSize').style.width=W*z*(ui.tilt?1.22:1)+56+'px';$('#hallSize').style.height=(ui.tilt?H*z*.78:H*z)+56+'px';
 }
 function renderHall(){
@@ -1029,7 +1043,7 @@ function renderHall(){
     <div class="cap"><b class="tnum">שולחן ${t.num}${t.res?' <i class="rz">R</i>':''}${t.name?' · '+esc(t.name):''}</b>${gs.map(g=>`<span class="pc s-${g.side}${g.rsvp&&g.rsvp.s==='no'?' no':''}${g.arr?' in':''}" data-guest="${g.id}">${g.arr?'✓ ':''}${esc(g.name)}${eff(g)>1?' ('+eff(g)+')':''}</span>`).join('')}</div></div>`;
   }
   if(!S.tables.length)h+=`<div class="empty" style="position:absolute;left:60px;top:${S.decor.length?300:90}px;width:440px;direction:rtl;font-size:18px">עוד אין שולחנות. לחצו על „הוספת שולחנות” והגדירו כמה כיסאות האולם נותן לכל שולחן.</div>`;
-  $('#hall').innerHTML=h;
+  $('#hall').innerHTML=h;drawCrop();
 }
 function placeAll(){for(const t of S.tables){const el=$(`#hall [data-table="${t.id}"]`);if(el){el.style.left=t.x+'px';el.style.top=t.y+'px'}}sizeHall()}
 function renderSel(){
@@ -1041,15 +1055,16 @@ function render(){theme();renderTop();try{logDot()}catch(e){}renderGuests();rend
 /* ---------- מניעת חפיפה: כל שולחן מקבל מקום פנוי משלו ---------- */
 function tidy(keep=[],yieldId=null){
   const els=$$('#hall .tb');if(!els.length||!els[0].offsetWidth)return false;
-  const B=new Map(els.map(el=>[el.dataset.table,{w:el.offsetWidth,h:el.offsetHeight}]));
-  const G=26,hit=(a,b)=>a.x<b.x+b.w+G&&b.x<a.x+a.w+G&&a.y<b.y+b.h+G&&b.y<a.y+a.h+G;
+  // רק גוף השולחן נחשב (לא השמות שמתחתיו), כדי שהצגת או הסתרת שמות לא תזיז שולחנות
+  const B=new Map(S.tables.map(t=>[t.id,{w:tbW(t),h:dims(t).h}]));
+  const G=S.settings.bg?.on?0:26,hit=(a,b)=>a.x<b.x+b.w+G&&b.x<a.x+a.w+G&&a.y<b.y+b.h+G&&b.y<a.y+a.h+G;
   const placed=S.decor.map(d=>({x:d.x,y:d.y,w:d.w,h:d.h}));
   const k=t=>keep.includes(t.id)?0:t.id===yieldId?2:1;
   const order=[...S.tables].sort((a,b)=>k(a)-k(b)||a.y-b.y||a.x-b.x);
   let moved=false;
   for(const t of order){
     const s=B.get(t.id);if(!s)continue;const b={x:t.x,y:t.y,w:s.w,h:s.h};
-    const ok=c=>c.x>=20&&c.y>=20&&!placed.some(o=>hit(c,o));
+    const ok=c=>c.x>=0&&c.y>=0&&!placed.some(o=>hit(c,o));
     if(!ok(b)){
       let best=null;
       for(let r=20;r<4000&&!best;r+=20){const n=Math.max(12,Math.round(2*Math.PI*r/30));
@@ -1235,19 +1250,30 @@ $('#dDel').addEventListener('click',()=>{const id=dId;$('#dDecor').close();commi
 $('#bBulk').addEventListener('click',()=>{fillSelects();$('#bText').value='';$('#bFile').value='';$('#dBulk').showModal()});
 $('#fBulk').addEventListener('submit',e=>{
   if(e.submitter?.value!=='ok')return;
-  const side=$('#bSide').value,close=+$('#bClose').value,dg=$('#bGroup').value.trim(),add=[];
+  const side=$('#bSide').value,close=+$('#bClose').value,dg=$('#bGroup').value.trim(),add=[];let curG='';
   for(const line of $('#bText').value.split(/\n/)){
     let p=line.split(/\t|,|;/).map(s=>s.trim()).filter(Boolean);if(!p.length)continue;
     // טלפון בכל מקום בשורה
     let phone='';p=p.filter(x=>{const d=x.replace(/[^\d+]/g,'');if(!phone&&/^(\+?972|0)?5\d{8}$/.test(d)&&/^[\d\s+\-()]+$/.test(x)){phone=fmtPhone(d);return false}return true});if(!p.length)continue;
-    let [name,a,b]=p,count=1,group=dg;
-    if(a&&/^\d+$/.test(a)){count=+a;group=b||dg}else if(a){group=a;if(b&&/^\d+$/.test(b))count=+b}
+    let [name,a,b]=p,count=1,group=curG||dg;const sg=splitGrp(name);
+    if(!sg.name){if(p.length===1&&!phone)curG=sg.grp;continue}name=sg.name;if(sg.grp)group=sg.grp;
+    if(a&&/^\d+$/.test(a)){count=+a;group=b||group}else if(a){group=a;if(b&&/^\d+$/.test(b))count=+b}
     add.push({id:uid(),name,count,side,group,close,phone,note:'',table:null});
   }
   if(!add.length)return toast('לא נמצאו שורות להוספה');
   commit(()=>S.guests.push(...add),`הוסיף/ה ${add.length} מוזמנים מרשימה`);toast(`נוספו ${add.length} מוזמנים${dupCache.length?`. שימו לב: ${dupCache.length} כפילויות אפשריות`:''}`);
 });
 $('#bFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('#dBulk').close();try{await importXL(f)}catch(err){toast('לא הצלחתי לקרוא את הקובץ. ודאו שזה קובץ ‎.xlsx‎')}});
+// מילים שהן שיוך ולא שם (חברים, עבודה…): לא נכנסות לשם שמופיע בהזמנה
+const GRPRX=/^(?:ו?מ?ה?)(?:חברים|חברות|עבודה|צבא|מילואים|משפחה|שכנים|שכנות|לימודים|אוניברסיטה|מכללה|כיתה|ילדות|תיכון|ישיבה|אולפנה|קהילה|קולגות|עמיתים|ספורט|מכרים|ידידים|ידידות|בית כנסת|צופים)(?=\s|$)(?:\s+\S+){0,3}$/;
+function splitGrp(raw){let name=String(raw||'').trim(),grp='';
+  if(GRPRX.test(name))return {name:'',grp:name};
+  // בתוך סוגריים או אחרי מקף/פסיק/לוכסן
+  name=name.replace(/\s*[(\[]([^)\]]*)[)\]]/g,(m,x)=>GRPRX.test(x.trim())?(grp||=x.trim(),''):m);
+  const parts=name.split(/\s+[-–—\/|]\s+|\s*[,;]\s*/);if(parts.length>1){const keep=parts.filter(x=>{if(GRPRX.test(x.trim())){grp||=x.trim();return false}return true});name=keep.join(' ')}
+  // מילים בסוף השם
+  const w=name.split(/\s+/);for(let i=1;i<w.length;i++){const tail=w.slice(i).join(' ');if(GRPRX.test(tail)&&!/^(משפחת|ו)/.test(w[i])){grp||=tail;name=w.slice(0,i).join(' ');break}}
+  return {name:name.replace(/\s+/g,' ').trim(),grp}}
 const fmtPhone=v=>{let d=String(v||'').replace(/\D/g,'');if(d.startsWith('972'))d='0'+d.slice(3);if(/^5\d{8}$/.test(d))d='0'+d;return /^05\d{8}$/.test(d)?d.slice(0,3)+'-'+d.slice(3):String(v||'').trim()};
 const txt=v=>v==null?'':typeof v==='object'?(v.richText?v.richText.map(r=>r.text).join(''):v.text??v.result??''):String(v);
 async function importXL(file){
@@ -1264,15 +1290,17 @@ async function importXL(file){
   if(!hr)m={name:1,count:2,group:3};
   // עמודת טלפון לפי התוכן, אם אין לה כותרת מוכרת
   if(!m.phone){const sc={};ws.eachRow((row,r)=>{if(r<=hr||r>hr+60)return;row.eachCell((c,i)=>{const d=txt(c.value).replace(/\D/g,'');if(/^(972)?0?5\d{8}$/.test(d))sc[i]=(sc[i]||0)+1})});const best=Object.entries(sc).sort((a,b)=>b[1]-a[1])[0];if(best&&best[1]>=2)m.phone=+best[0];if(m.phone&&m.count===m.phone)delete m.count;if(m.phone&&m.group===m.phone)delete m.group}
-  const add=[],newT=[];
+  const add=[],newT=[];let curG='';
   ws.eachRow((row,r)=>{
     if(r<=hr)return;const g=i=>i?txt(row.getCell(i).value).trim():'';
-    const name=[g(m.name),g(m.last)].filter(Boolean).join(' ');if(!name||/^שולחן \d|^לא הושבו|^סה"כ/.test(name))return;
+    const raw=[g(m.name),GRPRX.test(g(m.last))?'':g(m.last)].filter(Boolean).join(' ');if(!raw||/^שולחן \d|^לא הושבו|^סה"כ/.test(raw))return;
+    const sg=splitGrp(raw),lg=GRPRX.test(g(m.last))?g(m.last):'';
+    if(!sg.name){if(!g(m.phone)&&!parseInt(g(m.count)))curG=sg.grp;return}const name=sg.name;
     const sv=g(m.side),side=SIDES.find(s=>sv&&sv===sideName(s))||(/חתן/.test(sv)?'groom':/כלה/.test(sv)?'bride':sv?'both':'bride');
     const cv=g(m.close);let close=+cv||[1,2,3,4,5].find(i=>cl(i)===cv)||0;if(!(close>=1&&close<=5))close=3;
     let table=null;const tn=parseInt(g(m.table));
     if(tn>0){let t=S.tables.find(t=>t.num===tn)||newT.find(t=>t.num===tn);if(!t){t={id:uid(),num:tn,seats:12,shape:'round',x:0,y:0,name:''};newT.push(t)}table=t.id}
-    add.push({id:uid(),name,count:Math.max(1,parseInt(g(m.count))||1),side,group:g(m.group),close,phone:fmtPhone(g(m.phone)),note:g(m.note),table});
+    add.push({id:uid(),name,count:Math.max(1,parseInt(g(m.count))||1),side,group:g(m.group)||sg.grp||lg||curG,close,phone:fmtPhone(g(m.phone)),note:g(m.note),table});
   });
   commit(()=>{S.tables.push(...newT);placeNew(newT);S.guests.push(...add)},`ייבא/ה ${add.length} מוזמנים מאקסל`);
   toast(`יובאו ${add.length} מוזמנים${newT.length?` ו־${newT.length} שולחנות`:''}${dupCache.length?`. שימו לב: ${dupCache.length} כפילויות אפשריות`:''}`);
@@ -1561,13 +1589,30 @@ $('#evDate').addEventListener('change',e=>commit(()=>{S.event.date=e.target.valu
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;renderGuests()});
 $('#sideF').addEventListener('click',e=>{const s=e.target.dataset.side;if(s){ui.side=s;renderGuests()}});
 $('#onlyFree').addEventListener('change',e=>{ui.onlyFree=e.target.checked;renderGuests()});
-$('#showNames').addEventListener('change',e=>{document.body.classList.toggle('nonames',!e.target.checked);if(e.target.checked&&tidy()){placeAll();persist()}});
+$('#showNames').addEventListener('change',e=>{document.body.classList.toggle('nonames',!e.target.checked)});
 $('#glist').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openGuest(b.dataset.edit)});
 $('#bAddG').addEventListener('click',()=>openGuest(null));
 const APP_SHARE=()=>({title:'סידורי הושבה',text:'אפליקציה לסידורי הושבה ואישורי הגעה לאירועים:',url:location.origin+'/'});
 $('#shApp').addEventListener('click',async()=>{const d=APP_SHARE();if(navigator.share){try{await navigator.share(d)}catch(e){}}else{try{await navigator.clipboard.writeText(d.url);toast('הקישור הועתק')}catch(e){toast(d.url)}}});
 $('#shAppWa').addEventListener('click',()=>{const d=APP_SHARE();open('https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url),'_blank')});
 $('#shAppCopy').addEventListener('click',async()=>{const d=APP_SHARE();try{await navigator.clipboard.writeText(d.url);toast('הקישור הועתק')}catch(e){toast(d.url)}});
+/* ---------- שינוי גבולות האולם (חיתוך הקצוות) ---------- */
+function drawCrop(){const c=ui.crop;if(!c)return;let el=$('#crop');if(!el){el=document.createElement('div');el.id='crop';el.innerHTML=['n','s','e','w','nw','ne','sw','se'].map(e=>`<i data-e="${e}"${e.length>1?' class="c"':''}></i>`).join('');$('#hall').appendChild(el)}
+  Object.assign(el.style,{left:c.x+'px',top:c.y+'px',width:c.w+'px',height:c.h+'px'})}
+function cropMode(on){if(on){if(ui.tilt)$('#bTilt').click();const {W,H}=hallExt();ui.crop={x:0,y:0,w:W,h:H};fitZoom();setZoom(ui.zoom*.85);renderHall();requestAnimationFrame(()=>$('#hallScroll').scrollIntoView({block:'start',behavior:'smooth'}))}else{ui.crop=null;$('#crop')?.remove();sizeHall()}$('#cropBar').hidden=!on;$('#bHallSize').setAttribute('aria-pressed',!!on)}
+$('#bHallSize').addEventListener('click',()=>cropMode(!ui.crop));
+$('#crCancel').addEventListener('click',()=>cropMode(false));
+$('#crAuto').addEventListener('click',()=>{cropMode(false);if(S.settings.hsz)commit(()=>{delete S.settings.hsz},'החזיר/ה את האולם לגודל אוטומטי',{layout:false});fitZoom()});
+$('#crOk').addEventListener('click',()=>{const c=ui.crop;if(!c)return;const x=Math.round(c.x),y=Math.round(c.y);cropMode(false);
+  commit(()=>{for(const t of S.tables){t.x=Math.max(0,t.x-x);t.y=Math.max(0,t.y-y)}for(const d of S.decor){d.x-=x;d.y-=y}const b=S.settings.bg;if(b){b.x-=x;b.y-=y}S.settings.hsz={w:Math.round(c.w),h:Math.round(c.h)}},'שינה/תה את גבולות האולם',{layout:false});fitZoom();toast('גודל האולם נשמר')});
+$('#hall').addEventListener('pointerdown',e=>{const h=e.target.closest('#crop i');if(!h||!ui.crop)return;e.stopPropagation();e.preventDefault();h.setPointerCapture(e.pointerId);
+  const ed=h.dataset.e,c0={...ui.crop},x0=e.clientX,y0=e.clientY,MIN=200;
+  const mv=ev=>{const dx=(ev.clientX-x0)/ui.zoom,dy=(ev.clientY-y0)/ui.zoom,c={...c0};
+    if(ed.includes('w')){const nx=Math.min(c0.x+c0.w-MIN,c0.x+dx);c.w=c0.w+(c0.x-nx);c.x=nx}if(ed.includes('e'))c.w=Math.max(MIN,c0.w+dx);
+    if(ed.includes('n')){const ny=Math.min(c0.y+c0.h-MIN,c0.y+dy);c.h=c0.h+(c0.y-ny);c.y=ny}if(ed.includes('s'))c.h=Math.max(MIN,c0.h+dy);
+    ui.crop=c;drawCrop()};
+  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up)};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)},true);
 $('#bAuto').addEventListener('click',autoSeat);$('#bArrange').addEventListener('click',arrange);
 $('#bExport').addEventListener('click',()=>exportXL().catch(()=>toast('הייצוא נכשל, נסו שוב')));
 $('#bXlRsvp').addEventListener('click',()=>exportXL('rsvp').catch(()=>toast('הייצוא נכשל, נסו שוב')));$('#bXlGifts').addEventListener('click',()=>exportXL('gifts').catch(()=>toast('הייצוא נכשל, נסו שוב')));

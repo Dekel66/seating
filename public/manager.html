@@ -23,6 +23,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:600}
 button.pri{background:var(--wine);color:light-dark(#fff,#1b0a10);border-color:transparent}
 input,select{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;font-size:16px;width:100%}
+#q{min-height:62px;font-size:20px;padding:0 20px;border-radius:18px;border-width:2px;border-color:var(--wine);background:var(--card)}
 :focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 header{background:var(--band);color:var(--onband);padding:16px 16px 0;position:relative}
@@ -238,21 +239,21 @@ function tableSVG(t){
 }
 let bgURL=null,bgFor=null;
 async function loadBg(){if(!D.hasBg||!D.bg||bgFor===D.version)return;bgFor=D.version;try{const r=await fetch(`/api/m/${encodeURIComponent(TOK)}/bg`,{headers:auth()});if(r.ok){if(bgURL)URL.revokeObjectURL(bgURL);bgURL=URL.createObjectURL(await r.blob());renderHall()}}catch(e){}}
-function hallExt(){let W=1240,H=860;for(const t of D.tables){W=Math.max(W,t.x+tbW(t)+160);H=Math.max(H,t.y+dims(t).h+220)}for(const d of D.decor){W=Math.max(W,d.x+d.w+100);H=Math.max(H,d.y+d.h+120)}if(D.bg){W=Math.max(W,D.bg.w+40);H=Math.max(H,D.bg.h+40)}return{W,H}}
+function hallExt(){const hz=D.hsz;if(hz){let W=hz.w,H=hz.h;for(const t of D.tables){W=Math.max(W,t.x+tbW(t)+10);H=Math.max(H,t.y+dims(t).h+10)}return{W,H}}let W=1240,H=860;for(const t of D.tables){W=Math.max(W,t.x+tbW(t)+160);H=Math.max(H,t.y+dims(t).h+220)}for(const d of D.decor){W=Math.max(W,d.x+d.w+100);H=Math.max(H,d.y+d.h+120)}if(D.bg){W=Math.max(W,(D.bg.x||0)+D.bg.w+40);H=Math.max(H,(D.bg.y||0)+D.bg.h+40)}return{W,H}}
 function renderHall(){
   if(ui.tab!=='hall')return;const {W,H}=hallExt(),z=ui.zoom,h=$('#hall');
-  h.style.width=W+'px';h.style.height=H+'px';h.style.transform=`scale(${z})`;$('#hallSize').style.width=W*z+40+'px';$('#hallSize').style.height=H*z+40+'px';
-  h.innerHTML=(bgURL&&D.bg&&D.bg.on!==false?`<img class="bgimg" src="${bgURL}" style="width:${D.bg.w}px;opacity:${D.bg.op??.35}" alt="">`:'')
+  h.style.width=W+'px';h.style.height=H+'px';h.style.overflow=D.hsz?'hidden':'';h.style.transform=`scale(${z})`;$('#hallSize').style.width=W*z+40+'px';$('#hallSize').style.height=H*z+40+'px';
+  h.innerHTML=(bgURL&&D.bg&&D.bg.on!==false?`<img class="bgimg" src="${bgURL}" style="left:${D.bg.x||0}px;top:${D.bg.y||0}px;width:${D.bg.w}px;height:${D.bg.h}px;opacity:${D.bg.op??.35}" alt="">`:'')
     +D.decor.map(d=>`<div class="decor" data-mv="${d.id}" style="left:${d.x}px;top:${d.y}px;width:${d.w}px;height:${d.h}px">${esc(d.label)}</div>`).join('')
     +D.tables.map(t=>`<div class="tb" data-mv="${t.id}" data-tb="${t.id}" style="left:${t.x}px;top:${t.y}px;width:${tbW(t)}px">${tableSVG(t)}</div>`).join('');
 }
-function fit(){const b=$('#hallBox');if(!b.clientWidth)return;const {W}=hallExt();ui.zoom=Math.min(1,Math.max(.25,(b.clientWidth-40)/W));renderHall()}
-$('#zIn').onclick=()=>{ui.zoom=Math.min(2.2,ui.zoom*1.2);renderHall()};$('#zOut').onclick=()=>{ui.zoom=Math.max(.25,ui.zoom/1.2);renderHall()};$('#zFit').onclick=fit;
+function fit(){const b=$('#hallBox');if(!b.clientWidth)return;const {W}=hallExt();const {H}=hallExt();ui.zoom=Math.min(1,Math.max(.05,Math.min((b.clientWidth-40)/W,(innerHeight*.72)/H)));renderHall()}
+$('#zIn').onclick=()=>{ui.zoom=Math.min(2.2,ui.zoom*1.2);renderHall()};$('#zOut').onclick=()=>{ui.zoom=Math.max(.05,ui.zoom/1.2);renderHall()};$('#zFit').onclick=fit;
 $('#bMove').onclick=e=>{ui.move=!ui.move;e.currentTarget.setAttribute('aria-pressed',ui.move);document.body.classList.toggle('moving',ui.move);if(ui.move)toast('גוררים שולחנות באצבע. לחיצה נוספת מחזירה לגלילה.')};
 // צביטה לזום
 {const hb=$('#hallBox');let p=null;
   hb.addEventListener('touchstart',e=>{if(e.touches.length===2){const[a,b]=e.touches;p={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,z:ui.zoom};drag=null}},{passive:true});
-  hb.addEventListener('touchmove',e=>{if(p&&e.touches.length===2){e.preventDefault();const[a,b]=e.touches;ui.zoom=Math.min(2.2,Math.max(.25,p.z*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/p.d));renderHall()}else if(drag&&drag.on)e.preventDefault()},{passive:false});
+  hb.addEventListener('touchmove',e=>{if(p&&e.touches.length===2){e.preventDefault();const[a,b]=e.touches;ui.zoom=Math.min(2.2,Math.max(.05,p.z*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/p.d));renderHall()}else if(drag&&drag.on)e.preventDefault()},{passive:false});
   hb.addEventListener('touchend',e=>{if(e.touches.length<2)p=null});}
 // גרירת שולחנות (במצב הזזה או בעכבר) ולחיצה על שולחן
 let drag=null;
