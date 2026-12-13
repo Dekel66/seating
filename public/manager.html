@@ -161,7 +161,7 @@ function renderList(){
     const info=[g.group&&ui.sort==='abc'?g.group:'',t?`שולחן ${t.num}`:'בלי שולחן',r?(r.s==='yes'?`אישר/ה ${r.n||g.count}`:r.s==='no'?'הודיע/ה שלא יגיע/תגיע':'אולי'):'טרם ענה'].filter(Boolean).join(' | ');
     h+=`<button class="g s-${g.side}${g.arr?' in':''}${r&&r.s==='no'&&!g.arr?' no':''}" data-id="${g.id}" id="g-${g.id}">${tBadge(t)}<span><b>${esc(g.name)}</b><small>${esc(info)}</small></span><span class="mk">${g.arr?'✓ '+g.arr.n:'—'}</span></button>`;
   }
-  $('#list').innerHTML=h||`<div class="empty">${q?'לא נמצא. אפשר להוסיף כ„אורח שלא ברשימה”.':'אין מוזמנים.'}</div>`;
+  $('#list').innerHTML=h||`<div class="empty">${q?'לא נמצא. אפשר להוסיף כ”אורח שלא ברשימה”.':'אין מוזמנים.'}</div>`;
   if(focusId){const el=$('#g-'+CSS.escape(focusId));focusId=null;if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}}
 }
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;renderList()});
