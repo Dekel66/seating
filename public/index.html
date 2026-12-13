@@ -194,7 +194,7 @@ body[data-view=dev] main,body[data-view=gifts] main,body[data-view=rsvp] main{di
     <div class="chips" id="sideF"></div>
     <label class="chk"><input type="checkbox" id="onlyFree"> רק מי שעדיין לא הושב</label>
   </div>
-  <div class="gfoot"><button class="pri" id="bAddG">מוזמן חדש</button><button id="bBulk">הדבקה / ייבוא</button><button id="bWa">וואטסאפ</button><button id="bExport">ייצוא לאקסל</button></div>
+  <div class="gfoot"><button class="pri" id="bAddG">מוזמן חדש</button><button id="bCtQuick">מאנשי הקשר</button><button id="bBulk">הדבקה / ייבוא</button><button id="bWa">וואטסאפ</button><button id="bExport">ייצוא לאקסל</button></div>
   <div class="dupb" id="dupBar" hidden><span id="dupTxt"></span><button id="dupOpen">בדיקה</button></div>
   <div id="glist"></div>
 </section>
@@ -313,6 +313,9 @@ body.edtxt *:hover{outline:1px dashed #2563eb55}
 .mprev1{margin:0;color:#1f9d55;font-weight:600;min-height:1em}
 .gr.isnew{background:light-dark(#FFF3B8,#4A4220);box-shadow:0 0 0 2px #E8B931}
 .shbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;margin-bottom:10px;border-radius:14px;background:var(--soft);border:1.5px solid var(--wine)}.shbox b{flex:1 1 180px}.howto summary{cursor:pointer;color:var(--wine);font-weight:500;margin-top:8px}
+.ctbtns{display:flex;gap:8px;flex-wrap:wrap}.ctbtns>*{flex:1 1 150px}.ctmsg{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--wine);font-size:14px;line-height:1.45}
+.ctbar{display:flex;align-items:center;gap:10px}.ctbar span{color:var(--mute);font-size:14px}.ctlist{display:grid;gap:4px;max-height:46dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;padding:6px}
+.ctrow{display:flex!important;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:10px;background:var(--paper);border:0;text-align:start;font:inherit;color:var(--ink);cursor:pointer}.ctrow input{width:22px;height:22px;flex:0 0 auto;margin:0}.ctrow b{flex:1;font-weight:500;overflow-wrap:anywhere}.ctrow span{color:var(--mute);font-size:13px;direction:ltr}.ctrow.dup{opacity:.55}.ctrow.dup span{direction:rtl}
 .filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;flex:1 1 auto}
 .bgimg{position:absolute;pointer-events:none;z-index:0;filter:grayscale(1)}
 #hall.clip{overflow:hidden}
@@ -539,7 +542,7 @@ body.locked{overflow:hidden}
   <label>צד<select id="gSide"></select></label></div>
   <label>שיוך / קבוצה<input id="gGroup" list="groupsDL" placeholder="למשל: משפחת לוי, חברים מהצבא" autocomplete="off"></label>
   <label>קירבה<select id="gClose"></select></label>
-  <label>טלפון<input id="gPhone" type="tel" inputmode="tel"></label>
+  <div class="row" style="align-items:end"><label>טלפון<input id="gPhone" type="tel" inputmode="tel"></label><button type="button" id="gCt" style="flex:0 0 auto">מאנשי הקשר</button></div>
   <div class="tpick"><div class="tph"><b>שולחן</b><span id="gTsel"></span><select id="gTable" hidden></select><button type="button" id="gTnone">ללא שולחן</button></div><div id="gMap" class="tmap"></div><small class="hint">לוחצים על שולחן בסקיצה. ירוק = יש מקום, אדום = מלא.</small></div>
   <label>הערות<input id="gNote" placeholder="כיסא תינוק, צמחוני, נגישות…"></label>
   <p class="warn" id="gWarn" hidden></p>
@@ -581,24 +584,33 @@ body.locked{overflow:hidden}
 
 <dialog id="dBulk"><form method="dialog" id="fBulk">
   <h2>הוספת רשימה</h2>
+  <fieldset id="ctBox"><legend>מאנשי הקשר ומוואטסאפ</legend>
+    <p class="hint">בוחרים אנשים, ושם וטלפון נכנסים לבד. בחלון הבא בוחרים צד, קירבה ושיוך.</p>
+    <div class="ctbtns"><button type="button" class="pri" id="bContacts">בחירה מאנשי הקשר</button><button type="button" id="bContact1">איש קשר אחד</button><button type="button" id="bCtSaved" hidden></button><label class="filebtn">העלאת קובץ אנשי קשר (vcf)<input type="file" id="bVcf" accept=".vcf,.vcard,text/vcard,text/x-vcard,text/directory" multiple hidden></label></div>
+    <p class="ctmsg" id="bCtHint" hidden></p>
+    <details class="howto" id="ctHow"><summary>הדרך שעובדת בכל טלפון: שיתוף מאנשי הקשר</summary><div id="ctHowBody"></div><small class="hint" id="ctDbg" style="display:block;opacity:.6;margin-top:6px"></small></details>
+    <div class="row" style="margin-top:8px"><button type="button" class="wbtn" id="bJoinWa" style="width:100%">שליחת קישור הרשמה לקבוצה בוואטסאפ</button></div>
+    <small class="hint">מי שלוחץ על הקישור בקבוצה או ברשימת התפוצה ממלא שם וטלפון, ונוסף לבד לרשימה תחת „נרשמו דרך הקישור”.</small>
+  </fieldset>
   <fieldset><legend>ייבוא מקובץ אקסל</legend>
     <p class="hint">עמודות מזוהות לפי הכותרת: שם, נפשות, צד, שיוך, קירבה, טלפון, הערות, שולחן. גם קובץ שיוצא מכאן נקלט חזרה.</p>
     <label class="filebtn" style="background:var(--wine);color:#fff;border-color:transparent;width:100%">בחירת קובץ אקסל<input type="file" id="bFile" accept=".xlsx" hidden></label>
-  </fieldset>
-  <fieldset><legend>מוואטסאפ ומאנשי הקשר</legend>
-    <div class="shbox" id="bShared" hidden><b id="bShTxt"></b><button type="button" class="pri" id="bShAdd">הוספה לרשימה</button></div>
-    <p class="hint">בוחרים אנשים כמו ברשימת תפוצה. השם והטלפון נכנסים לבד, עם הצד, הקירבה והשיוך שנבחרו למטה.</p>
-    <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" id="bContacts">בחירה מאנשי הקשר</button><label class="filebtn">העלאת קובץ אנשי קשר<input type="file" id="bVcf" accept=".vcf,text/vcard,text/x-vcard" hidden></label></div>
-    <small class="hint" id="bCtHint"></small><small class="hint" id="bCtDbg" style="display:block;opacity:.7"></small>
-    <details class="howto"><summary>איך מעבירים אנשי קשר ישר מוואטסאפ?</summary><p class="hint">באנדרואיד, כשהאפליקציה מותקנת במסך הבית: בוואטסאפ מסמנים כרטיסי איש קשר בצ'אט (או באפליקציית אנשי הקשר מסמנים כמה אנשים), לוחצים „שיתוף” ובוחרים באפליקציה „הושבה”. האפליקציה נפתחת ומציעה להוסיף אותם. וואטסאפ לא מאפשר לאפליקציות אחרות לקרוא את רשימת אנשי הקשר או חברי הקבוצות שלו ישירות, ולכן זו הדרך.</p></details>
-    <div class="row" style="margin-top:8px"><button type="button" class="wbtn" id="bJoinWa" style="width:100%">שליחת קישור הרשמה לקבוצה בוואטסאפ</button></div>
-    <small class="hint">מי שלוחץ על הקישור בקבוצה או ברשימת התפוצה ממלא שם וטלפון, ונוסף לבד לרשימה תחת „נרשמו דרך הקישור”.</small>
   </fieldset>
   <p class="hint">שורה לכל מוזמן: שם, נפשות, שיוך. אפשר להדביק ישר מאקסל או מוואטסאפ. השם כפי שכתוב יופיע בהודעה, ומה שבסוגריים, למשל „אורי (עבודה)”, נשאר רק לרשימות.</p>
   <textarea id="bText" rows="7" placeholder="משפחת אברהם, 4, שכנים&#10;דנה ורועי, 2, חברים מהעבודה&#10;סבתא רחל"></textarea>
   <div class="row"><label>צד<select id="bSide"></select></label><label>קירבה<select id="bClose"></select></label></div>
   <label>שיוך ברירת מחדל<input id="bGroup" list="groupsDL" placeholder="אם לא נכתב בשורה"></label>
   <div class="btns"><button class="pri" value="ok">הוספה לרשימה</button><button value="cancel" formnovalidate class="ghost">ביטול</button></div>
+</form></dialog>
+
+<dialog id="dCt"><form method="dialog" id="fCt">
+  <h2 id="ctTitle">מי להוסיף?</h2>
+  <input id="ctQ" type="search" placeholder="חיפוש לפי שם או טלפון" autocomplete="off" enterkeyhint="search">
+  <div class="ctbar"><button type="button" id="ctAll">סימון הכל</button><span id="ctCnt"></span></div>
+  <div id="ctList" class="ctlist"></div>
+  <div id="ctOpts" style="display:grid;gap:12px"><div class="row"><label>צד<select id="ctSide"></select></label><label>קירבה<select id="ctClose"></select></label></div>
+  <label>שיוך<input id="ctGroup" list="groupsDL" placeholder="לא חובה, למשל: חברים מהעבודה" autocomplete="off"></label></div>
+  <div class="btns"><button class="pri" value="ok" id="ctAdd">הוספה לרשימה</button><button value="cancel" formnovalidate class="ghost">ביטול</button><span class="sp"></span><button type="button" class="ghost" id="ctForget" style="font-size:13px">מחיקת השמורים</button></div>
 </form></dialog>
 
 <dialog id="dSet"><div class="dlg">
@@ -783,7 +795,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.11';
+const KEY='seating.v1',APP_VERSION='6.12';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1259,14 +1271,14 @@ $('#fDecor').addEventListener('submit',e=>{if(e.submitter?.value!=='ok')return;c
 $('#dDel').addEventListener('click',()=>{const id=dId;$('#dDecor').close();commit(()=>{S.decor=S.decor.filter(d=>d.id!==id)},'הסיר/ה אזור מהאולם')});
 
 /* ---------- הדבקה וייבוא ---------- */
-$('#bBulk').addEventListener('click',()=>{fillSelects();shared=null;$('#bShared').hidden=true;try{const l=JSON.parse(localStorage.getItem('seating.ctlog')||'null');$('#bCtDbg').textContent=l?`ניסיון אחרון (${new Date(l.t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}, גרסה ${l.v}): ${({picking:'נפתחו אנשי הקשר ולא חזרה תשובה',reloaded:'האפליקציה נטענה מחדש באמצע'})[l.st]||(/^back:/.test(l.st)?'חזרו '+l.st.slice(5).replace(' m',' אנשי קשר, שיטה '):l.st)}`:''}catch(e){}$('#bText').value='';$('#bFile').value='';$('#dBulk').showModal()});
+$('#bBulk').addEventListener('click',()=>{fillSelects();ctMsg('');ctRender();$('#ctHow').open=false;$('#bText').value='';$('#bFile').value='';$('#dBulk').showModal()});
 $('#fBulk').addEventListener('submit',e=>{
   if(e.submitter?.value!=='ok')return;
   const side=$('#bSide').value,close=+$('#bClose').value,dg=$('#bGroup').value.trim(),add=[];let curG='';
   for(const line of $('#bText').value.split(/\n/)){
     let p=line.split(/\t|,|;/).map(s=>s.trim()).filter(Boolean);if(!p.length)continue;
     // טלפון בכל מקום בשורה
-    let phone='';p=p.filter(x=>{const d=x.replace(/[^\d+]/g,'');if(!phone&&/^(\+?972|0)?5\d{8}$/.test(d)&&/^[\d\s+\-()]+$/.test(x)){phone=fmtPhone(d);return false}return true});if(!p.length)continue;
+    let phone='';p=p.filter(x=>{const d=x.replace(/[^\d+]/g,'');if(!phone&&/^(\+?972|0)?5\d{8}$/.test(d)&&/^[\d\s+\-()]+$/.test(x)){phone=fmtPhone(d);return false}return true});if(!phone)p=p.map(x=>{if(phone)return x;const m=x.match(/(\+?972[\d\s-]{8,14}|0?5\d[\d\s-]{7,11})/);if(m&&/^(\+?972|0)?5\d{8}$/.test(m[1].replace(/[^\d+]/g,''))){phone=fmtPhone(m[1]);return x.replace(m[1],'').replace(/[\s:\-–]+$/,'').trim()}return x}).filter(Boolean);if(!p.length)continue;
     let [name,a,b]=p,count=1,group=curG||dg;const sg=splitGrp(name);
     if(!sg.name){if(p.length===1&&!phone)curG=sg.grp;continue}name=sg.name;if(sg.grp)group=sg.grp;
     if(a&&/^\d+$/.test(a)){count=+a;group=b||group}else if(a){group=a;if(b&&/^\d+$/.test(b))count=+b}
@@ -1278,52 +1290,147 @@ $('#fBulk').addEventListener('submit',e=>{
 /* ---------- הוספה מאנשי הקשר / וואטסאפ ---------- */
 function showNew(ids){try{if(matchMedia('(max-width:900px)').matches)setTab('guests')}catch(e){}
   requestAnimationFrame(()=>{const els=ids.map(id=>$(`#glist [data-guest="${CSS.escape(id)}"]`)).filter(Boolean);els.forEach(el=>el.classList.add('isnew'));if(els[0])els[0].scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>els.forEach(el=>el.classList.remove('isnew')),9000)})}
-// יומן קטן של ניסיון הבחירה האחרון מאנשי הקשר, כדי לדעת איפה זה נעצר
-let ctMode=0;
+// טלפון ראשי: נייד ישראלי מועדף (ואם יש סימון "מועדף" — הוא), אחרת נייד לפי סוג, אחרת הראשון
+function pickPhone(tels){const L=(tels||[]).map(x=>typeof x==='string'?{v:x,t:''}:x).map(x=>({v:String(x.v||'').replace(/^tel:/i,'').trim(),t:String(x.t||'').toLowerCase()})).filter(x=>/\d{3}/.test(x.v));
+  const il=x=>/^(?:\+?972|0)?5\d{8}$/.test(x.v.replace(/[^\d+]/g,'').replace(/^\+?9720/,'972')),pref=x=>/pref/.test(x.t);
+  const f=L.find(x=>il(x)&&pref(x))||L.find(il)||L.find(x=>/cell|mobile|iphone/.test(x.t))||L.find(pref)||L[0];return f?f.v:''}
+function qpDecode(s,cs){const b=[];for(let i=0;i<s.length;i++){const c=s[i];if(c==='='&&/^[0-9A-F]{2}$/i.test(s.substr(i+1,2))){b.push(parseInt(s.substr(i+1,2),16));i+=2}else{const e=new TextEncoder().encode(c);for(const x of e)b.push(x)}}
+  try{return new TextDecoder(cs||'utf-8').decode(new Uint8Array(b))}catch(e){return new TextDecoder().decode(new Uint8Array(b))}}
+function b64Decode(s,cs){try{const bin=atob(s.replace(/\s+/g,''));return new TextDecoder(cs||'utf-8').decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}catch(e){return s}}
+function parseVcf(raw){const lines=String(raw||'').replace(/^﻿/,'').replace(/\r\n?/g,'\n').split('\n'),un=[];
+  // איחוד שורות: המשך בסוף שורה "=" (קידוד QP של vCard 2.1, נפוץ בשמות בעברית) ושורות שמתחילות ברווח (vCard 3/4)
+  for(const ln of lines){const i=un.length-1,prev=i>=0?un[i]:null;
+    if(prev!==null&&/=$/.test(prev)&&/QUOTED-PRINTABLE/i.test(prev.slice(0,prev.indexOf(':')+1||prev.length))){un[i]=prev.slice(0,-1)+ln.replace(/^[ \t]/,'');continue}
+    if(prev!==null&&/^[ \t]/.test(ln)&&ln.trim()){un[i]=prev+ln.slice(1);continue}
+    un.push(ln)}
+  const out=[];let cur=null;
+  const unesc=v=>v.replace(/\\([,;:\\nN])/g,(m,c)=>c==='n'||c==='N'?' ':c);
+  for(const ln of un){
+    if(/^BEGIN:VCARD/i.test(ln)){cur={fn:'',n:'',org:'',tels:[]};continue}
+    if(/^END:VCARD/i.test(ln)){if(cur)out.push(cur);cur=null;continue}
+    if(!cur)continue;
+    const m=ln.match(/^(?:[\w-]+\.)?([A-Za-z-]+)((?:;[^:]*)?):(.*)$/);if(!m)continue;
+    const prop=m[1].toUpperCase(),params=m[2]||'',raw=m[3];if(!/^(FN|N|ORG|TEL)$/.test(prop))continue;
+    const cs=(params.match(/CHARSET=([^;:]+)/i)||[])[1];
+    const dec=v=>/QUOTED-PRINTABLE/i.test(params)?qpDecode(v,cs):/ENCODING=(B|BASE64)\b/i.test(params)?b64Decode(v,cs):v;
+    if(prop==='TEL'){const t=[...params.matchAll(/(?:TYPE=)?([A-Za-z-]+(?:,[A-Za-z-]+)*)/gi)].map(x=>x[1]).join(',');cur.tels.push({v:unesc(dec(raw)),t})}
+    else if(prop==='N'){const parts=dec(raw).split(/(?<!\\);/).map(x=>unesc(x).trim());const [fam='',giv='',add='',pre='',suf='']=parts;cur.n=[pre,giv,add,fam,suf].filter(Boolean).join(' ')}
+    else if(prop==='FN')cur.fn=unesc(dec(raw)).trim();
+    else if(prop==='ORG')cur.org=dec(raw).split(/(?<!\\);/).map(x=>unesc(x).trim()).filter(Boolean).join(' ')}
+  if(cur&&(cur.fn||cur.n||cur.tels.length))out.push(cur);// קובץ שנחתך בלי END
+  return out.map(c=>({name:(c.fn||c.n||c.org).replace(/\s+/g,' ').trim(),phone:pickPhone(c.tels)})).filter(c=>c.name||c.phone)}
+// טקסט ששותף (למשל "שיתוף כטקסט" מאנשי הקשר): שם בשורה אחת והטלפון בשורה שאחריה, או שניהם באותה שורה
+function parseSharedText(txt){const PH=/(\+?\d[\d\s\-().]{6,18}\d)/,list=[];let pend='';
+  for(let line of String(txt||'').split(/\n/)){line=line.replace(/https?:\/\/\S+/g,'').replace(/[\u200e\u200f\u202a-\u202e]/g,'').trim();if(!line)continue;
+    const m=line.match(PH),ph=m&&m[1].replace(/\D/g,'').length>=9?m[1].trim():'';
+    let nm=(ph?line.replace(m[1],''):line).replace(/^[\s:：\-–—,]+|[\s:：\-–—,]+$/g,'').trim();if(/^(?:נייד|טלפון|טל|בית|עבודה|ראשי|אחר|mobile|cell|phone|home|work|main|tel)\.?$/i.test(nm))nm='';
+    if(ph){const l=list[list.length-1];if(nm){if(pend)list.push({name:pend,phone:''});list.push({name:nm,phone:ph});pend=''}else if(pend){list.push({name:pend,phone:ph});pend=''}else if(l&&!l.phone)l.phone=ph;else if(!l||!l.name)list.push({name:'',phone:ph})}
+    else{if(pend)list.push({name:pend,phone:''});pend=nm}}
+  if(pend)list.push({name:pend,phone:''});return list.filter(c=>c.name||c.phone)}
+// יומן קטן של הניסיון האחרון, כדי לדעת איפה זה נעצר
 function ctLog(st){try{localStorage.setItem('seating.ctlog',JSON.stringify({st,t:Date.now(),v:APP_VERSION}))}catch(e){}}
 function ctCheck(){let l=null;try{l=JSON.parse(localStorage.getItem('seating.ctlog')||'null')}catch(e){}if(!l)return;
-  if(l.st==='picking'&&Date.now()-l.t<5*60e3){ctLog('reloaded');setTimeout(()=>{fillSelects();$('#dBulk').showModal();const m='האפליקציה נטענה מחדש בזמן שבחרת אנשי קשר, ולכן הבחירה לא חזרה אליה. אפשר לנסות שוב, או להשתמש ב„העלאת קובץ אנשי קשר” / שיתוף מאפליקציית אנשי הקשר.';$('#bCtHint').textContent=m;toast(m,8000)},900)}}
-function addContacts(list,src){
-  const side=$('#bSide').value,close=+$('#bClose').value,dg=$('#bGroup').value.trim(),have=new Set(S.guests.map(g=>normPhone(g.phone)).filter(Boolean)),add=[];let skip=0;
+  if(l.st==='picking'&&Date.now()-l.t<5*60e3){ctLog('reloaded');setTimeout(()=>ctShowHelp('האפליקציה נטענה מחדש בזמן שבחרת אנשי קשר, ולכן הבחירה לא חזרה. אפשר לנסות שוב, או להשתמש בדרך שכאן למטה.'),900)}}
+const CT_OK='contacts' in navigator&&!!navigator.contacts&&'select' in navigator.contacts,
+  CT_UA=(navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||'',
+  CT_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+  CT_AND=/Android/i.test(navigator.userAgent),
+  ctStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+// בחלק מהטלפונים (אנדרואיד 17 עם כרום) הבחירה חוזרת ריקה מיד, עוד לפני שבחרו. זוכרים את זה עד שכרום מתעדכן
+let ctBroken=(()=>{try{const b=JSON.parse(localStorage.getItem('seating.ctbroken')||'null');return !!b&&b.ua===CT_UA}catch(e){return false}})();
+let ctProps=['name','tel'];try{if(CT_OK&&navigator.contacts.getProperties)navigator.contacts.getProperties().then(p=>{const q=['name','tel'].filter(x=>(p||[]).includes(x));if(q.length)ctProps=q}).catch(()=>{})}catch(e){}
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;ctRender()});addEventListener('appinstalled',()=>{instEv=null;ctRender()});
+// אנשי קשר שהועלו מקובץ או שותפו, שמורים בטלפון בלבד כדי לבחור מהם שוב בלי להעלות מחדש
+function ctCache(){try{return (JSON.parse(localStorage.getItem('seating.ctcache')||'null')||{}).list||[]}catch(e){return []}}
+function ctRemember(list){const k=c=>normPhone(c.phone)||'n:'+String(c.name||'').trim(),m=new Map(ctCache().map(c=>[k(c),c]));for(const c of list)if(c.name||c.phone)m.set(k(c),{name:String(c.name||'').trim(),phone:String(c.phone||'').trim()});
+  const all=[...m.values()].slice(-5000);try{localStorage.setItem('seating.ctcache',JSON.stringify({t:Date.now(),list:all}))}catch(e){}ctRender();return all}
+function ctMsg(m){const el=$('#bCtHint');el.textContent=m||'';el.hidden=!m}
+function ctHelpHTML(){
+  if(CT_IOS)return `<ol><li>באפליקציית „אנשי קשר” לוחצים „רשימות” (למעלה).</li><li>לחיצה ארוכה על „כל אנשי הקשר” ← „ייצוא” ← „שמירה בקבצים”.</li><li>כאן לוחצים „העלאת קובץ אנשי קשר”, בוחרים את הקובץ ומסמנים את מי להוסיף.</li></ol><p class="hint">לאיש קשר אחד: נכנסים אליו ← „שיתוף איש קשר” ← „שמירה בקבצים”, ומעלים כאן. הקובץ נשאר שמור באפליקציה, ובפעם הבאה בוחרים ישר מהרשימה.</p>`;
+  const share=`<ol><li>פותחים את אפליקציית „אנשי קשר” של הטלפון.</li><li>לחיצה ארוכה על איש קשר, ומסמנים את כל מי שרוצים.</li><li>„שיתוף”. אם שואל, בוחרים „קובץ vCard”. ברשימת האפליקציות בוחרים „הושבה”.</li><li>האפליקציה נפתחת עם האנשים שבחרתם, ולוחצים „הוספה”.</li></ol><p class="hint">גם מוואטסאפ: כרטיס איש קשר בצ'אט ← שיתוף ← „הושבה”.</p>`;
+  const file=`<p class="hint">ואפשר גם לייצא את כל אנשי הקשר לקובץ פעם אחת (בסמסונג: אנשי קשר ← ניהול אנשי קשר ← ייבוא או ייצוא ← ייצוא. בגוגל: תיקון וניהול ← ייצוא לקובץ), להעלות אותו כאן ולסמן את מי להוסיף. הקובץ נשאר שמור באפליקציה, ובפעם הבאה בוחרים ישר מהרשימה.</p>`;
+  if(!CT_AND||ctStandalone())return share+file;
+  return `<p>כדי ש„הושבה” תופיע ברשימת השיתוף, מתקינים את האפליקציה במסך הבית${instEv?'':' (בכרום: תפריט ⋮ ← „הוספה למסך הבית” ← „התקנה”)'} ופותחים אותה משם.</p>${instEv?'<button type="button" class="pri" id="ctInst" style="width:100%">התקנת האפליקציה במסך הבית</button>':''}${share}${file}`}
+function ctRender(){if(!$('#ctHowBody'))return;$('#ctHowBody').innerHTML=ctHelpHTML();
+  const n=ctCache().length,pick=CT_OK;$('#bContacts').hidden=!pick;$('#bContact1').hidden=!pick;
+  $('#bContacts').textContent=ctBroken?'לנסות שוב לבחור מאנשי הקשר':'בחירה מאנשי הקשר';$('#bContacts').classList.toggle('pri',!ctBroken);
+  $('#bCtSaved').hidden=!n;$('#bCtSaved').textContent=`בחירה מאנשי הקשר השמורים (${n})`;$('#gCt').hidden=!(pick&&!ctBroken)&&!n;
+  let l=null;try{l=JSON.parse(localStorage.getItem('seating.ctlog')||'null')}catch(e){}$('#ctDbg').textContent=l?`בדיקה: ${l.st} · ${new Date(l.t).toLocaleString('he-IL')} · גרסה ${l.v}${CT_UA?' · כרום '+CT_UA:''}${ctStandalone()?' · מותקנת':''}`:''}
+document.addEventListener('click',async e=>{if(e.target.id==='ctInst'&&instEv){const ev=instEv;instEv=null;try{await ev.prompt()}catch(x){}ctRender()}});
+function ctShowHelp(m){if(!$('#dBulk').open){fillSelects();$('#bText').value='';$('#dBulk').showModal()}ctRender();ctMsg(m);$('#ctHow').open=true;setTimeout(()=>$('#ctBox').scrollIntoView({block:'start'}),50)}
+// פותחים את חלון אנשי הקשר. חייב להיקרא ישר מלחיצה
+async function pickContacts(multiple,quiet){
+  if(!CT_OK){if(!quiet)ctShowHelp('בטלפון הזה אין בחירה ישירה מאנשי הקשר. הדרך שעובדת כאן מוסברת למטה.');return null}
+  ctLog('picking');const t0=performance.now();let r;
+  try{r=await navigator.contacts.select(ctProps,{multiple})}catch(e){const n=e&&e.name;ctLog('err:'+n);
+    if(n==='InvalidStateError'){toast('חלון אנשי הקשר כבר פתוח');return null}
+    const m='הטלפון לא אפשר לפתוח את אנשי הקשר'+(e&&e.message?` (${e.message})`:'')+'. אפשר להוסיף בדרך שמוסברת כאן למטה.';quiet?toast(m,6000):ctShowHelp(m);return null}
+  const dt=Math.round(performance.now()-t0);ctLog(`back:${r?r.length:0} ${dt}ms ${multiple?'multi':'one'}`);
+  if(r&&r.length){if(ctBroken){ctBroken=false;try{localStorage.removeItem('seating.ctbroken')}catch(e){}ctRender()}
+    const list=r.map(c=>({name:String((c.name||[]).find(x=>x&&String(x).trim())||'').trim(),phone:pickPhone(c.tel||[])})).filter(c=>c.name||c.phone);
+    // שמירה מיידית, למקרה שהדף נטען מחדש בזמן החזרה מאנשי הקשר
+    try{localStorage.setItem('seating.share',JSON.stringify({t:Date.now(),picked:list}))}catch(e){}
+    return list}
+  if(dt<2000){ctBroken=true;try{localStorage.setItem('seating.ctbroken',JSON.stringify({ua:CT_UA,t:Date.now()}))}catch(e){}ctRender();
+    const m='בטלפון הזה כרום מחזיר את הבחירה מאנשי הקשר ריקה, מיד כשהחלון נפתח. זו תקלה ידועה של כרום בחלק מהטלפונים. אם חלון אנשי הקשר עדיין פתוח, סוגרים אותו. הדרך שעובדת: שיתוף מאנשי הקשר, ההסבר כאן למטה.';
+    quiet?toast('בטלפון הזה הבחירה מאנשי הקשר לא חוזרת לאפליקציה (תקלה של כרום). אפשר להוסיף דרך „הדבקה / ייבוא” ← שיתוף מאנשי הקשר.',8000):ctShowHelp(m)}
+  else{const m=multiple?'לא נבחרו אנשי קשר. בחלון אנשי הקשר מסמנים אנשים ולוחצים על „בחירה” או „סיום” למטה. ב„איש קשר אחד” מספיק לגעת בשם.':'לא נבחר איש קשר.';quiet?toast(m,5000):ctShowHelp(m)}
+  return null}
+function addContacts(list,src,o={}){
+  const side=o.side??$('#bSide').value,close=+(o.close??$('#bClose').value),dg=String(o.group??$('#bGroup').value).trim(),have=new Set(S.guests.map(g=>normPhone(g.phone)).filter(Boolean)),add=[];let skip=0;
   for(const c of list){const name=String(c.name||'').trim(),phone=fmtPhone(c.phone||''),np=normPhone(phone);if(!name&&!phone)continue;if(np&&have.has(np)){skip++;continue}if(np)have.add(np);
     const sg=splitGrp(name||phone);add.push({id:uid(),name:sg.name||name||phone,count:1,side,group:sg.grp||dg,close,phone,note:'',table:null})}
-  if(!add.length){const m=skip?`כל ${skip} אנשי הקשר שנבחרו כבר נמצאים ברשימה (לפי מספר הטלפון)`:'לא נמצאו אנשי קשר';$('#bCtHint').textContent=m;return toast(m,5000)}
+  if(!add.length){const m=skip?`כל ${skip} אנשי הקשר שנבחרו כבר נמצאים ברשימה (לפי מספר הטלפון)`:'לא נמצאו אנשי קשר';toast(m,5000);return 0}
   $('#dBulk').close();ui.q='';ui.side='all';ui.onlyFree=false;try{$('#q').value='';$('#onlyFree').checked=false}catch(e){}
-  commit(()=>S.guests.push(...add),`הוסיף/ה ${add.length} מוזמנים ${src}`);showNew(add.map(g=>g.id));toast(`נוספו ${add.length} מוזמנים לרשימה${skip?`, ${skip} כבר היו בה`:''}. הם מסומנים בצהוב.`,5000);
-}
-{const ok='contacts' in navigator&&navigator.contacts&&'select' in navigator.contacts;
-  $('#bContacts').hidden=!ok;$('#bCtHint').textContent=ok?'':'בטלפון הזה אי אפשר לבחור ישר מאנשי הקשר. אפשר לשתף אנשי קשר מוואטסאפ או מאנשי הקשר כקובץ (vcf) ולהעלות אותו כאן.';
-  $('#bContacts').addEventListener('click',async()=>{let r;const msg=m=>{if(!$('#dBulk').open){fillSelects();$('#dBulk').showModal()}$('#bCtHint').textContent=m;toast(m,6000)};
-    ctLog('picking');
-    // כמה שיטות: יש טלפונים שמחזירים רשימה ריקה בשיטה אחת ועובדים באחרת
-    const MODES=[[['name','tel'],{multiple:true}],[['tel','name'],{multiple:false}],[['tel'],{multiple:true}]],mi=ctMode%MODES.length;
-    try{r=await navigator.contacts.select(...MODES[mi]);ctLog('back:'+(r?r.length:'null')+' m'+(mi+1))}catch(e){ctLog('err:'+(e&&e.name)+':'+(e&&e.message));msg(e&&e.name==='AbortError'?'הבחירה בוטלה':'הטלפון לא אפשר לפתוח את אנשי הקשר: '+(e&&e.message||e));return}
-    if(!r||!r.length){ctMode++;const nx=ctMode%MODES.length;$('#bContacts').textContent=`ניסיון בשיטה ${nx+1}`;return msg(`הטלפון החזיר רשימה ריקה (שיטה ${mi+1}). זו תקלה של הטלפון או של כרום. לחצו שוב על הכפתור: הוא ינסה שיטה ${nx+1}${MODES[nx][1].multiple?'':' (איש קשר אחד בכל פעם)'}.`)}
-    // הטלפון הראשי בלבד: הראשון ברשימה של איש הקשר (ואם הוא לא נייד, הנייד הראשון)
-    const list=r.map(c=>{const tels=(c.tel||[]).map(x=>String(x).trim()).filter(Boolean),mob=t=>/^(\+?972|0)?5/.test(t.replace(/[^\d+]/g,''));return {name:String((c.name||[]).find(Boolean)||'').trim(),phone:tels.find(mob)||tels[0]||''}});
-    // שמירה מיידית, כדי שלא ילך לאיבוד גם אם הדף נטען מחדש בזמן החזרה מאנשי הקשר
-    try{localStorage.setItem('seating.share',JSON.stringify({t:Date.now(),picked:list}))}catch(e){}
-    if(!$('#dBulk').open){fillSelects();$('#dBulk').showModal()}
-    shared=list;$('#bShTxt').textContent=`נבחרו ${list.length} אנשי קשר: ${list.slice(0,4).map(c=>c.name||c.phone).join(', ')}${list.length>4?'…':''}`;$('#bShared').hidden=false;$('#bShAdd').textContent=`הוספת ${list.length} לרשימה`;$('#bCtHint').textContent='';$('#bShared').scrollIntoView({block:'center'})});
-}
-function parseVcf(raw){const t=String(raw).replace(/\r?\n[ \t]/g,'');
-  return t.split(/BEGIN:VCARD/i).slice(1).map(c=>{const fn=(c.match(/^FN[^:\n]*:(.*)$/im)||[])[1]||'',n=(c.match(/^N(?:;[^:\n]*)?:(.*)$/im)||[])[1]||'',tels=[...c.matchAll(/^(?:item\d+\.)?TEL[^:\n]*:(.*)$/gim)].map(m=>m[1].trim());
-    const dec=v=>{try{return /=[0-9A-F]{2}/i.test(v)?decodeURIComponent(v.replace(/=([0-9A-F]{2})/gi,'%$1')):v}catch(x){return v}};
-    return {name:dec(fn||n.split(';').filter(Boolean).reverse().join(' ')).trim(),phone:tels.find(x=>/^(\+?972|0)?5/.test(x.replace(/[^\d+]/g,'')))||tels[0]||''}}).filter(c=>c.name||c.phone)}
-$('#bVcf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;addContacts(parseVcf(await f.text()),'מקובץ אנשי קשר')});
+  commit(()=>S.guests.push(...add),`הוסיף/ה ${add.length} מוזמנים ${src}`);showNew(add.map(g=>g.id));toast(`נוספו ${add.length} מוזמנים לרשימה${skip?`, ${skip} כבר היו בה`:''}. הם מסומנים בצהוב.`,5000);return add.length}
+/* חלון בחירה: רשימת אנשי קשר עם חיפוש וסימון, ממנה מוסיפים */
+const ct={list:[],sel:new Set(),one:null,src:''};
+function openChooser(list,{checked=false,src='מאנשי הקשר',one=null,title}={}){
+  const seen=new Set();ct.list=list.map(c=>({name:String(c.name||'').trim(),phone:String(c.phone||'').trim()})).filter(c=>{const k=normPhone(c.phone)||'n:'+c.name;if(!(c.name||c.phone)||seen.has(k))return false;seen.add(k);return true});
+  if(!one)ct.list.sort((a,b)=>(a.name||'\uffff').localeCompare(b.name||'\uffff','he',{numeric:true}));
+  const have=new Set(S.guests.map(g=>normPhone(g.phone)).filter(Boolean));ct.list.forEach(c=>c.dup=!!(normPhone(c.phone)&&have.has(normPhone(c.phone))));
+  ct.sel=new Set(checked?ct.list.map((c,i)=>c.dup?-1:i).filter(i=>i>=0):[]);ct.one=one;ct.src=src;try{localStorage.removeItem('seating.share')}catch(e){}
+  ctMsg('');fillSelects();$('#ctSide').innerHTML=$('#bSide').innerHTML;$('#ctClose').innerHTML=$('#bClose').innerHTML;
+  if($('#dBulk').open){$('#ctSide').value=$('#bSide').value;$('#ctClose').value=$('#bClose').value;$('#ctGroup').value=$('#bGroup').value;$('#dBulk').close()}else{$('#ctClose').value='3';$('#ctGroup').value=''}
+  $('#ctTitle').textContent=title||(one?'בחירת איש קשר':'מי להוסיף?');$('#ctOpts').hidden=!!one;$('#ctAdd').hidden=!!one;$('#ctAll').hidden=!!one;$('#ctQ').value='';
+  ctList();$('#dCt').showModal();if(ct.list.length>12&&!matchMedia('(pointer:coarse)').matches)$('#ctQ').focus()}
+function ctList(){const q=$('#ctQ').value.trim().toLowerCase(),qd=q.replace(/\D/g,'');
+  const rows=ct.list.map((c,i)=>[c,i]).filter(([c])=>!q||c.name.toLowerCase().includes(q)||(qd.length>=2&&normPhone(c.phone).includes(qd)));ct.vis=rows.map(r=>r[1]);
+  $('#ctList').innerHTML=rows.slice(0,1500).map(([c,i])=>ct.one?`<button type="button" class="ctrow" data-ct="${i}"><b>${esc(c.name||c.phone)}</b><span>${esc(c.name?fmtPhone(c.phone):'')}</span></button>`
+    :`<label class="ctrow${c.dup?' dup':''}"><input type="checkbox" data-ct="${i}"${ct.sel.has(i)?' checked':''}${c.dup?' disabled':''}><b>${esc(c.name||c.phone)}</b><span>${c.dup?'כבר ברשימה':esc(c.name?fmtPhone(c.phone):'')}</span></label>`).join('')||'<p class="hint">לא נמצאו אנשי קשר</p>';
+  ctCount()}
+function ctCount(){const n=ct.sel.size;$('#ctCnt').textContent=`נבחרו ${n} מתוך ${ct.list.filter(c=>!c.dup).length}`;$('#ctAdd').textContent=n?`הוספת ${n} לרשימה`:'הוספה לרשימה';$('#ctAdd').disabled=!n;
+  const vis=(ct.vis||[]).filter(i=>!ct.list[i].dup);$('#ctAll').textContent=vis.length&&vis.every(i=>ct.sel.has(i))?'ביטול הסימון':'סימון הכל'}
+$('#ctQ').addEventListener('input',ctList);
+$('#ctList').addEventListener('change',e=>{const i=+e.target.dataset.ct;if(Number.isNaN(i))return;e.target.checked?ct.sel.add(i):ct.sel.delete(i);ctCount()});
+$('#ctList').addEventListener('click',e=>{const b=e.target.closest('button[data-ct]');if(!b||!ct.one)return;const c=ct.list[+b.dataset.ct],f=ct.one;$('#dCt').close();f(c)});
+$('#ctAll').addEventListener('click',()=>{const vis=(ct.vis||[]).filter(i=>!ct.list[i].dup),all=vis.length&&vis.every(i=>ct.sel.has(i));vis.forEach(i=>all?ct.sel.delete(i):ct.sel.add(i));ctList()});
+$('#fCt').addEventListener('submit',e=>{if(e.submitter?.value!=='ok'||ct.one)return;const l=[...ct.sel].sort((a,b)=>a-b).map(i=>ct.list[i]);if(!l.length){e.preventDefault();return}
+  try{localStorage.removeItem('seating.share')}catch(x){}addContacts(l,ct.src,{side:$('#ctSide').value,close:$('#ctClose').value,group:$('#ctGroup').value})});
+$('#ctForget').addEventListener('click',()=>{if(!confirm('למחוק מהטלפון את אנשי הקשר השמורים באפליקציה? המוזמנים ברשימה לא יימחקו.'))return;try{localStorage.removeItem('seating.ctcache')}catch(e){}$('#dCt').close();ctRender();toast('אנשי הקשר השמורים נמחקו מהטלפון')});
+// כפתורים
+async function ctPickMany(){const l=await pickContacts(true);if(l)openChooser(l,{checked:true})}
+$('#bContacts').addEventListener('click',ctPickMany);
+$('#bContact1').addEventListener('click',async()=>{const l=await pickContacts(false);if(l)openChooser(l,{checked:true})});
+$('#bCtQuick').addEventListener('click',()=>{if(CT_OK&&!ctBroken)return ctPickMany();const c=ctCache();if(c.length)return openChooser(c,{});ctShowHelp(CT_OK?'בטלפון הזה הבחירה הישירה מאנשי הקשר לא חוזרת לאפליקציה (תקלה של כרום). הדרך שעובדת מוסברת כאן למטה.':'')});
+$('#bCtSaved').addEventListener('click',()=>openChooser(ctCache(),{}));
+$('#bVcf').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;let l=[];
+  for(const f of fs){try{l.push(...parseVcf(await f.text()))}catch(x){}}
+  if(!l.length)return ctMsg('לא מצאתי אנשי קשר בקובץ. צריך קובץ vcf (כרטיס איש קשר).');ctRemember(l);openChooser(l,{checked:l.length<=20,src:'מקובץ אנשי קשר'})});
+// בטופס מוזמן: מילוי שם וטלפון מאיש קשר
+function fillGuestCt(c){if(!c)return;if(!$('#gName').value.trim()&&c.name){$('#gName').value=c.name;$('#gName').dispatchEvent(new Event('input',{bubbles:true}))}$('#gPhone').value=fmtPhone(c.phone||'');$('#gPhone').dispatchEvent(new Event('input',{bubbles:true}))}
+$('#gCt').addEventListener('click',async()=>{if(CT_OK&&!ctBroken){const l=await pickContacts(false,true);if(l&&l[0]){try{localStorage.removeItem('seating.share')}catch(e){}fillGuestCt(l[0])}if(l||!ctBroken)return}
+  const c=ctCache();if(c.length)return openChooser(c,{one:fillGuestCt});toast('אפשר להעלות פעם אחת קובץ אנשי קשר דרך „הדבקה / ייבוא”, ואז לבחור ממנו גם כאן.',6000)});
 /* ---------- קבלת אנשי קשר ששותפו לאפליקציה (מוואטסאפ / אנשי הקשר) ---------- */
-let shared=null;
 function takeShare(){let d=null;try{d=JSON.parse(localStorage.getItem('seating.share')||'null');localStorage.removeItem('seating.share')}catch(e){}
   if(/[?&]share=/.test(location.search))history.replaceState(null,'',location.pathname);
   if(!d||Date.now()-d.t>10*60e3)return;
   let list=[...(d.picked||[])];for(const f of d.files||[])if(/BEGIN:VCARD/i.test(f))list.push(...parseVcf(f));
   const txt=d.picked?'':[d.text||'',...(d.files||[]).filter(f=>!/BEGIN:VCARD/i.test(f))].join('\n');
-  if(/BEGIN:VCARD/i.test(txt))list.push(...parseVcf(txt));
-  else if(txt.trim()){// טקסט ששותף: שורה עם שם וטלפון, או רשימת שמות
-    for(const line of txt.split(/\n/)){const m=line.match(/(\+?972[\d\s-]{8,}|0?5\d[\d\s-]{7,})/);const ph=m?m[1]:'';const nm=line.replace(ph,'').replace(/[:\-–‎‏]+/g,' ').replace(/https?:\/\/\S+/g,'').trim();if(nm||ph)list.push({name:nm,phone:ph})}}
-  localStorage.removeItem('seating.share');if(!list.length)return toast('לא נמצאו אנשי קשר בשיתוף');
-  shared=list;fillSelects();$('#bText').value='';$('#bShTxt').textContent=`${d.picked?'נבחרו':'התקבלו'} ${list.length} אנשי קשר: ${list.slice(0,3).map(c=>c.name||c.phone).join(', ')}${list.length>3?'…':''}`;$('#bShared').hidden=false;$('#dBulk').showModal()}
-$('#bShAdd').addEventListener('click',()=>{if(!shared)return;const l=shared;try{addContacts(l,'מאנשי הקשר');shared=null;$('#bShared').hidden=true;localStorage.removeItem('seating.share')}catch(e){toast('ההוספה נכשלה: '+(e&&e.message||e),6000)}});
+  if(/BEGIN:VCARD/i.test(txt))list.push(...parseVcf(txt));else if(txt.trim())list.push(...parseSharedText(txt));
+  if(!list.length)return toast('לא נמצאו אנשי קשר בשיתוף',5000);
+  if(!d.picked)ctRemember(list);openChooser(list,{checked:true,src:d.picked?'מאנשי הקשר':'משיתוף אנשי קשר'})}
+ctRender();
 $('#bJoinWa').addEventListener('click',()=>{if(!cloudOn()||!S.event.pub)return toast('קישור ההרשמה פעיל רק באירוע שנשמר בענן');
   const ev=S.event,u=`${location.origin}/r/${ev.pub}`,txt=`${ev.name||'הוזמנתם לאירוע'}${ev.date?' · '+ev.date.split('-').reverse().join('.'):''}\nנשמח לראותכם! לאישור הגעה ממלאים שם וכמה מגיעים בקישור:\n${u}`;
   open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')});
