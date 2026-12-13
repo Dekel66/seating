@@ -280,6 +280,13 @@ body:not([data-view=gifts]) #giftsView{display:none}
 body:not([data-view=rsvp]) #rsvpView{display:none}
 .rgrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:start;margin-top:14px}.rgrid.one{grid-template-columns:minmax(0,1fr)}
 .plleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}.plleg span{display:inline-flex;align-items:center;gap:6px}.plleg i{width:14px;height:14px;border:2.5px solid;border-radius:50%;display:inline-block}
+.rset>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 4px!important;font-weight:400!important}.rset>summary::-webkit-details-marker{display:none}
+.rsico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--wine);color:#fff;font-size:22px;box-shadow:0 8px 18px -8px var(--wine)}
+.rstx{flex:1;display:grid;gap:2px}.rstx b{font:400 22px/1.1 var(--d);color:var(--ink)}.rstx small{font-size:13.5px;color:var(--mute)}
+.rschev{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--wine);font-size:18px;transition:transform .2s}.rset[open] .rschev{transform:rotate(180deg)}
+.rset:not([open]){border:2px solid var(--wine)!important;box-shadow:0 10px 26px -16px var(--wine)}
+.rstabs{display:flex;gap:6px;padding:4px;border-radius:14px;background:var(--soft);margin-bottom:12px}.rstabs button{flex:1;min-height:40px;border:0;border-radius:11px;background:transparent;font-weight:500;color:var(--mute)}.rstabs button[aria-pressed=true]{background:var(--card);color:var(--wine);box-shadow:0 2px 8px #0F3F6622}
+#rsBody>[data-pane]{display:none}#rsBody[data-tab=inv]>[data-pane=inv],#rsBody[data-tab=msg]>[data-pane=msg],#rsBody[data-tab=page]>[data-pane=page]{display:grid}
 .rset{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 16px}.rset>summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--wine)}.rset[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}.rset .rcol{padding-bottom:14px}
 .kindrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.kindrow>span{font-size:14px;color:var(--mute)}
 .vstep{display:flex;flex-direction:column;align-items:center;gap:2px}.vstep button{width:40px;min-height:32px;padding:0;border-radius:10px;font-size:18px;line-height:1}.vstep b{font:400 20px/1 var(--d);min-width:28px;text-align:center}.rcol{display:grid;gap:14px}
@@ -288,6 +295,15 @@ body:not([data-view=rsvp]) #rsvpView{display:none}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px}.leg span{display:inline-flex;gap:6px;align-items:center}.leg i{width:12px;height:12px;border-radius:50%;display:inline-block}
 i.yes{background:#1f9d55}i.maybe{background:#e0a21b}i.no{background:#C0392B}i.wait{background:light-dark(#C3D3DF,#4A4462)}
 #rvList{display:grid;gap:6px;margin-top:4px}
+.rv2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:10px 14px;margin:6px 0;border-radius:16px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--sc)}
+.rv2 .rvn{min-width:0}.rv2 .rvn b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis}.rv2 .rvn small{display:block;font-size:12.5px;color:var(--mute)}
+.rv2 .rva{display:flex;gap:6px;align-items:center}.rv2 .rva .wbtn,.rv2 .rva button{min-height:34px;padding:0 12px;font-size:13px}
+.rcs{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:5px}.rcs .rc{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 8px}.rcs .rcnum{flex:1.6 1 auto;justify-content:space-between;padding:0 3px}
+.rv2 .rva{grid-column:auto!important;justify-content:flex-end}.rv2 .rsent{font-size:12px;color:var(--mute);white-space:nowrap}
+.rc{min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:500;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.rc.k-yes[aria-pressed=true],.rc.k-yes.on{background:#1f9d55;border-color:#1f9d55;color:#fff}.rc.k-no[aria-pressed=true]{background:#C0392B;border-color:#C0392B;color:#fff}.rc.k-maybe[aria-pressed=true]{background:#e0a21b;border-color:#e0a21b;color:#2a1a00}.rc.k-wait[aria-pressed=true]{background:light-dark(#EEF2F5,#2E2A3D);border-color:light-dark(#C3D3DF,#4A4462);color:var(--ink)}
+.rcnum{padding:0 4px}.rcnum b{font:400 18px/1 var(--d);min-width:18px;text-align:center}.rcnum small{font-size:12px;opacity:.9}.rcnum button{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:0;background:#ffffff33;color:#fff;font-size:17px;line-height:1;display:grid;place-items:center}
+.rv2.st-wait,.rv2.st-none{--sc:light-dark(#C3D3DF,#4A4462)}.rv2.st-yes{--sc:#1f9d55}.rv2.st-no{--sc:#C0392B}.rv2.st-maybe{--sc:#e0a21b}
 .rvr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--sc)}
 .rvn b{display:block;font-weight:600}.rvn small{display:block;color:var(--mute);font-size:12.5px}.rvn .rnote{color:var(--ink);font-style:italic}
 .rvc{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rvc select{width:auto;padding:6px 8px;min-height:38px}.rvc .rn{width:64px;min-height:38px;text-align:center;font-weight:700}.rinv{font-size:12.5px;color:var(--mute);white-space:nowrap}
@@ -436,16 +452,17 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
   <p class="warn" id="rvLocal" hidden>אישורי הגעה בקישור עובדים כשהאפליקציה פתוחה בכתובת שלה ב-Cloudflare. כאן אפשר לסמן ידנית ולשלוח הזמנה בלי קישור.</p>
   <p class="warn" id="detWarn" hidden><span></span> <button id="bDet2">השלמת פרטים</button></p>
   <div class="rgrid one">
-    <details class="rset"><summary>ההזמנה, נוסח ההודעות ודף האישור של האורחים</summary>
-    <div class="rcol">
-      <div class="dcard"><h3>דף אישור ההגעה של האורחים</h3>
+    <details class="rset" id="rSet"><summary><span class="rsico" aria-hidden="true">✎</span><span class="rstx"><b>עריכת ההזמנה</b><small>ההזמנה, נוסח ההודעות בוואטסאפ ודף האישור של האורחים</small></span><span class="rschev" aria-hidden="true">▾</span></summary>
+    <div class="rstabs" role="tablist"><button type="button" data-rstab="inv" aria-pressed="true">ההזמנה</button><button type="button" data-rstab="msg" aria-pressed="false">נוסח ההודעות</button><button type="button" data-rstab="page" aria-pressed="false">דף האישור</button></div>
+    <div class="rcol" id="rsBody" data-tab="inv">
+      <div class="dcard" data-pane="page"><h3>דף אישור ההגעה של האורחים</h3>
         <p class="hint" style="margin-top:0">האורח רואה תמונה, שם האירוע, תאריך, שעה, מקום עם ניווט בוויז, וכמה מגיעים כולל בקשות מנה (צמחוני, טבעוני, גלאט…).</p>
         <div id="covBox"></div>
         <div class="row" style="margin-top:8px"><button id="bGenLink">העתקת קישור כללי לאישור הגעה</button><a id="aPrev" target="_blank" rel="noopener">איך האורח רואה את הדף</a></div>
         <p class="hint">הקישור הכללי מתאים לקבוצות וואטסאפ: האורח כותב שם וטלפון, ואם הוא כבר ברשימה התשובה נרשמת אצלו. מי שלא ברשימה נוסף לבד לקבוצה „נרשמו דרך הקישור”.</p>
         <p class="hint" id="mealSum"></p></div>
-      <div class="dcard"><h3>ההזמנה</h3><div id="waFile"></div><button id="bDet">פרטי האירוע (שמות, תאריך, שעה, מקום)</button></div>
-      <div class="dcard"><h3>הודעות בוואטסאפ</h3>
+      <div class="dcard" data-pane="inv"><h3>ההזמנה</h3><div id="waFile"></div><button id="bDet">פרטי האירוע (שמות, תאריך, שעה, מקום)</button></div>
+      <div class="dcard" data-pane="msg"><h3>הודעות בוואטסאפ</h3>
         <div id="msgDev" class="devonly">
           <label>איפה לשנות את הנוסח<select id="msgScope"><option value="event">רק באירוע הזה (בקשה של הלקוח)</option><option value="type">לכל הלקוחות, באירועים מהסוג הזה</option><option value="all">לכל הלקוחות, בכל סוגי האירועים</option></select></label>
           <label>הנוסח<textarea id="msgText" rows="8"></textarea></label>
@@ -828,7 +845,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='7.0';
+const KEY='seating.v1',APP_VERSION='7.1';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1782,6 +1799,8 @@ $('#dDevMenu').addEventListener('click',e=>{const a=e.target.closest('[data-as]'
 $('#devPill').addEventListener('click',()=>{if(!C.dev)return;renderTop();$('#dvExamples').innerHTML=['wedding','barmitzvah','batmitzvah','brit','henna','birthday'].filter(k=>TYPES[k]).map(k=>`<button class="vopt" data-bigdemo="${k}"><b>${TYPES[k].label}</b><span>לקוח מדומה עם מאות מוזמנים</span></button>`).join('');$('#dDevMenu').showModal()});
 $('#dvClose').addEventListener('click',()=>$('#dDevMenu').close());
 $('#bSetDev').addEventListener('click',()=>openSet());
+// כלי מפתח עובדים מכל תצוגה: לחיצה על כלי מתוך תצוגת לקוח מחזירה קודם לתצוגת מפתח
+$('#dDevMenu').addEventListener('click',e=>{const b=e.target.closest('.vopt');if(!b||b.closest('[data-as]')||b.matches('[data-as]')||!C.dev||C.as!=='client'||b.id==='bMgrView')return;C.as='dev';ls('seating.as','dev');render()},true);
 $('#dvExamples').addEventListener('click',e=>{const b=e.target.closest('[data-bigdemo]');if(!b||!devUI())return;const st=demoBig(b.dataset.bigdemo);if(C.mode==='cloud')st.event.name='דוגמה: '+st.event.name;$('#dDevMenu').close();applyNew(st,`טען/ה דוגמה: ${st.event.name}`,C.mode==='cloud'?'demo':'replace')});
 function setAs(a){C.as=a;ls('seating.as',a);if(a==='client'&&document.body.dataset.view==='dev'){setView('plan');setTab(matchMedia('(max-width:900px)').matches?'guests':'hall')}render()}
 $('#bDevPanel').addEventListener('click',()=>{if(document.body.dataset.view==='dev'){setTab(matchMedia('(max-width:900px)').matches?'guests':'hall')}else setView('dev');renderTop()});
@@ -2221,16 +2240,20 @@ function renderRsvp(){
   $('#rvNext').textContent=`${kl} לבא בתור (${nx})`;$('#rvNext').disabled=!nx;$('#rvAll').textContent=`שליחת ${kl} עכשיו לכולם (${nx})`;$('#rvAll').disabled=!nx;
   $('#rvList').innerHTML=list.map(g=>{const s=rst(g),r=g.rsvp||{},sentK=g[KF[rv.kind]];
     const act=!hasPhone(g)?'<span class="hint">אין טלפון</span>':eligible(rv.kind,g)?`<a class="wbtn${rv.kind==='rem'?' rem':''}" target="_blank" rel="noopener" href="${esc(waTo(g,msgOf(rv.kind,g)))}" data-wa="${rv.kind}" data-id="${g.id}">${kl}</a>`:sentK?(devUI()?`<a class="wbtn${rv.kind==='rem'?' rem':''}" target="_blank" rel="noopener" href="${esc(waTo(g,msgOf(rv.kind,g)))}" data-wa="${rv.kind}" data-id="${g.id}">${kl} שוב</a>`:`<span class="rsent">${kl} נשלח/ה</span>`):'';
-    return `<div class="rvr s-${g.side} st-${s}"><div class="rvn"><b>${esc(g.name)}${g.arr?` <span class="rb in">נכח ${g.arr.n}</span>`:''}</b><small>${esc([g.group,r.s==='yes'?mealsTxt(r.meals):''].filter(Boolean).join(' · '))}</small>${r.note?`<small class="rnote">${esc(r.note)}</small>`:''}</div>
-    <div class="rvc"><div class="rseg" role="group" aria-label="סטטוס הגעה">${[['','לא ענה'],['yes','מגיע'],['maybe','אולי'],['no','לא מגיע']].map(([k,l])=>`<button type="button" data-rs2="${g.id}" data-v="${k}" class="k-${k||'wait'}" aria-pressed="${(r.s||'')===k}">${l}</button>`).join('')}</div>${r.s==='yes'?`<div class="vstep" aria-label="כמה מגיעים"><button type="button" data-rstep="${g.id}" data-d="1" aria-label="עוד אחד">+</button><b>${eff(g)}</b><button type="button" data-rstep="${g.id}" data-d="-1" aria-label="אחד פחות">−</button></div>`:''}</div>
-    <div class="rva">${act}${canFiles&&hasPhone(g)&&rv.kind==='inv'?`<button data-share="${g.id}">עם הקובץ</button>`:''}</div></div>`}).join('')||'<div class="empty">אין מוזמנים בסינון הזה.</div>';
+    const cur=r.s||'',chip=(k,l)=>`<button type="button" class="rc k-${k||'wait'}" data-rs2="${g.id}" data-v="${k}" aria-pressed="${cur===k}">${l}</button>`;
+    const yes=cur==='yes'?`<span class="rc k-yes on rcnum" role="group" aria-label="כמה מגיעים"><button type="button" data-rstep="${g.id}" data-d="-1" aria-label="אחד פחות">−</button><b>${eff(g)}</b><small>מגיעים</small><button type="button" data-rstep="${g.id}" data-d="1" aria-label="עוד אחד">+</button></span>`:chip('yes','מגיע');
+    return `<div class="rv2 s-${g.side} st-${s}"><div class="rvn"><b>${esc(g.name)}${g.arr?` <span class="rb in">נכח ${g.arr.n}</span>`:''}</b><small>${esc([g.group,r.s==='yes'?mealsTxt(r.meals):''].filter(Boolean).join(' · '))}</small>${r.note?`<small class="rnote">${esc(r.note)}</small>`:''}</div>
+    <div class="rva">${act}${canFiles&&hasPhone(g)&&rv.kind==='inv'?`<button data-share="${g.id}">עם הקובץ</button>`:''}</div>
+    <div class="rcs" role="group" aria-label="סטטוס הגעה">${chip('no','לא מגיע')}${yes}${chip('','לא ענה')}${chip('maybe','אולי')}</div></div>`}).join('')||'<div class="empty">אין מוזמנים בסינון הזה.</div>';
   renderInvBox();renderCover();
 }
 const KLOG={inv:'הזמנה',rem:'תזכורת',day:'הודעת יום לפני',thx:'הודעת תודה'};
 function markSent(id,kind){const g=gById(id);if(!g)return;commit(()=>{g[KF[kind]]=g[KF[kind]]&&!devUI()?g[KF[kind]]:Date.now()},`שלח/ה ${KLOG[kind]} ל${g.name}`,{layout:false})}
 function setRsvp(id,o){const g=gById(id);if(!g)return;commit(()=>{if(o.s==='')delete g.rsvp;else g.rsvp={...(g.rsvp||{}),...o,t:Date.now(),via:'manual',n:o.n??(g.rsvp?.n||+g.count||1)}},o.s===''?`איפס/ה את אישור ההגעה של ${g.name}`:o.s?`סימן/ה ש${g.name} ${RSL[o.s]}`:`עדכן/ה ש${g.name} מגיעים ${o.n}`,{keep:g.table?[g.table]:[]})}
 async function shareFile(id){const g=gById(id),f=await inviteFile();if(!g||!f)return;try{await navigator.share({files:[f],text:msgFor(g)});markSent(id,'inv')}catch(e){}}
-$('#rsvpView').addEventListener('click',e=>{
+function rsTab(t){$('#rsBody').dataset.tab=t;$$('[data-rstab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rstab===t))}
+$('#rSet').addEventListener('toggle',e=>{if(e.target.open)rsTab('inv')});
+$('#rsvpView').addEventListener('click',e=>{const tb=e.target.closest('[data-rstab]');if(tb){rsTab(tb.dataset.rstab);return}
   const a=e.target.closest('[data-wa]');if(a){const id=a.dataset.id,k=a.dataset.wa;setTimeout(()=>markSent(id,k),400);return}
   const s=e.target.closest('[data-share]');if(s)return shareFile(s.dataset.share);
   const st=e.target.closest('[data-rst]');if(st){rv.st=st.dataset.rst;renderRsvp();return}
