@@ -783,7 +783,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='6.10';
+const KEY='seating.v1',APP_VERSION='6.11';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1259,7 +1259,7 @@ $('#fDecor').addEventListener('submit',e=>{if(e.submitter?.value!=='ok')return;c
 $('#dDel').addEventListener('click',()=>{const id=dId;$('#dDecor').close();commit(()=>{S.decor=S.decor.filter(d=>d.id!==id)},'הסיר/ה אזור מהאולם')});
 
 /* ---------- הדבקה וייבוא ---------- */
-$('#bBulk').addEventListener('click',()=>{fillSelects();shared=null;$('#bShared').hidden=true;try{const l=JSON.parse(localStorage.getItem('seating.ctlog')||'null');$('#bCtDbg').textContent=l?`ניסיון אחרון (${new Date(l.t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}, גרסה ${l.v}): ${({picking:'נפתחו אנשי הקשר ולא חזרה תשובה',reloaded:'האפליקציה נטענה מחדש באמצע'})[l.st]||(/^back:/.test(l.st)?'חזרו '+l.st.slice(5)+' אנשי קשר':l.st)}`:''}catch(e){}$('#bText').value='';$('#bFile').value='';$('#dBulk').showModal()});
+$('#bBulk').addEventListener('click',()=>{fillSelects();shared=null;$('#bShared').hidden=true;try{const l=JSON.parse(localStorage.getItem('seating.ctlog')||'null');$('#bCtDbg').textContent=l?`ניסיון אחרון (${new Date(l.t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}, גרסה ${l.v}): ${({picking:'נפתחו אנשי הקשר ולא חזרה תשובה',reloaded:'האפליקציה נטענה מחדש באמצע'})[l.st]||(/^back:/.test(l.st)?'חזרו '+l.st.slice(5).replace(' m',' אנשי קשר, שיטה '):l.st)}`:''}catch(e){}$('#bText').value='';$('#bFile').value='';$('#dBulk').showModal()});
 $('#fBulk').addEventListener('submit',e=>{
   if(e.submitter?.value!=='ok')return;
   const side=$('#bSide').value,close=+$('#bClose').value,dg=$('#bGroup').value.trim(),add=[];let curG='';
@@ -1279,6 +1279,7 @@ $('#fBulk').addEventListener('submit',e=>{
 function showNew(ids){try{if(matchMedia('(max-width:900px)').matches)setTab('guests')}catch(e){}
   requestAnimationFrame(()=>{const els=ids.map(id=>$(`#glist [data-guest="${CSS.escape(id)}"]`)).filter(Boolean);els.forEach(el=>el.classList.add('isnew'));if(els[0])els[0].scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>els.forEach(el=>el.classList.remove('isnew')),9000)})}
 // יומן קטן של ניסיון הבחירה האחרון מאנשי הקשר, כדי לדעת איפה זה נעצר
+let ctMode=0;
 function ctLog(st){try{localStorage.setItem('seating.ctlog',JSON.stringify({st,t:Date.now(),v:APP_VERSION}))}catch(e){}}
 function ctCheck(){let l=null;try{l=JSON.parse(localStorage.getItem('seating.ctlog')||'null')}catch(e){}if(!l)return;
   if(l.st==='picking'&&Date.now()-l.t<5*60e3){ctLog('reloaded');setTimeout(()=>{fillSelects();$('#dBulk').showModal();const m='האפליקציה נטענה מחדש בזמן שבחרת אנשי קשר, ולכן הבחירה לא חזרה אליה. אפשר לנסות שוב, או להשתמש ב„העלאת קובץ אנשי קשר” / שיתוף מאפליקציית אנשי הקשר.';$('#bCtHint').textContent=m;toast(m,8000)},900)}}
@@ -1294,8 +1295,10 @@ function addContacts(list,src){
   $('#bContacts').hidden=!ok;$('#bCtHint').textContent=ok?'':'בטלפון הזה אי אפשר לבחור ישר מאנשי הקשר. אפשר לשתף אנשי קשר מוואטסאפ או מאנשי הקשר כקובץ (vcf) ולהעלות אותו כאן.';
   $('#bContacts').addEventListener('click',async()=>{let r;const msg=m=>{if(!$('#dBulk').open){fillSelects();$('#dBulk').showModal()}$('#bCtHint').textContent=m;toast(m,6000)};
     ctLog('picking');
-    try{r=await navigator.contacts.select(['name','tel'],{multiple:true});ctLog('back:'+(r?r.length:'null'))}catch(e){ctLog('err:'+(e&&e.name)+':'+(e&&e.message));msg(e&&e.name==='AbortError'?'הבחירה בוטלה':'הטלפון לא אפשר לפתוח את אנשי הקשר: '+(e&&e.message||e));return}
-    if(!r||!r.length)return msg('לא סומן אף איש קשר. במסך אנשי הקשר לוחצים על כל אדם עד שמופיע ✓ בעיגול שלו, ורק אחר כך „בוצע”.');
+    // כמה שיטות: יש טלפונים שמחזירים רשימה ריקה בשיטה אחת ועובדים באחרת
+    const MODES=[[['name','tel'],{multiple:true}],[['tel','name'],{multiple:false}],[['tel'],{multiple:true}]],mi=ctMode%MODES.length;
+    try{r=await navigator.contacts.select(...MODES[mi]);ctLog('back:'+(r?r.length:'null')+' m'+(mi+1))}catch(e){ctLog('err:'+(e&&e.name)+':'+(e&&e.message));msg(e&&e.name==='AbortError'?'הבחירה בוטלה':'הטלפון לא אפשר לפתוח את אנשי הקשר: '+(e&&e.message||e));return}
+    if(!r||!r.length){ctMode++;const nx=ctMode%MODES.length;$('#bContacts').textContent=`ניסיון בשיטה ${nx+1}`;return msg(`הטלפון החזיר רשימה ריקה (שיטה ${mi+1}). זו תקלה של הטלפון או של כרום. לחצו שוב על הכפתור: הוא ינסה שיטה ${nx+1}${MODES[nx][1].multiple?'':' (איש קשר אחד בכל פעם)'}.`)}
     // הטלפון הראשי בלבד: הראשון ברשימה של איש הקשר (ואם הוא לא נייד, הנייד הראשון)
     const list=r.map(c=>{const tels=(c.tel||[]).map(x=>String(x).trim()).filter(Boolean),mob=t=>/^(\+?972|0)?5/.test(t.replace(/[^\d+]/g,''));return {name:String((c.name||[]).find(Boolean)||'').trim(),phone:tels.find(mob)||tels[0]||''}});
     // שמירה מיידית, כדי שלא ילך לאיבוד גם אם הדף נטען מחדש בזמן החזרה מאנשי הקשר
