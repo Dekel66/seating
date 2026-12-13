@@ -280,6 +280,13 @@ body:not([data-view=gifts]) #giftsView{display:none}
 body:not([data-view=rsvp]) #rsvpView{display:none}
 .rgrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:start;margin-top:14px}.rgrid.one{grid-template-columns:minmax(0,1fr)}
 .plleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}.plleg span{display:inline-flex;align-items:center;gap:6px}.plleg i{width:14px;height:14px;border:2.5px solid;border-radius:50%;display:inline-block}
+.rset #invPage{display:none}.rset[open] #invPage{display:block;position:fixed;inset:0;z-index:75;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;animation:ipIn .22s ease-out}
+@keyframes ipIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+html:has(#rSet[open]),html:has(#rSet[open]) body{overflow:hidden}
+.iphead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--paper);border-bottom:1px solid var(--line)}
+.iphead h2{flex:1;margin:0;font:400 28px/1.1 var(--d);text-align:center}.ipsp{width:44px}
+.ipback{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:22px;display:grid;place-items:center;background:var(--card)}
+.ipbody{max-width:760px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
 .rset>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 4px!important;font-weight:400!important}.rset>summary::-webkit-details-marker{display:none}
 .rsico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--wine);color:#fff;font-size:22px;box-shadow:0 8px 18px -8px var(--wine)}
 .rstx{flex:1;display:grid;gap:2px}.rstx b{font:400 22px/1.1 var(--d);color:var(--ink)}.rstx small{font-size:13.5px;color:var(--mute)}
@@ -458,6 +465,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
   <p class="warn" id="detWarn" hidden><span></span> <button id="bDet2">השלמת פרטים</button></p>
   <div class="rgrid one">
     <details class="rset" id="rSet"><summary><span class="rsico" aria-hidden="true">✎</span><span class="rstx"><b>עריכת ההזמנה</b><small>ההזמנה, נוסח ההודעות בוואטסאפ ודף האישור של האורחים</small></span><span class="rschev" aria-hidden="true">▾</span></summary>
+    <div id="invPage" role="dialog" aria-modal="true" aria-labelledby="invPT"><div class="iphead"><button type="button" class="ipback" id="ipBack" aria-label="חזרה">→</button><h2 id="invPT">עריכת ההזמנה</h2><span class="ipsp"></span></div><div class="ipbody">
     <div class="rstabs" role="tablist"><button type="button" data-rstab="inv" aria-pressed="true">ההזמנה</button><button type="button" data-rstab="msg" aria-pressed="false">נוסח ההודעות</button><button type="button" data-rstab="page" aria-pressed="false">דף האישור</button></div>
     <div class="rcol" id="rsBody" data-tab="inv">
       <div class="dcard" data-pane="page"><h3>דף אישור ההגעה של האורחים</h3>
@@ -480,6 +488,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
         <p class="hint">כך ההודעה תיראה (לדוגמה):</p><pre class="mprev" id="msgPrev"></pre></div>
     
     </div>
+    </div></div>
   </details>
     <div class="rcol">
       <div class="row" style="margin:0 0 10px"><button id="bXlRsvp">ייצוא אישורי הגעה לאקסל</button></div>
@@ -857,7 +866,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='7.4';
+const KEY='seating.v1',APP_VERSION='7.5';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -2358,11 +2367,14 @@ const KLOG={inv:'הזמנה',rem:'תזכורת',day:'הודעת יום לפני'
 function markSent(id,kind){const g=gById(id);if(!g)return;commit(()=>{g[KF[kind]]=g[KF[kind]]&&!devUI()?g[KF[kind]]:Date.now()},`שלח/ה ${KLOG[kind]} ל${g.name}`,{layout:false})}
 function setRsvp(id,o){const g=gById(id);if(!g)return;commit(()=>{if(o.s==='')delete g.rsvp;else g.rsvp={...(g.rsvp||{}),...o,t:Date.now(),via:'manual',n:o.n??(g.rsvp?.n||+g.count||1)}},o.s===''?`איפס/ה את אישור ההגעה של ${g.name}`:o.s?`סימן/ה ש${g.name} ${RSL[o.s]}`:`עדכן/ה ש${g.name} מגיעים ${o.n}`,{keep:g.table?[g.table]:[]})}
 async function shareFile(id){const g=gById(id),f=await inviteFile();if(!g||!f)return;try{await navigator.share({files:[f],text:msgFor(g)});markSent(id,'inv')}catch(e){}}
-function openInvEdit(){if(document.body.dataset.view!=='rsvp')setTab('rsvp');const d=$('#rSet');if(!d.open)d.open=true;rsTab('inv');invScroll()}
-// גלילה לאזור עריכת ההזמנה. פעמיים, כי תמונות ותוכן שנפתח משנים את הגובה תוך כדי
-function invScroll(){const go=()=>{const d=$('#rSet');if(!d||!d.isConnected)return;const y=d.getBoundingClientRect().top+scrollY-10;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})};setTimeout(go,120);setTimeout(go,520);setTimeout(go,1100)}
+// עריכת ההזמנה נפתחת כדף מלא משלו. כפתור החזרה (גם של הטלפון) סוגר אותו
+function openInvEdit(){if(document.body.dataset.view!=='rsvp')setTab('rsvp');const d=$('#rSet');if(!d.open)d.open=true;rsTab('inv')}
+function closeInvEdit(){const d=$('#rSet');if(d.open)d.open=false}
+$('#ipBack').addEventListener('click',()=>{if(history.state&&history.state.inv)history.back();else closeInvEdit()});
+addEventListener('popstate',()=>{if($('#rSet').open)closeInvEdit()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#rSet').open&&!document.querySelector('dialog[open]')){e.preventDefault();$('#ipBack').click()}});
 function rsTab(t){$('#rsBody').dataset.tab=t;$$('[data-rstab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rstab===t))}
-$('#rSet').addEventListener('toggle',e=>{if(e.target.open){rsTab('inv');invScroll()}});
+$('#rSet').addEventListener('toggle',e=>{if(e.target.open){rsTab('inv');$('#invPage').scrollTop=0;if(!(history.state&&history.state.inv))history.pushState({inv:1},'')}else if(history.state&&history.state.inv)history.back()});
 $('#rsvpView').addEventListener('click',e=>{const tb=e.target.closest('[data-rstab]');if(tb){rsTab(tb.dataset.rstab);return}
   const a=e.target.closest('[data-wa]');if(a){const id=a.dataset.id,k=a.dataset.wa;if(k==='inv'&&Date.now()-sendOkAt>=20*6e4){e.preventDefault();confirmSend(k,1).then(ok=>{if(ok){window.open(a.href,'_blank','noopener');setTimeout(()=>markSent(id,k),400)}});return}setTimeout(()=>markSent(id,k),400);return}
   const s=e.target.closest('[data-share]');if(s)return shareFile(s.dataset.share);
