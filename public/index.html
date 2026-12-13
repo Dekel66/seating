@@ -866,12 +866,12 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='7.9';
+const KEY='seating.v1',APP_VERSION='7.10';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 // שם קריא למי שעשה שינוי: המפתח, לקוח לפי השם או הטלפון, או מייל בלי הסיומת
-const short=e=>{e=String(e||'');if(e==='dev:owner')return C.dev&&C.as!=='client'?'המפתח':'צוות האפליקציה';if(/^device:/.test(e))return 'מכשיר';if(/^ph:/.test(e)){if(C.client&&e==='ph:'+C.client.phone)return C.client.name||'את/ה';const c=window.__CL?CL.clients.find(x=>'ph:'+x.phone===e):null;const p=e.slice(3);return c?.name||(p.length===10?p.slice(0,3)+'-'+p.slice(3):p)}return e.split('@')[0]};
+const short=e=>{e=String(e||'');if(e==='dev:owner')return C.dev?'המפתח':'צוות האפליקציה';if(/^device:/.test(e))return 'מכשיר';if(/^ph:/.test(e)){if(C.client&&e==='ph:'+C.client.phone)return C.client.name||'את/ה';const c=window.__CL?CL.clients.find(x=>'ph:'+x.phone===e):null;const p=e.slice(3);return c?.name||(p.length===10?p.slice(0,3)+'-'+p.slice(3):p)}return e.split('@')[0]};
 const hue=e=>[...String(e)].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
 function ago(t){if(!t)return '';const s=(Date.now()-t)/1000;if(s<45)return 'עכשיו';if(s<3600){const m=Math.round(s/60);return m<=1?'לפני דקה':m===2?'לפני שתי דקות':`לפני ${m} דקות`}if(s<86400){const h=Math.round(s/3600);return h===1?'לפני שעה':h===2?'לפני שעתיים':`לפני ${h} שעות`}return new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' '+new Date(t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}
 
@@ -1789,7 +1789,7 @@ async function initCloud(){
 /* ---------- דיאלוג שיתוף ---------- */
 function renderShare(){
   const m=C.meta;if(!m)return;const me=C.email,owner=m.owner;
-  const row=(e,role)=>`<div class="mem"><span class="av" style="--h:${hue(e)}">${esc(short(e)[0]||'?').toUpperCase()}</span><span>${esc(e)}${e===me?' (את/ה)':''}<br><small>${role}</small></span>${(e!==owner&&(m.role==='owner'||m.role==='dev'||e===me))?`<button data-rm="${esc(e)}">${e===me?'יציאה':'הסרה'}</button>`:''}</div>`;
+  const row=(e,role)=>`<div class="mem"><span class="av" style="--h:${hue(e)}">${esc(short(e)[0]||'?').toUpperCase()}</span><span>${esc(/^(dev:|ph:|device:)/.test(e)?short(e):e)}${e===me&&e!=='dev:owner'?' (את/ה)':''}<br><small>${role}</small></span>${(e!==owner&&(m.role==='owner'||m.role==='dev'||e===me))?`<button data-rm="${esc(e)}">${e===me?'יציאה':'הסרה'}</button>`:''}</div>`;
   $('#shList').innerHTML=row(owner,'בעלים')+m.members.map(e=>row(e,'מנהל/ת שותף/ה')).join('');
 }
 $('#bShare').addEventListener('click',async()=>{if(!cloudOn())return toast('שיתוף ומנהל אירוע עובדים בכתובת של האפליקציה ב-Cloudflare');
@@ -1821,7 +1821,7 @@ $('#evNew').addEventListener('click',()=>{$('#dEvents').close();openWizard('new'
 $('#evClose').addEventListener('click',()=>$('#dEvents').close());
 
 /* ---------- יומן "מי שינה מה" ---------- */
-const feedItem=x=>`<li><span class="av" style="--h:${hue(x.by)}">${esc((short(x.by)[0]||'·').toUpperCase())}</span><div><b>${esc(x.by===C.email?'את/ה':short(x.by))}</b> ${esc(x.msg)}${x.name?` <small>באירוע ${esc(x.name)}</small>`:''}<small>${esc(ago(x.t))}</small></div></li>`;
+const feedItem=x=>`<li><span class="av" style="--h:${hue(x.by)}">${esc((short(x.by)[0]||'·').toUpperCase())}</span><div><b>${esc(x.by===C.email&&x.by!=='dev:owner'?'את/ה':short(x.by))}</b> ${esc(x.msg)}${x.name?` <small>באירוע ${esc(x.name)}</small>`:''}<small>${esc(ago(x.t))}</small></div></li>`;
 // עדכונים: נבנים מהנתונים עצמם (אישורי הגעה, הודעות שלא יגיעו, הגעה בפועל), כך שתמיד מעודכנים
 function updates(){const U=[];for(const g of S.guests){const r=g.rsvp;
     if(r&&r.t)U.push({t:r.t,name:g.name,k:r.s,msg:r.s==='yes'?`אישר/ה הגעה (${r.n||eff(g)})`:r.s==='no'?'הודיע/ה שלא יגיע/ו':'עוד לא בטוח/ה',via:r.via});
@@ -1850,9 +1850,9 @@ async function renderDev(){
   if(!dvData||Date.now()-dvAt>15000){try{dvData=await api('/admin/overview');dvAt=Date.now()}catch(e){$('#dvEvents').innerHTML='<p class="devnote">לא הצלחתי לטעון את הנתונים מהשרת.</p>';return}}
   const d=dvData;
   $('#dvEvents').innerHTML=`<p class="devnote">${d.events.length} אירועים, ${d.users} משתמשים</p><table class="t"><thead><tr><th>אירוע</th><th>בעלים</th><th>שותפים</th><th>נפשות</th><th>שולחנות</th><th>עדכון אחרון</th><th>גודל</th><th></th></tr></thead><tbody>${
-    d.events.map(e=>`<tr><td>${esc(e.name||'ללא שם')}</td><td>${esc(e.owner)}</td><td>${esc(e.members.join(', ')||'—')}</td><td class="n">${e.people}</td><td class="n">${e.tables}</td><td>${esc(ago(e.updated))} <small>${esc(short(e.updatedBy))}</small></td><td class="n">${(e.bytes/1024).toFixed(1)} KB</td><td>${e.id===C.id?'פתוח':`<button data-dvopen="${esc(e.id)}">פתיחה</button>`} <button data-dvmgr="${esc(e.id)}" data-nm="${esc(e.name||'')}">קישור מנהל אירוע</button></td></tr>`).join('')}</tbody></table>`;
+    d.events.map(e=>`<tr><td>${esc(e.name||'ללא שם')}</td><td>${esc(short(e.owner))}</td><td>${esc(e.members.map(short).join(', ')||'—')}</td><td class="n">${e.people}</td><td class="n">${e.tables}</td><td>${esc(ago(e.updated))} <small>${esc(short(e.updatedBy))}</small></td><td class="n">${(e.bytes/1024).toFixed(1)} KB</td><td>${e.id===C.id?'פתוח':`<button data-dvopen="${esc(e.id)}">פתיחה</button>`} <button data-dvmgr="${esc(e.id)}" data-nm="${esc(e.name||'')}">קישור מנהל אירוע</button></td></tr>`).join('')}</tbody></table>`;
   $('#dvLog').innerHTML=d.log.map(feedItem).join('')||'<li class="devnote">אין פעילות עדיין.</li>';
-  if(d.accounts)$('#dvEvents').insertAdjacentHTML('beforeend',`<h3 style="margin:18px 0 6px;font:400 22px var(--d)">משתמשים רשומים (${d.accounts.length})</h3><table class="t"><thead><tr><th>מייל</th><th>שם</th><th>נרשם</th><th>כניסה אחרונה</th><th></th></tr></thead><tbody>${d.accounts.map(u=>`<tr><td>${esc(u.email)}</td><td>${esc(u.name||'')}</td><td>${esc(ago(u.created))}</td><td>${esc(ago(u.lastLogin))}</td><td></td></tr>`).join('')}</tbody></table>`);
+  if(d.accounts)$('#dvEvents').insertAdjacentHTML('beforeend',`<h3 style="margin:18px 0 6px;font:400 22px var(--d)">משתמשים רשומים (${d.accounts.length})</h3><table class="t"><thead><tr><th>מייל</th><th>שם</th><th>נרשם</th><th>כניסה אחרונה</th><th></th></tr></thead><tbody>${d.accounts.map(u=>`<tr><td>${esc(/^(dev:|ph:|device:)/.test(u.email)?short(u.email):u.email)}</td><td>${esc(u.name||'')}</td><td>${esc(ago(u.created))}</td><td>${esc(ago(u.lastLogin))}</td><td></td></tr>`).join('')}</tbody></table>`);
 }
 /* ---------- לקוחות מאושרים (מפתח בלבד) ---------- */
 let CL=null,clEdit=null;
