@@ -866,7 +866,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='7.6';
+const KEY='seating.v1',APP_VERSION='7.7';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -2403,7 +2403,8 @@ $('#rsvpView').addEventListener('change',e=>{const t=e.target;
 $('#msgText').addEventListener('input',e=>{const G=S.guests,sample=G.find(g=>hasPhone(g))||{name:'אורי (עבודה)',wife:true};$('#msgPrev').textContent=fill(e.target.value,sample)});
 $('#rvQ').addEventListener('input',e=>{rv.q=e.target.value;renderRsvp()});
 $('#rvNext').addEventListener('click',()=>{const a=$(`#rvList a[data-wa="${rv.kind}"]`);if(a)a.click();else{rv.st='all';rv.q='';$('#rvQ').value='';renderRsvp();setTimeout(()=>$(`#rvList a[data-wa="${rv.kind}"]`)?.click(),50)}});
-$('#bWa').addEventListener('click',()=>setView('rsvp'));
+// הכפתור בסרגל המוזמנים („עריכת הזמנה” / „וואטסאפ”) פותח ישר את דף עריכת ההזמנה
+$('#bWa').addEventListener('click',()=>openInvEdit());
 // שליחה לכולם: וואטסאפ לא מאפשר שליחה אוטומטית מקישור, לכן התור עובר מוזמן אחרי מוזמן ולוחצים "שלח" בכל אחד
 let bk=null;
 function bkShow(){
