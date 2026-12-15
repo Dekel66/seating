@@ -5,6 +5,10 @@ import { Store } from './lib/store.js';
 export { Store };
 
 export default {
+  // כל רבע שעה: תזכורות לפי לוח הזמנים של האירועים
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(env.STORE.get(env.STORE.idFromName('main')).fetch(new Request('https://internal/__cron')));
+  },
   async fetch(request, env) {
     const url = new URL(request.url), p = url.pathname;
     if (p === '/version.json') {

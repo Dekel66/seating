@@ -16,5 +16,7 @@
   // שומר את ההגדרות (ACCESS_AUD וכו') שהוזנו בלוח של Cloudflare
   "keep_vars": true,
   "workers_dev": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // תזכורות לפי לוח הזמנים
+  "triggers": { "crons": ["*/15 * * * *"] }
 }
