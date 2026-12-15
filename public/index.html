@@ -866,7 +866,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='7.10';
+const KEY='seating.v1',APP_VERSION='7.11';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -2079,7 +2079,8 @@ function renderCount(){
   // צבע לפי כמה זמן נשאר, והטבעת סביב המספר מתמלאת כל יום עד היום עצמו
   const ck='seating.cd0.'+(C.id||'local')+'.'+d;let d0=+ls(ck);if(!d0||d0>t0.getTime()){d0=t0.getTime();ls(ck,String(d0))}
   const span=Math.max(30,Math.round((ev-d0)/864e5)),pc=n<=0?100:Math.max(3,Math.min(100,Math.round((1-n/span)*100)));
-  const [mc,mt]=n>60?['#1f9d55','#fff']:n>20?['#F2C14E','#3A2A00']:['var(--acc)','var(--onacc)'];
+  // ירוק: 25 יום ומעלה. צהוב: 11 עד 24. אדום: 10 ימים ומטה, עד האירוע
+  const [mc,mt]=n>=25?['#1f9d55','#fff']:n>10?['#F2C14E','#3A2A00']:['#D93A2B','#fff'];
   el.innerHTML=`<div class="medal" style="--p:${pc};--mc:${mc};--mt:${mt}" title="${pc}% מהדרך לאירוע"><span class="mi"><b>${big}</b></span></div><div class="ctx">${top?`<span>${top}</span>`:''}<strong>${esc(lab)}</strong><small>${esc(wd)}</small></div>`;
 }
 $('#count').addEventListener('click',e=>{if(e.target.closest('#cdSet')){const i=$('#evDate');try{i.showPicker()}catch(err){i.focus()}}});
