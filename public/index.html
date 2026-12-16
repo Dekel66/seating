@@ -77,6 +77,16 @@ body.beta .tcard{cursor:pointer}body.beta .tpi span[data-gid],body.beta .rvn[dat
 .calgrid button{min-height:0;aspect-ratio:1;padding:0;border-radius:50%;border:0;background:none;font:500 16px var(--b)}.calgrid button:hover{background:var(--soft)}
 .calgrid button.pa{color:var(--mute)}
 body.beta .schopen{display:flex}body.beta .gst{display:grid}body.beta .atype{display:grid}body.beta .pkgtag{display:inline-block}.calgrid button.td{box-shadow:inset 0 0 0 1.5px var(--wine)}.calgrid button.on{background:var(--wine);color:#fff}
+body.beta .gst .nofree{min-height:38px;font-size:14px;padding:4px 12px;justify-self:start;gap:10px;border-width:1px}body.beta .gst .nofree b{font-size:12.5px;padding:1px 8px}
+.evhide{display:none!important}
+.evbig{display:grid;justify-items:center;gap:2px;width:100%;min-height:0;padding:10px 16px;margin:4px 0 2px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 8px 20px -14px var(--wine);cursor:pointer}
+.evbig .ebn{font:400 clamp(30px,8vw,42px)/1 var(--d);letter-spacing:.02em;color:var(--wine);direction:ltr}.evbig .ebs{font:500 14px var(--b);color:var(--mute)}.evbig:hover{border-color:var(--wine)}
+body.beta .sub{flex-wrap:wrap}
+.qk{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;max-height:55dvh;overflow:auto;padding:2px}
+.qk .qb{min-height:48px;font-size:15px;border-radius:14px;display:grid;justify-items:center;align-content:center;gap:1px}.qk .qb small{font-size:11.5px;color:var(--mute);font-weight:400}.qk .qb[aria-pressed=true]{outline:3px solid var(--wine);outline-offset:1px}
+.qk .qt b{font:400 22px var(--d)}.qk .qt.tight{opacity:.55}.qk .qt.res{background:light-dark(#E3F0FF,#24405E)}
+body.beta #guests .rb,body.beta #guests .tp{cursor:pointer}
+.snow{margin-top:8px;min-height:36px;font-size:13.5px;border-radius:99px;padding:2px 14px;border:1.5px solid var(--wine);color:var(--wine);background:var(--card)}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -105,7 +115,7 @@ header.band{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;padding
 .logo{width:50px;height:50px;flex:none;border-radius:14px;box-shadow:0 8px 18px -8px #14283A80}
 .ev{display:flex;flex-direction:column;gap:2px;flex:1}
 .evrow{display:flex;gap:10px;align-items:center}
-#evName{font:400 clamp(24px,2.8vw,34px)/1.15 var(--d);border:0;background:none;padding:0;min-height:0;color:var(--ink);resize:none;overflow:hidden;field-sizing:content;width:100%;display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+#evName{font:400 clamp(24px,2.8vw,34px)/1.15 var(--d);border:0;background:none;padding:0;min-height:0;color:var(--ink);resize:none;overflow:hidden;field-sizing:content;width:100%;display:block;white-space:pre-wrap;overflow-wrap:break-word}
 .sub{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 #evDate{border:0;background:none;padding:0;min-height:0;width:auto;font-size:13px;color:var(--mute)}
 .sub a{color:inherit}
@@ -146,7 +156,7 @@ header.band{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;padding
     <img class="logo" src="icon.svg?v=6" alt="" width="48" height="48">
     <div class="ev">
       <div class="evrow"><textarea id="evName" rows="1" aria-label="שם האירוע" enterkeyhint="done"></textarea><button class="bb evbtn" id="bEvents" hidden>האירועים שלי</button></div>
-      <div class="sub"><input id="evDate" type="date" aria-label="תאריך האירוע"><button type="button" class="pkgtag" id="pkgTag" hidden></button><span id="who"></span><span class="ver" id="ver"></span><span class="sync" id="sync" hidden><i></i><span></span></span></div>
+      <div class="sub"><input id="evDate" type="date" aria-label="תאריך האירוע"><button type="button" class="evbig" id="evBig" hidden></button><button type="button" class="pkgtag" id="pkgTag" hidden></button><span id="who"></span><span class="ver" id="ver"></span><span class="sync" id="sync" hidden><i></i><span></span></span></div>
     </div>
   </div>
   <div class="count" id="count"></div>
@@ -350,7 +360,7 @@ html:has(#rSet[open]),html:has(#rSet[open]) body{overflow:hidden}
 i.yes{background:#1f9d55}i.maybe{background:#e0a21b}i.no{background:#C0392B}i.wait{background:light-dark(#C3D3DF,#4A4462)}
 #rvList{display:grid;gap:6px;margin-top:4px}
 textarea.grow{field-sizing:content;min-height:46px;resize:none;overflow:hidden;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
-input,select,button{overflow-wrap:anywhere}
+input,select,button{overflow-wrap:break-word;word-break:normal}
 .sendok{text-align:center;justify-items:center}.sendok .soico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:var(--soft);color:var(--wine)}.sendok #soB{font-size:15.5px;line-height:1.55;color:var(--ink)}.sendok .sfxdemo{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.sendok .btns{justify-content:center;width:100%}.sendok .btns button{flex:1 1 140px}
 #betaBar{position:sticky;top:0;z-index:70;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 14px;background:linear-gradient(90deg,#1F6FA6,#3C93CB);color:#fff;font-size:13.5px}#betaBar b{font:400 18px var(--d)}#betaBar span{flex:1 1 180px;opacity:.95}#betaBar button{min-height:32px;padding:0 12px;font-size:13px;border-radius:999px;border:1px solid #ffffff88;background:#ffffff22;color:#fff}
 .beta-card[aria-pressed=true]{outline:2px solid var(--wine);background:var(--soft)}
@@ -452,7 +462,7 @@ body:not([data-view=dev]) #devView{display:none}
 .dcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:12px;align-content:start}
 .dcard.wide{grid-column:1/-1}
 .dcard h3{margin:0;font:400 24px var(--d)}
-dl.kv{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:14px}dl.kv dt{color:var(--mute)}dl.kv dd{margin:0;overflow-wrap:anywhere}
+dl.kv{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:14px}dl.kv dt{color:var(--mute)}dl.kv dd{margin:0;overflow-wrap:break-word}
 .scroll{overflow-x:auto}
 table.t{border-collapse:collapse;width:100%;font-size:14px}
 .t th{text-align:start;font-weight:600;color:var(--mute);font-size:12.5px;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -658,7 +668,7 @@ dialog h2{padding-inline-end:52px}
 .warn{margin:0;padding:10px 12px;border-radius:12px;background:light-dark(#fff3ec,#3a1d10);color:var(--warn);font-size:14px}
 .upl{display:inline-grid;place-items:center;min-height:42px;padding:6px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;color:var(--ink)}
 .upl.big{width:100%;min-height:90px;border-style:dashed;border-width:2px;color:var(--wine)}
-.invf{display:flex;gap:12px;align-items:center}.invf img{width:92px;height:92px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.invf b{display:block;overflow-wrap:anywhere}.invf small{color:var(--mute)}.invf .row{margin-top:6px}
+.invf{display:flex;gap:12px;align-items:center}.invf img{width:92px;height:92px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.invf b{display:block;overflow-wrap:break-word}.invf small{color:var(--mute)}.invf .row{margin-top:6px}
 .walist{display:grid;gap:6px;max-height:42dvh;overflow:auto}
 .war{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--paper)}.war div{flex:1}.war b{display:block}.war small{color:var(--mute)}
 .war.sent{opacity:.6}.wbtn{display:inline-grid;place-items:center;min-height:38px;padding:4px 14px;border-radius:12px;background:#1f9d55;color:#fff;font-weight:600;text-decoration:none}
@@ -683,9 +693,9 @@ body.locked{overflow:hidden}
 .mem{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.mem span{flex:1 1 170px;overflow-wrap:break-word;word-break:normal}.mem small{color:var(--mute)}.mem>button,.mem>a{flex:none;min-height:38px;padding:4px 12px;font-size:14px}.mem span.av{flex:none}#mgrList .mem>span:not(.av){flex-basis:calc(100% - 50px)}
 .mem button{min-height:32px;padding:2px 10px;font-size:13px}
 .evl{display:grid;gap:8px;max-height:50dvh;overflow:auto}
-.evi{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
+.evi{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
 .evi.cur{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
-.evi div{flex:1}.evi b{font:400 21px var(--d);display:block}.evi small{color:var(--mute)}
+.evi div{flex:1 1 210px;min-width:0}.evi b{font:400 21px var(--d);display:block}.evi small{color:var(--mute)}
 </style>
 
 <dialog id="dGuest"><form method="dialog" id="fGuest">
@@ -836,6 +846,11 @@ body.locked{overflow:hidden}
   <div class="ppick" id="upList"></div>
   <p class="hint" id="upNote"></p>
   <div class="btns"><button class="ghost" id="upNo">סגירה</button></div>
+</div></dialog>
+<dialog id="dQuick"><div class="dlg">
+  <h2 id="qkT"></h2><p class="hint" id="qkS"></p>
+  <div class="qk" id="qkL"></div>
+  <div class="btns"><button class="ghost" id="qkNo">סגירה</button></div>
 </div></dialog>
 <dialog id="dBeta"><div class="dlg">
   <h2>מה בסימולציה</h2>
@@ -994,7 +1009,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='8.1';
+const KEY='seating.v1',APP_VERSION='8.2';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1185,7 +1200,7 @@ let toastT;function toast(m,ms=2800){try{if(B())ms=Math.max(ms*1.8,5500)}catch(e
 function renderTop(){
   const ppl=sum(S.guests,g=>+g.count||1),yes=sum(S.guests.filter(g=>g.rsvp&&g.rsvp.s==='yes'),eff),seated=sum(S.guests.filter(g=>g.table&&tById(g.table)),eff),need=sum(S.guests,eff)-seated,seats=sum(S.tables,t=>+t.seats);
   $('#stats').innerHTML=[[ppl,'מוזמנים (נפשות)'],[yes,'אישרו הגעה'],[seated,'הושבו'],[need,'ממתינים למקום',need>0],[Math.max(0,seats-seated),'כיסאות פנויים']]
-    .map(([n,l,w],i)=>B()?`<button type="button" class="st stb${w?' w':''}" data-stgo="${['all','yes','seated','need','free'][i]}"><b>${n}</b><span>${l}</span></button>`:`<div class="st${w?' w':''}"><b>${n}</b><span>${l}</span></div>`).join('');try{renderStrip();renderPkgTag()}catch(e){}
+    .map(([n,l,w],i)=>B()?`<button type="button" class="st stb${w?' w':''}" data-stgo="${['all','yes','seated','need','free'][i]}"><b>${n}</b><span>${l}</span></button>`:`<div class="st${w?' w':''}"><b>${n}</b><span>${l}</span></div>`).join('');try{renderStrip();renderPkgTag();renderEvBig()}catch(e){}
   if(document.activeElement!==$('#evName')){$('#evName').value=S.event.name||'';fitName()}
   $('#evDate').value=S.event.date||'';
   $('#sampleNote').hidden=!S.event.sample;renderCount();$('#ver').textContent=verText();$('#ver').hidden=!devUI();$('#bSettings').hidden=!devUI();$$('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(['gifts','rsvp'].includes(document.body.dataset.view)?document.body.dataset.view:'plan')));
@@ -1194,7 +1209,7 @@ function renderTop(){
   $('#bShare').hidden=$('#bLog').hidden=$('#bEvents').hidden=!cloud;
   $('#who').innerHTML=C.client?`מחובר/ת${C.client.name?' כ־'+esc(C.client.name):''} <button class="lnk" id="bLogout">התנתקות</button>`:C.email==='dev:owner'?(C.as==='client'?'נשמר בענן':'מחובר כמפתח'):cloud&&C.device?`נשמר בענן מהמכשיר הזה${C.login==='code'?' <button class="lnk" id="bLinkMail">חיבור מייל</button>':''}`:cloud?`מחובר/ת כ־${esc(C.email)} ${C.login==='access'?'<a href="/cdn-cgi/access/logout">התנתקות</a>':'<button class="lnk" id="bLogout">התנתקות</button>'}`:'נשמר במכשיר הזה בלבד';
   $('#tabDev').hidden=!devUI();$('#dvbar').hidden=!C.dev;$('#dvLabel').textContent=C.as==='client'?'תצוגת לקוח':document.body.dataset.view==='dev'?'לוח מערכת':S.event.sample?'דוגמה':'תצוגת מפתח';
-  $$('#dDevMenu [data-as]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.as===C.as));
+  $$('#dDevMenu [data-as]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vpkg?C.as==='client'&&b.dataset.vpkg===C.viewPkg:b.dataset.as===C.as));
   $('#bDevPanel').setAttribute('aria-pressed',document.body.dataset.view==='dev');$('#bDevPanel b').textContent=document.body.dataset.view==='dev'?'חזרה לאירוע':'לוח מערכת';
   $('#dvHint').textContent=C.as==='client'?'כך הלקוח רואה את האפליקציה':`${typeName()}${C.mode==='cloud'?'':' (שמירה מקומית)'}`;
   const ph=(S.settings.groupHints||[]).slice(0,2).join(', ');$('#gGroup').placeholder=ph?'למשל: '+ph:'';
@@ -1415,7 +1430,7 @@ let P=null,ghost=null,hot=null;
 document.addEventListener('pointerdown',e=>{
   if(e.button!==0||e.target.closest('button,input,select,textarea,a,dialog,label'))return;
   const g=e.target.closest('[data-guest]'),d=e.target.closest('[data-decor]'),t=e.target.closest('[data-table]');if(!g&&!d&&!t)return;
-  P={kind:g?'guest':d?'decor':'table',id:g?g.dataset.guest:d?d.dataset.decor:t.dataset.table,x0:e.clientX,y0:e.clientY,type:e.pointerType,started:false,el:g||d||t};
+  P={tg:e.target,kind:g?'guest':d?'decor':'table',id:g?g.dataset.guest:d?d.dataset.decor:t.dataset.table,x0:e.clientX,y0:e.clientY,type:e.pointerType,started:false,el:g||d||t};
   if(P.kind!=='guest'){const o=P.kind==='table'?tById(P.id):S.decor.find(x=>x.id===P.id);P.ox=o.x;P.oy=o.y;P.fixed=ui.tilt}
   if(e.pointerType==='touch'){const p=P;p.timer=setTimeout(()=>{if(P===p&&!p.started&&!p.fixed){navigator.vibrate?.(15);start(p.x0,p.y0)}},300)}
 });
@@ -1456,7 +1471,9 @@ function end(p,x,y){
   else{tidy();placeAll();persist();note('הזיז/ה אזור באולם')}
 }
 function tap(p){
-  if(p.kind==='guest'){if(B()&&!p.el.closest('#guests')){sel=null;return openGuest(p.id)}sel=sel===p.id?null:p.id;render();if(sel&&matchMedia('(max-width:900px)').matches&&p.el.closest('#guests'))setTab('hall');return}
+  if(p.kind==='guest'){if(B()&&!p.el.closest('#guests')){sel=null;return openGuest(p.id)}
+    if(B()){const q=p.tg&&p.tg.closest&&p.tg.closest('#guests .rb,#guests .tp');if(q)return quickPick(p.id,q.classList.contains('rb')?'st':'tb')}
+    sel=sel===p.id?null:p.id;render();if(B()&&sel)toast(`${gById(sel).name}: עכשיו בוחרים שולחן באולם`);if(sel&&matchMedia('(max-width:900px)').matches&&p.el.closest('#guests'))setTab('hall');return}
   if(p.kind==='decor')return openDecor(p.id);
   if(sel){const id=sel;sel=null;return seat(id,p.id)}
   openTable(p.id);
@@ -2291,7 +2308,7 @@ function renderCount(){
   const el=$('#count'),d=S.event.date;
   if(!d){el.className='count empty';el.innerHTML='<button class="bb" id="cdSet">מתי האירוע? הוספת תאריך</button>';return}
   const [y,m,dd]=d.split('-').map(Number),ev=new Date(y,m-1,dd),now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),n=Math.round((ev-t0)/864e5);
-  const what=['corporate','other'].includes(S.event.type)?'אירוע':(TY().short||TY().label),wd=ev.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const what=B()||['corporate','other'].includes(S.event.type)?'אירוע':(TY().short||TY().label),wd=ev.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const [top,big,lab]=n>1?['עוד',n,`ימים ל${what}`]:n===1?['','מחר',`ה${what} כבר מחר`]:n===0?['','היום',`מזל טוב!`]:['לפני',-n,'ימים היה האירוע'];
   el.className='count'+(String(big).length>3?' long':'');
   // צבע לפי כמה זמן נשאר, והטבעת סביב המספר מתמלאת כל יום עד היום עצמו
@@ -2437,13 +2454,13 @@ const PKGS=[['basic','בסיסי',['הודעות וואטסאפ']],['combo','מ�
 const SCH=[['inv','שליחת ההזמנה לכולם','inv'],['r1','בקשת אישור הגעה','rem'],['r2','סבב נוסף של אישורי הגעה','rem'],['c1','סבב טלפונים ראשון','call'],['c2','סבב טלפונים שני','call'],['day','תזכורת יום לפני האירוע','day'],['thx','הודעת תודה יום אחרי האירוע','thx']];
 function schAuto(k){const d=S.event.date;if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return '';const x=new Date(d+'T12:00');x.setDate(x.getDate()+(k==='day'?-1:1));return x.toISOString().slice(0,10)+(k==='day'?'T10:00':'T12:00')}
 function schGet(k){const s=(S.settings.sched||{})[k]||{};if((k==='day'||k==='thx')&&!s.manual)return {...s,at:schAuto(k),auto:true};return s}
-const schFmt=at=>{if(at==='now')return 'עכשיו';if(!at)return '';const d=new Date(at);return d.toLocaleDateString('he-IL',{weekday:'short',day:'numeric',month:'numeric'})+' בשעה '+at.slice(11,16)};
+const schFmt=at=>{if(at==='now')return 'נשלח עכשיו';if(!at)return '';const d=new Date(at);return d.toLocaleDateString('he-IL',{weekday:'short',day:'numeric',month:'numeric'})+' בשעה '+at.slice(11,16)};
 function renderPlan(){const box=$('#pkgPlan');if(!box)return;box.hidden=!B();if(!B())return;
   box.hidden=!schOpenF;$('#bSched').hidden=false;
   const calls=feat('calls'),now=Date.now();let ix=0;
   $('#sched').innerHTML=SCH.filter(([,,kind])=>kind!=='call'||calls).map(([k,l,kind])=>{const i=ix++,s=schGet(k),off=false,[d,t]=(s.at&&s.at!=='now'?s.at:'T').split('T'),due=!off&&!s.done&&s.at&&s.at!=='now'&&new Date(s.at).getTime()<=now;
     return `<div class="srow${off?' off':''}${due?' due':''}" data-sk="${k}"><span class="n">${i+1}</span><div class="st"><b>${l}${s.done?'<span class="tag">בוצע ✓</span>':''}</b>
-      ${off?'<small>כלול בחבילה משולב או פרימיום</small>':`<div class="in2"><input type="date" data-sd value="${esc(d||'')}" aria-label="תאריך"><input type="time" data-st value="${esc(t||'')}" aria-label="שעה">${k==='inv'?'<button type="button" data-snow>עכשיו</button>':''}</div>
+      ${off?'<small>כלול בחבילה משולב או פרימיום</small>':`<div class="in2"><input type="date" data-sd value="${esc(d||'')}" aria-label="תאריך"><input type="time" data-st value="${esc(t||'')}" aria-label="שעה"></div>${s.done||s.at==='now'?'':`<button type="button" class="snow" data-snow>${kind==='call'?'בקשת סבב עכשיו':'שליחה עכשיו'}</button>`}
       <small>${s.at?schFmt(s.at):'עוד לא נקבע'}${kind==='call'?' · הצוות שלנו מתקשר למי שעוד לא ענה':''}</small>`}</div></div>`}).join('')+(calls?'':'<div class="srow off"><span class="n">+</span><div class="st"><b>סבבי טלפונים למי שלא ענה</b><small>כלולים בחבילות משולב ופרימיום. <button type="button" class="lnk" data-upg>לשדרוג החבילה</button></small></div></div>');
   // תזכורת על מה שהגיע זמנו
   const due=SCH.filter(([k,,kind])=>kind!=='call'&&(()=>{const s=schGet(k);return !s.done&&s.at&&s.at!=='now'&&new Date(s.at).getTime()<=now})());
@@ -2454,7 +2471,7 @@ function schSave(k,patch){commit(()=>{const o=(S.settings.sched||={});o[k]={...(
 $('#pkgs').addEventListener('click',e=>{const b=e.target.closest('[data-pkg]');if(!b)return;commit(()=>{S.settings.pkg=b.dataset.pkg},`בחר/ה חבילה: ${b.querySelector('b').textContent}`,{layout:false});renderPlan()});
 $('#sched').addEventListener('change',e=>{const r=e.target.closest('[data-sk]');if(!r)return;const k=r.dataset.sk,d=r.querySelector('[data-sd]').value,t=r.querySelector('[data-st]').value||'10:00';if(!d)return;schSave(k,{at:d+'T'+t,manual:true,done:false})});
 $('#sched').addEventListener('click',e=>{const r=e.target.closest('[data-sk]');if(!r)return;const k=r.dataset.sk;
-  if(e.target.closest('[data-snow]')){schSave(k,{at:'now',manual:true});rv.kind='inv';renderRsvp();$('#rvAll').click();return}
+  if(e.target.closest('[data-snow]')){schNow(k);return}
   if(e.target.closest('[data-sauto]'))schSave(k,{manual:false,at:''})});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-sgo]'),d=e.target.closest('[data-sdone]');
   if(g){const kind=g.dataset.kind;rv.kind=kind;renderRsvp();$('#rvAll').click();schSave(g.dataset.sgo,{done:true})}
@@ -3007,6 +3024,32 @@ function settle(){renderHall();if(tidy()){placeAll();saveLocal();if(C.mode==='cl
 requestAnimationFrame(settle);
 (async()=>{await initCloud();render();loadUi();requestAnimationFrame(settle);(document.fonts?.ready||Promise.resolve()).then(settle);if(fresh0&&(C.mode==='local'||C.firstRun))openWizard('first');else{setTimeout(takeShare,600);ctCheck()}})();
 
+/* ---------- סימולציה 8.2 ---------- */
+// לשונית המוזמנים: לחיצה על מצב ההגעה או על השולחן פותחת שינוי מהיר
+function quickPick(id,what){const g=gById(id);if(!g)return;$('#qkT').textContent=g.name;
+  if(what==='st'){$('#qkS').textContent='מצב ההגעה';const cur=g.rsvp?.s||'';
+    $('#qkL').innerHTML=[['yes','מגיע/ה','yes'],['maybe','אולי','maybe'],['no','לא מגיע/ה','no'],['','לא ענה','wait']].map(([k,l,c])=>`<button type="button" class="qb rb ${c}" data-qs="${k}" aria-pressed="${cur===k}">${l}</button>`).join('');}
+  else{$('#qkS').textContent='שולחן';const L=[...S.tables].sort((a,b)=>a.num-b.num),need=eff(g)||+g.count||1;
+    $('#qkL').innerHTML=`<button type="button" class="qb" data-qt="" aria-pressed="${!g.table}">ללא שולחן</button>`+L.map(t=>{const f=t.seats-used(t.id)+(g.table===t.id?eff(g):0);return `<button type="button" class="qb qt${f<need?' tight':''}${t.res?' res':''}" data-qt="${t.id}" aria-pressed="${g.table===t.id}"><b>${t.num}${t.res?' R':''}</b><small>${t.name?esc(t.name)+' · ':''}${Math.max(0,f)} פנויים</small></button>`}).join('');}
+  $('#qkL').dataset.gid=id;$('#dQuick').showModal()}
+$('#qkL').addEventListener('click',e=>{const id=$('#qkL').dataset.gid,s=e.target.closest('[data-qs]'),t=e.target.closest('[data-qt]');if(!s&&!t)return;
+  if(s){const k=s.dataset.qs;setRsvp(id,k===''?{s:''}:{s:k,n:k==='no'?0:undefined});toast('מצב ההגעה עודכן')}
+  else{const tid=t.dataset.qt;if(tid)seat(id,tid);else unseat(id)}
+  $('#dQuick').close()});
+$('#qkNo').addEventListener('click',()=>$('#dQuick').close());
+// לוח זמנים: שליחה עכשיו בכל שלב, עם שאלה לפני
+async function schNow(k){const row=SCH.find(x=>x[0]===k);if(!row)return;const [,l,kind]=row;
+  if(kind==='call'){if(!await soAsk('סבב טלפונים עכשיו',`<p>לבקש עכשיו <b>${l}</b>?</p><p class="hint">הצוות שלנו יתקשר למי שעוד לא ענה.</p>`,'כן, לבקש עכשיו','ביטול'))return;schSave(k,{at:'now',manual:true});toast('הבקשה לסבב טלפונים נשלחה');return}
+  const n=S.guests.filter(g=>eligible(kind,g)).length;if(!n)return toast('אין כרגע למי לשלוח את זה');
+  if(!await soAsk('שליחה עכשיו',`<p>לשלוח עכשיו: <b>${l}</b>?</p><p class="hint">ההודעה תצא ל־${n} מוזמנים.</p>`,'כן, לשלוח עכשיו','ביטול'))return;
+  schSave(k,{at:'now',manual:true,done:true});closeSched();try{if(history.state&&history.state.sch)history.back()}catch(e){}rv.kind=kind;renderRsvp();setTimeout(()=>$('#rvAll').click(),120)}
+// תאריך האירוע כמו כותרת
+function renderEvBig(){const b=$('#evBig'),on=B();b.hidden=!on;$('#evDate').classList.toggle('evhide',on);if(!on)return;const d=S.event.date;
+  if(!d){b.innerHTML='<span class="ebn">בחירת תאריך</span><span class="ebs">מתי האירוע?</span>';return}
+  const [y,m,dd]=d.split('-').map(Number),dt=new Date(y,m-1,dd);
+  b.innerHTML=`<span class="ebn">${dd}.${m}.${y}</span><span class="ebs">${dt.toLocaleDateString('he-IL',{weekday:'long'})} · ${dt.toLocaleDateString('he-IL',{day:'numeric',month:'long'})}</span>`}
+$('#evBig').addEventListener('click',()=>calOpen($('#evDate'),'תאריך האירוע'));
+
 /* ---------- סימולציה 8.1: חבילות, לוח זמנים כדף, תאריכים, התראות ועוד (רק אצל המפתח עד אישור) ---------- */
 const PKD={basic:['בסיסי',['הזמנה ותזכורות בוואטסאפ','אישורי הגעה בקישור','סידור הושבה']],combo:['משולב',['כל מה שבבסיסי','2 סבבי טלפונים למי שלא ענה']],premium:['פרימיום',['כל מה שבמשולב','מנהל אירוע ביום האירוע','סידורי הושבה עם דיילת במקום']]};
 const PKO=['basic','combo','premium'];C.viewPkg=ls('seating.vpkg')||'premium';
@@ -3016,7 +3059,7 @@ const upPend=()=>(C.client&&C.client.upreq&&C.client.upreq.pkg)||C.simUp||'';
 function renderPkgTag(){const t=$('#pkgTag'),on=B()&&(C.as==='client'||!!C.client);t.hidden=!on;if(on)t.innerHTML=`חבילת ${PKD[myPkg()][0]}${upPend()?' · בקשה נשלחה':''} <i aria-hidden="true">⌃</i>`;
   const lock=B()&&!feat('manager');$('#mgrSec').hidden=lock;$('#mgrLock').hidden=!lock}
 const _betaApply=betaApply;betaApply=function(){_betaApply();$$('#dDevMenu [data-vpkg]').forEach(b=>b.setAttribute('aria-pressed',C.as==='client'&&b.dataset.vpkg===C.viewPkg))};
-$('#dDevMenu').addEventListener('click',e=>{const b=e.target.closest('[data-vpkg]');if(b){C.viewPkg=b.dataset.vpkg;ls('seating.vpkg',C.viewPkg)}},true);
+$('#dDevMenu').addEventListener('click',e=>{const b=e.target.closest('[data-vpkg]');if(b){C.viewPkg=b.dataset.vpkg;ls('seating.vpkg',C.viewPkg);setTimeout(()=>{render();if(document.body.dataset.view==='rsvp')renderRsvp();toast('תצוגת לקוח: חבילת '+PKD[C.viewPkg][0])},0)}},true);
 const pkCard=(k,extra)=>`<b>${PKD[k][0]}</b><ul>${PKD[k][1].map(x=>`<li>${x}</li>`).join('')}</ul>${extra||''}`;
 function openUpg(){const cur=myPkg(),ci=PKO.indexOf(cur),pend=upPend();$('#upCur').textContent=PKD[cur][0];
   $('#upList').innerHTML=PKO.map((k,i)=>`<div class="ppc${k===cur?' cur':''}">${pkCard(k,k===cur?'<span class="ppnow">החבילה שלך</span>':i>ci?(pend===k?'<span class="ppnow">הבקשה נשלחה</span>':`<button type="button" class="pri" data-upk="${k}">בקשת שדרוג</button>`):'')}</div>`).join('');
