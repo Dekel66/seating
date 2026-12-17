@@ -126,7 +126,12 @@ body.beta .gfbar{grid-template-columns:1fr}
 .pk-combo{--pkb:linear-gradient(120deg,#8E979F 0%,#E9EDF0 18%,#FFFFFF 30%,#B9C1C8 46%,#F2F4F6 62%,#9AA3AB 80%,#DDE2E6 100%);--pkc:#2F363D;--pke:#7C868F}
 .ppc.pk-combo{box-shadow:inset 0 1px 0 #fff,0 10px 24px -14px #3a434c;position:relative;overflow:hidden}
 .ppc.pk-premium{box-shadow:inset 0 1px 0 #fff8,0 10px 24px -14px #8a6414}
-#bBeta,#betaBar{display:none!important}
+
+/* 9.1 סימולציה: צבע התאריך לפי החבילה */
+.evbig.dp-combo{background:linear-gradient(135deg,#FBFCFD,#E3E7EB);border-color:#B8C0C8}
+.evbig.dp-combo .ebn{background-image:linear-gradient(115deg,#4A535B 0%,#8D979F 20%,#D9DEE2 31%,#6B757E 48%,#AEB7BE 64%,#4A535B 84%)}.evbig.dp-combo .ebn i{color:#7C868F;-webkit-text-fill-color:#7C868F}
+.evbig.dp-premium{background:linear-gradient(135deg,#FFFBEE,#F7E9C4);border-color:#D9B45A}
+.evbig.dp-premium .ebn{background-image:linear-gradient(115deg,#7A520C 0%,#C08F2C 20%,#F2D27C 31%,#9E7019 48%,#DDB04E 64%,#7A520C 84%)}.evbig.dp-premium .ebn i{color:#B07D1E;-webkit-text-fill-color:#B07D1E}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -1079,7 +1084,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.0';
+const KEY='seating.v1',APP_VERSION='9.1';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1373,24 +1378,13 @@ function renderSel(){
 }
 /* ---------- סימולציה למפתח: כל השינויים החדשים מוצגים רק אצלו עד אישור ---------- */
 const B=()=>true; // כל השינויים אושרו ופעילים לכולם
-function betaApply(){const on=B();document.body.classList.toggle('beta',on);const bb=$('#betaBar');if(bb)bb.hidden=true;const bs=$('#bBeta');if(bs){bs.setAttribute('aria-pressed',on);$('#bBetaS').textContent=on?'פעילה. רק אתה רואה אותה.':'כבויה. רק אתה רואה אותה.'}
+const B2=()=>!!(C.dev&&ls('seating.beta')==='1'); // סימולציה חדשה: רק אצל המפתח עד אישור
+function betaApply(){const on=B2();document.body.classList.toggle('beta',true);document.body.classList.toggle('b2',on);const bb=$('#betaBar');if(bb)bb.hidden=!on;const bs=$('#bBeta');if(bs){bs.setAttribute('aria-pressed',on);$('#bBetaS').textContent=on?'פעילה. רק אתה רואה אותה.':'כבויה. רק אתה רואה אותה.'}
   document.title=on?'מסודרים בקליק':'מסודרים בקליק';twMark()}
-function setBeta(on){ls('seating.beta',on?'1':'');betaApply();render();if(document.body.dataset.view==='rsvp')renderRsvp();toast(on?'הסימולציה פעילה. רק אתה רואה את השינויים.':'הסימולציה כבויה');if(on)showBetaList()}
+function setBeta(on){ls('seating.beta',on?'1':'');betaApply();render();if(on)homeAlways();if(document.body.dataset.view==='rsvp')renderRsvp();toast(on?'הסימולציה פעילה. רק אתה רואה את השינויים.':'הסימולציה כבויה');if(on)showBetaList()}
 function showBetaList(){const L=[
-  ['שם האפליקציה „מסודרים בקליק” (בפס העליון ובכותרת)','login','מסך הכניסה'],
-  ['בחירת שעה בגלגל מספרים, ותאריך בלוח שנה של האפליקציה','time','לנסות'],
-  ['הורי הכלה והחתן בפרטי האירוע ובסוף ההזמנה','det','פרטי האירוע'],
-  ['החבילה נקבעת אצלך לכל לקוח. הלקוח רואה אותה ליד התאריך ומבקש שדרוג','dev','לוח המערכת'],
-  ['לוח זמנים כדף מלא, והמועדים מתחת למונים בכל הלשוניות','rsvp','לשונית ההגעה'],
-  ['התראות לטלפון (כפתור בפס העליון)','',''],
-  ['לחיצה על מונה מעבירה למקום המתאים','',''],
-  ['מוזמנים ללא שולחן ומסננים לפי מצב הגעה','',''],
-  ['לחיצה על מוזמן באולם, בשולחן או באישורי הגעה פותחת את העריכה שלו','hall','האולם'],
-  ['כיסאות בצבע לפי מצב הגעה, ושולחן רזרבה בתכלת עם R גדול','hall','האולם'],
-  ['מספר עגול גדול בחלון השולחן, וסוג שולחן בהוספה','hall','האולם'],
-  ['הושבה אוטומטית שממלאת שולחן לפני שפותחת חדש, והתראה על שולחנות לא מלאים','hall','האולם'],
-  ['תפריט מפתח: תצוגת לקוח לפי חבילה, ודוגמאות רגיל או מלא','',''],
-  ['טקסטים ארוכים יורדים שורה לפי מילים, לא לפי אותיות','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
+  ['האפליקציה נפתחת תמיד בדף הבית','',''],
+  ['צבע התאריך לפי החבילה: בסיסי כחול-אפור, משולב כסף, פרימיום זהב','dev','לנסות בתפריט מפתח']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
 $('#betaList').addEventListener('click',e=>{const k=e.target.dataset.bgo;if(!k)return;$('#dBeta').close();
   if(k==='login'){const lg=$('#login');lg.querySelector('h1').textContent='מסודרים בקליק';lg.hidden=false;lShow(1);toast('תצוגה בלבד. לחיצה על המסך הכהה תסגור',3500);const cl=()=>{lg.hidden=true;lg.querySelector('h1').textContent='מסודרים בקליק';lg.removeEventListener('click',h)},h=ev=>{if(ev.target===lg)cl()};lg.addEventListener('click',h);return}
   if(k==='time')return twOpen(null,'שעת החופה');if(k==='det')return openDetails();if(k==='rsvp')return setTab('rsvp');if(k==='dev'){setView('dev');return}if(k==='hall')return setTab('hall')});
@@ -2059,6 +2053,7 @@ async function refreshEvents(){C.events=await api('/events')}
 async function openEvent(id){
   if(C.dirty){clearTimeout(pushT);await push()}
   const j=await api('/events/'+id);
+  setTimeout(homeAlways,0);
   S=fix(j.state);C.id=id;C.ver=j.version;C.base=JSON.stringify(j.state);C.meta=j.meta;C.dirty=false;C.labels=[];C.log=[];C.logMax=0;hist=[];fut=[];sel=null;
   ls('seating.ev',id);saveLocal();render();setSync('saved');await pullLog(false);
   requestAnimationFrame(()=>{settle()});
@@ -3109,6 +3104,7 @@ function renderHome(){}
 $('#ipBack').addEventListener('click',()=>setTimeout(backHome,0));
 // כשנכנסים לסימולציה מתחילים מדף הבית
 let homeOnce=false;function homeStart(){if(homeOnce||!B()||!S.event)return;homeOnce=true;setTab('home')}
+function homeAlways(){if(B2()&&S.event)setTab('home')}
 // טקסטים: ”דיילת” במקום ”מנהל אירוע”
 const HOST=[['#mgrSec h3','דיילת (ביום האירוע)'],['#mgrSec .hint','הדיילת מקבלת אפליקציה נפרדת: רשימת המוזמנים לסימון מי הגיע וכמה, וסקיצת האולם. היא לא רואה הודעות, מתנות או הגדרות.'],['#mgAdd','אישור דיילת'],['#bMgrView b','דיילת'],['#mgrLock','דיילת ביום האירוע כלולה בחבילת פרימיום. ']];
 function hostTexts(){const on=B();HOST.forEach(([q,t])=>{const el=$(q);if(!el)return;const n=[...el.childNodes].find(x=>x.nodeType===3&&x.textContent.trim())||el.firstChild;if(!n)return;
@@ -3167,7 +3163,7 @@ async function schNow(k){const row=SCH.find(x=>x[0]===k);if(!row)return;const [,
   if(!await soAsk('שליחה עכשיו',`<p>לשלוח עכשיו: <b>${l}</b>?</p><p class="hint">ההודעה תצא ל־${n} מוזמנים.</p>`,'כן, לשלוח עכשיו','ביטול'))return;
   schSave(k,{at:'now',manual:true,done:true});closeSched();try{if(history.state&&history.state.sch)history.back()}catch(e){}rv.kind=kind;renderRsvp();setTimeout(()=>$('#rvAll').click(),120)}
 // תאריך האירוע כמו כותרת
-function renderEvBig(){const b=$('#evBig'),on=B();b.hidden=!on;$('#evDate').classList.toggle('evhide',on);if(!on)return;const d=S.event.date;
+function renderEvBig(){const b=$('#evBig'),on=B();b.hidden=!on;b.className='evbig'+(B2()?' dp-'+myPkg():'');$('#evDate').classList.toggle('evhide',on);if(!on)return;const d=S.event.date;
   if(!d){b.innerHTML='<span class="ebn">בחירת תאריך</span><span class="ebs">מתי האירוע?</span>';return}
   const [y,m,dd]=d.split('-').map(Number),dt=new Date(y,m-1,dd);
   b.innerHTML=`<span class="ebn"><b>${dd}</b><i>.</i><b>${m}</b><i>.</i><b>${y}</b></span><span class="ebs">${dt.toLocaleDateString('he-IL',{weekday:'long'})} · ${dt.toLocaleDateString('he-IL',{day:'numeric',month:'long'})}</span>`}
