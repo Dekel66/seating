@@ -137,6 +137,12 @@ body.beta .gfbar{grid-template-columns:1fr}
 body.beta #glist{overflow-x:clip}body.beta #glist .gr{position:relative;touch-action:pan-y;transition:transform .2s ease}body.beta #glist .gr.swing{transition:none}
 .swbg{position:absolute;top:-1px;bottom:-1px;left:calc(100% + 8px);width:104px;min-height:0;border:0;border-radius:16px;background:#D93A2B;color:#fff;display:grid;place-items:center;align-content:center;gap:2px;font:600 14px var(--b);padding:0}
 .swbg span{font-size:13px}.swbg.armed{background:#A8231A;line-height:1.15}.swbg.armed b{font-size:14px}
+
+/* 9.7 סימולציה: ”מוזמנים ללא שולחן” באדום במקום כחול (רק הצבע) */
+body.b2 :is(#gSt,#rvF) .nofree{border-color:#D93A2B;color:#D93A2B}
+body.b2 :is(#gSt,#rvF) .nofree b{background:#D93A2B;color:#fff}
+body.b2 :is(#gSt,#rvF) .nofree[aria-pressed=true]{background:#D93A2B;color:#fff}
+body.b2 :is(#gSt,#rvF) .nofree[aria-pressed=true] b{background:#fff;color:#D93A2B}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -1089,7 +1095,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.6';
+const KEY='seating.v1',APP_VERSION='9.7';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1388,7 +1394,7 @@ function betaApply(){const on=B2();document.body.classList.toggle('beta',true);d
   document.title=on?'מסודרים בקליק':'מסודרים בקליק';twMark()}
 function setBeta(on){ls('seating.beta',on?'1':'');betaApply();render();if(document.body.dataset.view==='rsvp')renderRsvp();toast(on?'הסימולציה פעילה. רק אתה רואה את השינויים.':'הסימולציה כבויה');if(on)showBetaList()}
 function showBetaList(){const L=[
-  ['ברשימת המוזמנים: מחליקים שורה ימינה-שמאלה, מופיע ”מחיקה” באדום, ולפני המחיקה שאלה','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
+  ['”מוזמנים ללא שולחן” באדום במקום כחול, במוזמנים ובהגעה','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
 $('#betaList').addEventListener('click',e=>{const k=e.target.dataset.bgo;if(!k)return;$('#dBeta').close();
   if(k==='login'){const lg=$('#login');lg.querySelector('h1').textContent='מסודרים בקליק';lg.hidden=false;lShow(1);toast('תצוגה בלבד. לחיצה על המסך הכהה תסגור',3500);const cl=()=>{lg.hidden=true;lg.querySelector('h1').textContent='מסודרים בקליק';lg.removeEventListener('click',h)},h=ev=>{if(ev.target===lg)cl()};lg.addEventListener('click',h);return}
   if(k==='time')return twOpen(null,'שעת החופה');if(k==='det')return openDetails();if(k==='rsvp')return setTab('rsvp');if(k==='dev'){setView('dev');return}if(k==='hall')return setTab('hall')});
