@@ -147,6 +147,16 @@ body.beta :is(#gSt,#rvF) .nofree[aria-pressed=true] b{background:#fff;color:#D93
 /* 9.9 שיוכים שכבר נרשמו */
 .grpchips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-top:-4px;scrollbar-width:thin}
 .grpchips button{flex:0 0 auto;min-height:32px;padding:2px 12px;font-size:13.5px;border-radius:99px;white-space:nowrap}
+
+/* 9.10 סימולציה: בחירה מרובה */
+.multib{min-height:34px;padding:2px 12px;font-size:13.5px;border-radius:99px}
+#glist .gr.mon{padding-inline-start:44px;position:relative}
+#glist .gr.mon::before{content:'';position:absolute;inset-inline-start:12px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:7px;border:2px solid var(--line);background:var(--card)}
+#glist .gr.msel{background:light-dark(#E6F1FB,#1d3346)}#glist .gr.msel::before{background:var(--wine);border-color:var(--wine);box-shadow:inset 0 0 0 3px var(--card)}
+.mbar{position:fixed;inset-inline:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:70;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 30px -12px #14283A}
+.mbar b{flex:1 1 100%;font-size:14px}.mbar button{flex:1 1 auto;min-height:40px;font-size:14px}
+@media(min-width:901px){.mbar{bottom:16px;max-width:640px;margin-inline:auto}}
+body:not(.b2) .mbar{display:none!important}@media(max-width:900px){body:not([data-tab=guests]) .mbar{display:none!important}}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -943,6 +953,16 @@ body.locked{overflow:hidden}
   <p class="hint" id="saCnt"></p>
   <div class="btns"><button class="pri" id="saGo">הוספה</button><button id="saDel">הסרת התוספת מכולם</button><button class="ghost" id="saNo">ביטול</button></div>
 </div></dialog>
+<div class="mbar" id="mBar" hidden><b id="mCnt"></b><button type="button" class="pri" id="mEdit">שינוי שיוך או צד</button><button type="button" id="mAll">בחירת כל הרשימה</button><button type="button" class="ghost" id="mOff">סיום</button></div>
+<dialog id="dMulti"><div class="dlg">
+  <h2>שינוי ל־<span id="muN"></span> מוזמנים</h2>
+  <p class="hint">בוחרים מה לשנות. מה שלא בוחרים נשאר כמו שהוא.</p>
+  <div class="lbl">צד</div>
+  <div class="chips" id="muSide"></div>
+  <label>שיוך / קבוצה<input id="muGrp" placeholder="השאירו ריק כדי לא לשנות שיוך" autocomplete="off"></label>
+  <div class="grpchips" id="muChips"></div>
+  <div class="btns"><button class="pri" id="muGo">שמירה</button><button class="ghost" id="muNo">ביטול</button></div>
+</div></dialog>
 <dialog id="dBeta"><div class="dlg">
   <h2>מה בסימולציה</h2>
   <p class="hint" style="margin:0">כל מה שכאן מופיע רק אצלך. הלקוחות ממשיכים לראות את האפליקציה הרגילה עד שתאשר.</p>
@@ -1100,7 +1120,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.9';
+const KEY='seating.v1',APP_VERSION='9.10';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1332,6 +1352,7 @@ function renderGuests(){
   }
   if(declined.length)h+=`</div></section><section class="sd s-decl"><h3>לא מגיעים<small>${declined.length} הזמנות</small></h3><div>`+declined.map(g=>`<div class="gr s-${g.side} st-no${sel===g.id?' on':''}" data-guest="${g.id}"><span class="gn">${esc(g.name)}</span><span class="gc">${rb(g)}</span><span></span><button class="ed" data-edit="${g.id}" aria-label="עריכת ${esc(g.name)}">✎</button></div>`).join('');
   $('#glist').innerHTML=h+'</div></section>';
+  if(B2())markMulti();
   $('#groupsDL').innerHTML=[...new Set([...groups(),...(S.settings.groupHints||[])])].map(g=>`<option value="${esc(g)}">`).join('');
 }
 
@@ -1399,7 +1420,8 @@ function betaApply(){const on=B2();document.body.classList.toggle('beta',true);d
   document.title=on?'מסודרים בקליק':'מסודרים בקליק';twMark()}
 function setBeta(on){ls('seating.beta',on?'1':'');betaApply();render();if(document.body.dataset.view==='rsvp')renderRsvp();toast(on?'הסימולציה פעילה. רק אתה רואה את השינויים.':'הסימולציה כבויה');if(on)showBetaList()}
 function showBetaList(){const L=[
-  ['”מוזמנים ללא שולחן” באדום במקום כחול, במוזמנים ובהגעה','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
+  ['בלשונית מוזמנים: ”בחירה מרובה” — בוחרים כמה מוזמנים ומשנים לכולם שיוך או צד','',''],
+  ['בשיוך מופיעים רק השיוכים של הצד שנבחר','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
 $('#betaList').addEventListener('click',e=>{const k=e.target.dataset.bgo;if(!k)return;$('#dBeta').close();
   if(k==='login'){const lg=$('#login');lg.querySelector('h1').textContent='מסודרים בקליק';lg.hidden=false;lShow(1);toast('תצוגה בלבד. לחיצה על המסך הכהה תסגור',3500);const cl=()=>{lg.hidden=true;lg.querySelector('h1').textContent='מסודרים בקליק';lg.removeEventListener('click',h)},h=ev=>{if(ev.target===lg)cl()};lg.addEventListener('click',h);return}
   if(k==='time')return twOpen(null,'שעת החופה');if(k==='det')return openDetails();if(k==='rsvp')return setTab('rsvp');if(k==='dev'){setView('dev');return}if(k==='hall')return setTab('hall')});
@@ -1553,6 +1575,7 @@ function end(p,x,y){
 let tapAt=0;document.addEventListener('click',e=>{if(Date.now()-tapAt<500&&e.target.closest('dialog[open]')){e.preventDefault();e.stopPropagation();tapAt=0}},true);
 function tap(p){tapAt=Date.now();
   if(p.kind==='guest'){if(B()&&!p.el.closest('#guests')){sel=null;return openGuest(p.id)}
+    if(B2()&&ui.multi&&p.el.closest('#guests')){toggleM(p.id);return}
     if(B()){const q=p.tg&&p.tg.closest&&p.tg.closest('#guests .rb,#guests .tp');if(q)return quickPick(p.id,q.classList.contains('rb')?'st':'tb')}
     sel=sel===p.id?null:p.id;render();if(B()&&sel)toast(`${gById(sel).name}: עכשיו בוחרים שולחן באולם`);if(sel&&matchMedia('(max-width:900px)').matches&&p.el.closest('#guests'))setTab('hall');return}
   if(p.kind==='decor')return openDecor(p.id);
@@ -3117,7 +3140,7 @@ requestAnimationFrame(settle);
 let SW=null;
 function swGone(r){setTimeout(()=>{if(!r.classList.contains('swo')&&!r.classList.contains('swing'))r.querySelector('.swbg')?.remove()},230)}
 function swClose(except){$$('#glist .gr.swo').forEach(r=>{if(r!==except){r.classList.remove('swo');r.style.transform='';swGone(r)}})}
-$('#glist').addEventListener('touchstart',e=>{const r=e.target.closest('.gr[data-guest]');if(!r||e.target.closest('.swbg'))return;const t=e.touches[0];
+$('#glist').addEventListener('touchstart',e=>{if(B2()&&ui.multi)return;const r=e.target.closest('.gr[data-guest]');if(!r||e.target.closest('.swbg'))return;const t=e.touches[0];
   SW={r,x0:t.clientX,y0:t.clientY,dx:0,on:false,base:r.classList.contains('swo')?-SWW:0};swClose(r)},{passive:true});
 const SWW=112;
 $('#glist').addEventListener('touchmove',e=>{if(!SW)return;const t=e.touches[0],dx=t.clientX-SW.x0,dy=t.clientY-SW.y0;
@@ -3135,12 +3158,39 @@ $('#glist').addEventListener('click',async e=>{const b=e.target.closest('.swbg')
 
 /* 9.9: שיוך / קבוצה — רשימה של כל השיוכים שכבר נרשמו, לבחירה בלחיצה */
 function grpChips(){const box=$('#gGrpChips');if(!box)return;const v=$('#gGroup').value.trim(),cnt={};
-  for(const g of S.guests)if(g.group)cnt[g.group]=(cnt[g.group]||0)+1;for(const h of S.settings.groupHints||[])if(!cnt[h])cnt[h]=0;
-  const L=Object.keys(cnt).filter(k=>!v||k===v||k.includes(v)).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'he'));
+  const sd=B2()?$('#gSide').value:'';for(const g of S.guests)if(g.group&&(!sd||g.side===sd))cnt[g.group]=(cnt[g.group]||0)+1;if(!sd)for(const h of S.settings.groupHints||[])if(!cnt[h])cnt[h]=0;
+  let L=Object.keys(cnt).filter(k=>!v||k===v||k.includes(v));if(B2()&&!L.length)L=Object.keys(cnt);L.sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'he'));
   box.innerHTML=L.map(k=>`<button type="button" data-grp="${esc(k)}" aria-pressed="${k===v}">${esc(k)}</button>`).join('');box.hidden=!L.length}
-$('#gGroup').addEventListener('input',grpChips);
+$('#gGroup').addEventListener('input',grpChips);$('#gSide').addEventListener('change',grpChips);
 $('#gGrpChips').addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(!b)return;const i=$('#gGroup');i.value=b.dataset.grp;i.dispatchEvent(new Event('change',{bubbles:true}));grpChips()});
 new MutationObserver(()=>{if($('#dGuest').open)grpChips()}).observe($('#dGuest'),{attributes:true,attributeFilter:['open']});
+
+
+/* ---------- סימולציה 9.10: בחירת כמה מוזמנים ושינוי שיוך או צד לכולם ---------- */
+const MS=new Set();
+function markMulti(){$$('#glist .gr[data-guest]').forEach(r=>{r.classList.toggle('mon',!!ui.multi);r.classList.toggle('msel',MS.has(r.dataset.guest))});
+  const bar=$('#mBar');bar.hidden=!ui.multi;if(ui.multi)$('#mCnt').textContent=MS.size?`נבחרו ${MS.size}`:'בוחרים מוזמנים בלחיצה';$('#mEdit').disabled=!MS.size;
+  const t=$('#gSt [data-multi]');if(t)t.setAttribute('aria-pressed',!!ui.multi)}
+function toggleM(id){MS.has(id)?MS.delete(id):MS.add(id);markMulti()}
+function multiOn(on){ui.multi=on;MS.clear();sel=null;renderGuests()}
+const _renderGst=renderGst;renderGst=function(){_renderGst();if(!B2())return;const row=$('#gSt .frow');if(row&&!row.querySelector('[data-multi]'))row.insertAdjacentHTML('beforeend',`<button type="button" class="multib" data-multi aria-pressed="${!!ui.multi}">☑ בחירה מרובה</button>`)};
+$('#gSt').addEventListener('click',e=>{if(e.target.closest('[data-multi]')){e.stopPropagation();multiOn(!ui.multi)}},true);
+$('#mOff').addEventListener('click',()=>multiOn(false));
+$('#mAll').addEventListener('click',()=>{$$('#glist .gr[data-guest]').forEach(r=>MS.add(r.dataset.guest));markMulti()});
+let muSd='';
+function muChips(){const v=$('#muGrp').value.trim(),cnt={};for(const g of S.guests)if(g.group&&(!muSd||g.side===muSd))cnt[g.group]=(cnt[g.group]||0)+1;
+  let L=Object.keys(cnt).filter(k=>!v||k===v||k.includes(v));if(B2()&&!L.length)L=Object.keys(cnt);L.sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'he'));
+  $('#muChips').innerHTML=L.map(k=>`<button type="button" data-grp="${esc(k)}" aria-pressed="${k===v}">${esc(k)}</button>`).join('');$('#muChips').hidden=!L.length}
+function muRender(){$('#muSide').innerHTML=[['','בלי שינוי'],...SIDES.map(x=>[x,sideName(x)])].map(([k,l])=>`<button type="button" data-musd="${k}" aria-pressed="${muSd===k}">${esc(l)}</button>`).join('');muChips()}
+$('#mEdit').addEventListener('click',()=>{if(!MS.size)return;muSd='';$('#muGrp').value='';$('#muN').textContent=MS.size;muRender();$('#dMulti').showModal()});
+$('#muSide').addEventListener('click',e=>{const b=e.target.closest('[data-musd]');if(!b)return;muSd=b.dataset.musd;muRender()});
+$('#muGrp').addEventListener('input',muChips);
+$('#muChips').addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(!b)return;$('#muGrp').value=b.dataset.grp;muChips()});
+$('#muNo').addEventListener('click',()=>$('#dMulti').close());
+$('#muGo').addEventListener('click',()=>{const grp=$('#muGrp').value.trim(),sd=muSd,ids=new Set(MS);if(!grp&&!sd)return toast('לא נבחר מה לשנות');
+  const what=[sd&&`צד: ${sideName(sd)}`,grp&&`שיוך: ${grp}`].filter(Boolean).join(', ');
+  commit(()=>{for(const g of S.guests)if(ids.has(g.id)){if(sd)g.side=sd;if(grp)g.group=grp}},`שינה/תה ל־${ids.size} מוזמנים (${what})`);
+  $('#dMulti').close();toast(`עודכנו ${ids.size} מוזמנים: ${what}`);MS.clear();markMulti()});
 
 /* ---------- סימולציה 8.3 ---------- */
 const BZ='ובן/בת הזוג';
