@@ -1,5 +1,5 @@
 // טוען תמיד את הגרסה החדשה מהשרת, ושומר עותק לשימוש בלי אינטרנט
-const C='seating-rt-v1';
+const C='seating-rt-v2';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
