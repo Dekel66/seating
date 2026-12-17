@@ -143,6 +143,10 @@ body.beta :is(#gSt,#rvF) .nofree{border-color:#D93A2B;color:#D93A2B}
 body.beta :is(#gSt,#rvF) .nofree b{background:#D93A2B;color:#fff}
 body.beta :is(#gSt,#rvF) .nofree[aria-pressed=true]{background:#D93A2B;color:#fff}
 body.beta :is(#gSt,#rvF) .nofree[aria-pressed=true] b{background:#fff;color:#D93A2B}
+
+/* 9.9 שיוכים שכבר נרשמו */
+.grpchips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-top:-4px;scrollbar-width:thin}
+.grpchips button{flex:0 0 auto;min-height:32px;padding:2px 12px;font-size:13.5px;border-radius:99px;white-space:nowrap}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -779,6 +783,7 @@ body.locked{overflow:hidden}
   <div class="row"><label>כמה נפשות<input id="gCount" type="number" min="1" max="40" value="1" inputmode="numeric"></label>
   <label>צד<select id="gSide"></select></label></div>
   <label>שיוך / קבוצה<input id="gGroup" list="groupsDL" placeholder="למשל: משפחת לוי, חברים מהצבא" autocomplete="off"></label>
+  <div class="grpchips" id="gGrpChips" aria-label="שיוכים שכבר נרשמו"></div>
   <label>קירבה<select id="gClose"></select></label>
   <div class="row" style="align-items:end"><label>טלפון<input id="gPhone" type="tel" inputmode="tel"></label><button type="button" id="gCt" style="flex:0 0 auto">מאנשי הקשר</button></div>
   <div class="tpick"><div class="tph"><b>שולחן</b><span id="gTsel"></span><select id="gTable" hidden></select><button type="button" id="gTnone">ללא שולחן</button></div><div id="gMap" class="tmap"></div><small class="hint">לוחצים על שולחן בסקיצה. ירוק = יש מקום, אדום = מלא.</small></div>
@@ -1095,7 +1100,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.8';
+const KEY='seating.v1',APP_VERSION='9.9';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -3126,6 +3131,16 @@ $('#glist').addEventListener('click',async e=>{const b=e.target.closest('.swbg')
   e.stopPropagation();const r=b.closest('.gr'),id=r.dataset.guest,g=gById(id);if(!g)return;
   if(b.dataset.armed!=='1'){b.dataset.armed='1';b.classList.add('armed');b.innerHTML='<span>למחיקה</span><b>לחצו שוב</b>';return}
   if(sel===id)sel=null;commit(()=>{S.guests=S.guests.filter(x=>x.id!==id)},`מחק/ה את ${g.name}`);toast('המוזמן נמחק. אפשר לבטל.')},true);
+
+
+/* 9.9: שיוך / קבוצה — רשימה של כל השיוכים שכבר נרשמו, לבחירה בלחיצה */
+function grpChips(){const box=$('#gGrpChips');if(!box)return;const v=$('#gGroup').value.trim(),cnt={};
+  for(const g of S.guests)if(g.group)cnt[g.group]=(cnt[g.group]||0)+1;for(const h of S.settings.groupHints||[])if(!cnt[h])cnt[h]=0;
+  const L=Object.keys(cnt).filter(k=>!v||k===v||k.includes(v)).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'he'));
+  box.innerHTML=L.map(k=>`<button type="button" data-grp="${esc(k)}" aria-pressed="${k===v}">${esc(k)}</button>`).join('');box.hidden=!L.length}
+$('#gGroup').addEventListener('input',grpChips);
+$('#gGrpChips').addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(!b)return;const i=$('#gGroup');i.value=b.dataset.grp;i.dispatchEvent(new Event('change',{bubbles:true}));grpChips()});
+new MutationObserver(()=>{if($('#dGuest').open)grpChips()}).observe($('#dGuest'),{attributes:true,attributeFilter:['open']});
 
 /* ---------- סימולציה 8.3 ---------- */
 const BZ='ובן/בת הזוג';
