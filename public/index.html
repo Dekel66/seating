@@ -163,6 +163,8 @@ body.beta :is(#gSt,#rvF) .nofree[aria-pressed=true] b{background:#fff;color:#D93
 body.b2 #glist .gr.noph{background:light-dark(#FFF4C2,#4A4220)}
 .minei{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.minei>div{flex:1 1 200px;display:grid;gap:2px}.minei small{color:var(--mute)}.minei button{min-height:38px}
 #muTb{width:100%}
+
+.giftreset{width:100%;min-height:46px;background:#D93A2B;color:#fff;border-color:#D93A2B;font-weight:600}.giftreset.armed{background:#A8231A;border-color:#A8231A}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -620,6 +622,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
     <div class="gbars" id="gfBars"></div>
   </div>
   <div class="row" style="margin:10px 0"><button class="pri" id="bXlGifts">ייצוא המתנות והכסף לאקסל</button></div>
+  <div class="row b2only" style="margin:0 0 10px"><button type="button" class="giftreset" id="bGiftReset">איפוס מתנות</button></div>
   <div class="gfbar"><input id="gfQ" type="search" placeholder="חיפוש לפי שם, טלפון או שיוך"><select id="gfStatus"><option value="all">כולם</option><option value="paid">רק מי שנתן</option><option value="none">רק מי שעוד לא נרשם</option></select><select id="gfGroup"></select><button class="pri" id="gfAdd">מתנה ממי שלא ברשימה</button></div>
   <div class="chips" id="gfSide"></div>
   <p class="gfsum" id="gfFiltered"></p>
@@ -1136,7 +1139,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.14';
+const KEY='seating.v1',APP_VERSION='9.15';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1439,7 +1442,8 @@ function showBetaList(){const L=[
   ['בחירה מרובה: אפשר לשנות גם מצב הגעה ושולחן','',''],
   ['תפריט מפתח: ”האזור האישי שלי” עם האירועים שלך והשותפים בכל אחד','',''],
   ['מוזמן בלי מספר טלפון מסומן בצהוב ברשימה','',''],
-  ['כפילויות: רק טלפון זהה לגמרי או שמות דומים (בלי ”טלפון כמעט זהה”)','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
+  ['כפילויות: רק טלפון זהה לגמרי או שמות דומים (בלי ”טלפון כמעט זהה”)','',''],
+  ['לשונית מתנות: כפתור אדום ”איפוס מתנות” בלחיצה כפולה','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
 $('#betaList').addEventListener('click',e=>{const k=e.target.dataset.bgo;if(!k)return;$('#dBeta').close();
   if(k==='login'){const lg=$('#login');lg.querySelector('h1').textContent='מסודרים בקליק';lg.hidden=false;lShow(1);toast('תצוגה בלבד. לחיצה על המסך הכהה תסגור',3500);const cl=()=>{lg.hidden=true;lg.querySelector('h1').textContent='מסודרים בקליק';lg.removeEventListener('click',h)},h=ev=>{if(ev.target===lg)cl()};lg.addEventListener('click',h);return}
   if(k==='time')return twOpen(null,'שעת החופה');if(k==='det')return openDetails();if(k==='rsvp')return setTab('rsvp');if(k==='dev'){setView('dev');return}if(k==='hall')return setTab('hall')});
@@ -3156,6 +3160,14 @@ requestAnimationFrame(settle);
 
 
 /* ---------- סימולציה 9.14 ---------- */
+// איפוס מתנות: לחיצה ראשונה מבקשת לחיצה נוספת, לחיצה שנייה מאפסת
+let grArm=0;
+$('#bGiftReset').addEventListener('click',()=>{const b=$('#bGiftReset');const n=S.guests.filter(g=>g.gift).length+(S.gifts||[]).length;
+  if(!n){toast('אין מתנות לאפס');return}
+  if(Date.now()-grArm>4000){grArm=Date.now();b.classList.add('armed');b.textContent='לאיפוס כל המתנות לחצו שוב';setTimeout(()=>{if(Date.now()-grArm>=4000){b.classList.remove('armed');b.textContent='איפוס מתנות'}},4100);return}
+  grArm=0;b.classList.remove('armed');b.textContent='איפוס מתנות';
+  commit(()=>{for(const g of S.guests)delete g.gift;S.gifts=[]},`איפס/ה את כל המתנות (${n})`);toast('כל המתנות אופסו. אפשר לבטל בכפתור ”ביטול פעולה”.')});
+
 // בחירה מרובה: גם מצב הגעה ושולחן
 let muSt=null;
 function muStRender(){$('#muSt').innerHTML=[[null,'בלי שינוי'],['yes','מגיע/ה'],['maybe','אולי'],['no','לא מגיע/ה'],['','לא ענה']].map(([k,l])=>`<button type="button" data-must="${k==null?'_':k}" aria-pressed="${muSt===k}">${l}</button>`).join('')}

@@ -65,6 +65,10 @@ with sync_playwright() as p:
     E(h,"$('#mOff').click()");check('בלי ”טלפון כמעט זהה”',E(h,"!simil({name:'א ב',phone:'0501234567'},{name:'ג ד',phone:'0501234568'})"))
     E(h,"$('#devPill').click()");h.wait_for_timeout(300);E(h,"$('#bMine').click()");h.wait_for_timeout(800);E(h,"$('#mineAdd').click()");h.wait_for_timeout(800)
     check('אזור אישי: הוספת האירוע הפתוח',E(h,"$('#dMine').open&&document.querySelectorAll('#mineList .minei').length")==1);E(h,"$('#dMine').close();setBeta(false)")
+    # 9.15 (סימולציה): איפוס מתנות בלחיצה כפולה
+    E(h,"setBeta(true)");h.wait_for_timeout(300);E(h,"document.querySelectorAll('dialog[open]').forEach(d=>d.close());commit(()=>{S.guests[0].gift={amount:500,method:''}},'x');setTab('gifts')");h.wait_for_timeout(400)
+    E(h,"$('#bGiftReset').click()");check('איפוס מתנות: לחיצה ראשונה לא מאפסת',E(h,"S.guests.some(g=>g.gift)"))
+    E(h,"$('#bGiftReset').click()");check('איפוס מתנות: לחיצה שנייה מאפסת',E(h,"!S.guests.some(g=>g.gift)&&!(S.gifts||[]).length"));E(h,"setBeta(false)")
     check('אין שגיאות בדף',not errs)
     if errs:print(errs)
     b.close()
