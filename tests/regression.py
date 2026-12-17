@@ -1,0 +1,62 @@
+# 🧪 בדיקות רגרסיה: כל דבר שכבר עובד חייב להמשיך לעבוד. מריצים לפני כל עדכון: bash tests/run.sh
+# אם בדיקה נכשלת — לא מעלים לאוויר.
+import os,sys
+from playwright.sync_api import sync_playwright
+A=['--host-resolver-rules=MAP seating.test 127.0.0.1','--unsafely-treat-insecure-origin-as-secure=http://seating.test:8791']
+K=os.environ.get('DEVKEY') or open('/tmp/devkey.txt').read().strip();U='http://seating.test:8791/'
+FAIL=[];OK=[]
+def check(name,cond):(OK if cond else FAIL).append(name);print(('✅ ' if cond else '❌ ')+name)
+E=lambda h,x:h.evaluate('x=>window.__ev(x)',x)
+def tapel(h,sel,i=0):
+    E(h,f"document.querySelectorAll({sel!r})[{i}].scrollIntoView({{block:'center'}})");h.wait_for_timeout(150);bb=h.locator(sel).nth(i).bounding_box();h.touchscreen.tap(bb['x']+bb['width']/2,bb['y']+bb['height']/2);h.wait_for_timeout(350)
+def swipe(h,i):
+    return h.evaluate("""i=>{const r=document.querySelectorAll('#glist .gr[data-guest]')[i];r.scrollIntoView({block:'center'});const b=r.getBoundingClientRect(),y=b.top+b.height/2,T=x=>new Touch({identifier:1,target:r,clientX:x,clientY:y});
+    r.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,cancelable:true,touches:[T(300)]}));for(let x=290;x>=150;x-=20)r.dispatchEvent(new TouchEvent('touchmove',{bubbles:true,cancelable:true,touches:[T(x)]}));
+    r.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:true,touches:[]}));return r.dataset.guest}""",i)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=A);errs=[]
+    # --- כניסת לקוח בקוד ---
+    c=b.new_context(viewport={'width':390,'height':844}).new_page();c.on('pageerror',lambda e:errs.append('C:'+str(e)))
+    c.goto(U);c.wait_for_timeout(2000);check('מסך כניסה ללקוח',c.is_visible('#login'))
+    c.fill('#lPhone','050-1234567');c.click('#lGo');c.wait_for_timeout(1200);check('טלפון לא מאושר נחסם',bool(c.inner_text('#lErr').strip()))
+    d=b.new_context(viewport={'width':1280,'height':900}).new_page();d.on('pageerror',lambda e:errs.append('D:'+str(e)))
+    d.goto(U+'#dev='+K);d.wait_for_timeout(2500)
+    if d.is_visible('#dType'):d.click('#wzTiles [data-ty=wedding]');d.click('#wzNext');d.fill('#wz_f_bride','א');d.fill('#wz_f_groom','ב');d.click('#wzGo');d.wait_for_timeout(1500)
+    d.click('#devPill');d.wait_for_timeout(300);d.click('#bDevPanel');d.wait_for_timeout(1500)
+    d.fill('#clPhone','0501234567');d.fill('#clName','נועה ואיתי');d.click('#fClAdd button');d.wait_for_timeout(500);d.click('#ppList [data-pp=combo]');d.wait_for_timeout(1200)
+    check('הוספת לקוח עם חבילה',E(d,"CL.clients.some(x=>x.phone==='0501234567'&&x.pkg==='combo')"))
+    c.click('#lGo');c.wait_for_timeout(1200);E(d,"renderClients(true)");d.wait_for_timeout(1200)
+    code=d.locator('.cli[data-ph="0501234567"] .otpbox .clcode').inner_text();c.fill('#lCode',code);c.wait_for_timeout(3500)
+    check('לקוח נכנס עם קוד',not c.is_visible('#login'))
+    # --- מצב מפתח בטלפון ---
+    h=b.new_context(viewport={'width':390,'height':844},device_scale_factor=1,has_touch=True,is_mobile=True,locale='he-IL').new_page();h.on('pageerror',lambda e:errs.append('M:'+str(e)))
+    h.goto(U+'#dev='+K);h.wait_for_timeout(2500);E(h,"applyNew(demoBig('wedding','reg'),'x','demo')");h.wait_for_timeout(1500)
+    h.reload();h.wait_for_timeout(3000);E(h,"document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
+    check('פתיחה בדף הבית',E(h,"document.body.dataset.view")=='home')
+    # כפתור הסימולציה דרך הממשק
+    E(h,"$('#devPill').click()");h.wait_for_timeout(300);E(h,"$('#bBeta').click()");h.wait_for_timeout(500);E(h,"document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
+    check('כפתור הסימולציה מדליק',E(h,"document.body.classList.contains('b2')&&!$('#betaBar').hidden"))
+    E(h,"$('#devPill').click()");h.wait_for_timeout(300);E(h,"$('#bBeta').click()");h.wait_for_timeout(500);E(h,"document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
+    check('כפתור הסימולציה מכבה',E(h,"!document.body.classList.contains('b2')&&$('#betaBar').hidden"))
+    E(h,"setTab('guests')");h.wait_for_timeout(500)
+    # שינוי מהיר של מצב הגעה בנגיעה
+    tapel(h,'#glist .gr .rb',3);check('חלון שינוי מצב הגעה נשאר פתוח',E(h,"$('#dQuick').open"));E(h,"$('#dQuick').open&&$('#dQuick').close()")
+    tapel(h,'#glist .gr .tp',3);check('חלון שינוי שולחן נשאר פתוח',E(h,"$('#dQuick').open"));E(h,"$('#dQuick').open&&$('#dQuick').close()")
+    # מחיקה בהחלקה
+    n0=E(h,"S.guests.length");swipe(h,1);h.wait_for_timeout(300);check('החלקה מציגה מחיקה',h.locator('#glist .swbg').count()==1)
+    E(h,"$('#glist .swbg').click()");h.wait_for_timeout(200);check('לחיצה ראשונה לא מוחקת',E(h,"S.guests.length")==n0 and not E(h,"$('#dSendOk').open"))
+    E(h,"$('#glist .swbg').click()");h.wait_for_timeout(300);check('לחיצה שנייה מוחקת',E(h,"S.guests.length")==n0-1)
+    # בחירה מרובה
+    E(h,"$('#gSt [data-multi]').click()");h.wait_for_timeout(300);tapel(h,'#glist .gr .gn',0);tapel(h,'#glist .gr .gn',1)
+    check('בחירה מרובה בנגיעה',E(h,"MS.size")==2)
+    E(h,"$('#mAll').click()");check('בחירת כל הרשימה',E(h,"MS.size")==E(h,"document.querySelectorAll('#glist .gr[data-guest]').length"))
+    E(h,"$('#mAll').click()");check('לחיצה נוספת מבטלת הכל',E(h,"MS.size")==0)
+    tapel(h,'#glist .gr .gn',0);E(h,"$('#mEdit').click()");h.wait_for_timeout(300);E(h,"$('#muSide [data-musd=groom]').click()");h.fill('#muGrp','בדיקה');E(h,"$('#muGo').click()");h.wait_for_timeout(300)
+    check('שינוי שיוך וצד לכמה מוזמנים',E(h,"S.guests.filter(g=>g.group==='בדיקה'&&g.side==='groom').length")==1)
+    E(h,"$('#mOff').click()")
+    # שיוכים בחלון מוזמן
+    E(h,"openGuest(null)");h.wait_for_timeout(400);check('רשימת שיוכים בחלון מוזמן',h.locator('#gGrpChips button').count()>0);E(h,"$('#dGuest').close()")
+    check('אין שגיאות בדף',not errs)
+    if errs:print(errs)
+    b.close()
+print(f'\n{len(OK)} עברו, {len(FAIL)} נכשלו');sys.exit(1 if FAIL else 0)
