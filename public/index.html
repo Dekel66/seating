@@ -165,6 +165,11 @@ body.beta #glist .gr.noph{background:light-dark(#FFF4C2,#4A4220)}
 #muTb{width:100%}
 
 .giftreset{width:100%;min-height:46px;background:#D93A2B;color:#fff;border-color:#D93A2B;font-weight:600}.giftreset.armed{background:#A8231A;border-color:#A8231A}
+
+/* 9.17 */
+.simonly{display:none}body.b2 .simonly{display:block}
+.wacode{background:var(--soft);border-radius:10px;padding:8px 10px;font:500 13px ui-monospace,monospace;word-break:break-all;user-select:all;margin:4px 0}
+#waCard label{display:grid;gap:4px;margin:6px 0}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -708,6 +713,18 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
         <b>משולב</b><input id="prC0" type="number" min="0" step="1" inputmode="decimal" aria-label="משולב, מחיר קבוע"><input id="prC" type="number" min="0" step="0.5" inputmode="decimal" aria-label="משולב, לכל טלפון">
         <b>פרימיום</b><input id="prP0" type="number" min="0" step="1" inputmode="decimal" aria-label="פרימיום, מחיר קבוע"><input id="prP" type="number" min="0" step="0.5" inputmode="decimal" aria-label="פרימיום, לכל טלפון">
       </div><button type="button" id="prSave">שמירת המחירים</button><p class="devnote">המחירים לא מוצגים ללקוחות בשום מקום.</p></details>
+      <details class="clset simonly" id="waCard"><summary>וואטסאפ אוטומטי (API של מטא)</summary>
+        <p class="devnote">את הפרטים מעתיקים מ־developers.facebook.com ← האפליקציה שלך ← WhatsApp ← API Setup. המפתח נשמר רק בשרת ולא מוצג שוב.</p>
+        <label>Phone number ID (מזהה המספר)<input id="waPhone" inputmode="numeric" autocomplete="off" dir="ltr"></label>
+        <label>WhatsApp Business Account ID<input id="waWaba" inputmode="numeric" autocomplete="off" dir="ltr"></label>
+        <label>מפתח גישה (Access token)<input id="waToken" type="password" autocomplete="off" dir="ltr" placeholder="מדביקים כאן. נשמר רק בשרת"></label>
+        <label>App secret (לא חובה, לאבטחת עדכונים ממטא)<input id="waSecret" type="password" autocomplete="off" dir="ltr"></label>
+        <div class="row"><button type="button" class="pri" id="waSave">שמירה</button><button type="button" id="waCheck">בדיקת חיבור</button></div>
+        <div id="waInfo" class="devnote"></div>
+        <div class="row"><input id="waTo" inputmode="tel" placeholder="מספר לבדיקה, למשל 0501234567"><button type="button" id="waTest">שליחת הודעת בדיקה</button></div>
+        <details><summary>כתובת לעדכונים ממטא (Webhook)</summary><p class="devnote">ב־WhatsApp ← Configuration מדביקים:</p><p dir="ltr" class="wacode" id="waHookUrl"></p><p class="devnote">Verify token:</p><p dir="ltr" class="wacode" id="waVerify"></p></details>
+        <details><summary>יומן שליחות ועדכונים</summary><div id="waLog" class="devnote"></div></details>
+      </details>
       <details class="clset"><summary>אירועים בלי לקוח</summary><div id="clOrph"></div></details>
       <details class="clset"><summary>איך הקוד מגיע ללקוח</summary>
         <p class="devnote">בלי הגדרה, הקוד מופיע כאן בכרטיס של הלקוח ובמייל אליך, ושולחים אותו בלחיצה על ”וואטסאפ”. אפשר גם לשלוח ב-SMS דרך Brevo, אחרי רכישת קרדיט SMS בחשבון שלך שם.</p>
@@ -1139,7 +1156,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.16';
+const KEY='seating.v1',APP_VERSION='9.17';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1439,11 +1456,7 @@ function betaApply(){const on=B2();document.body.classList.toggle('beta',true);d
   document.title=on?'מסודרים בקליק':'מסודרים בקליק';twMark()}
 function setBeta(on){ls('seating.beta',on?'1':'');betaApply();render();if(document.body.dataset.view==='rsvp')renderRsvp();toast(on?'הסימולציה פעילה. רק אתה רואה את השינויים.':'הסימולציה כבויה');if(on)showBetaList()}
 function showBetaList(){const L=[
-  ['בחירה מרובה: אפשר לשנות גם מצב הגעה ושולחן','',''],
-  ['תפריט מפתח: ”האזור האישי שלי” עם האירועים שלך והשותפים בכל אחד','',''],
-  ['מוזמן בלי מספר טלפון מסומן בצהוב ברשימה','',''],
-  ['כפילויות: רק טלפון זהה לגמרי או שמות דומים (בלי ”טלפון כמעט זהה”)','',''],
-  ['לשונית מתנות: כפתור אדום ”איפוס מתנות” בלחיצה כפולה','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
+  ['לוח מערכת: ”וואטסאפ אוטומטי (API של מטא)” — מדביקים את הפרטים, בודקים חיבור ושולחים הודעת בדיקה','dev','לוח המערכת']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
 $('#betaList').addEventListener('click',e=>{const k=e.target.dataset.bgo;if(!k)return;$('#dBeta').close();
   if(k==='login'){const lg=$('#login');lg.querySelector('h1').textContent='מסודרים בקליק';lg.hidden=false;lShow(1);toast('תצוגה בלבד. לחיצה על המסך הכהה תסגור',3500);const cl=()=>{lg.hidden=true;lg.querySelector('h1').textContent='מסודרים בקליק';lg.removeEventListener('click',h)},h=ev=>{if(ev.target===lg)cl()};lg.addEventListener('click',h);return}
   if(k==='time')return twOpen(null,'שעת החופה');if(k==='det')return openDetails();if(k==='rsvp')return setTab('rsvp');if(k==='dev'){setView('dev');return}if(k==='hall')return setTab('hall')});
@@ -3158,6 +3171,23 @@ requestAnimationFrame(settle);
 
 
 
+
+
+/* ---------- סימולציה 9.17: וואטסאפ אוטומטי (API) ---------- */
+async function waLoad(){try{const w=await api('/admin/wa');$('#waPhone').value=w.phoneId;$('#waWaba').value=w.wabaId;$('#waToken').value='';$('#waSecret').value='';
+  $('#waToken').placeholder=w.hasToken?'שמור ✓ (מדביקים חדש רק כדי להחליף)':'מדביקים כאן. נשמר רק בשרת';$('#waSecret').placeholder=w.hasSecret?'שמור ✓':'';
+  $('#waHookUrl').textContent=location.origin+'/wa/webhook';$('#waVerify').textContent=w.verify||'נוצר אחרי השמירה הראשונה'}catch(e){}}
+$('#waCard').addEventListener('toggle',()=>{if($('#waCard').open)waLoad()});
+$('#waSave').addEventListener('click',async()=>{const body={phoneId:$('#waPhone').value.trim(),wabaId:$('#waWaba').value.trim()};const t=$('#waToken').value.trim(),sc=$('#waSecret').value.trim();if(t)body.token=t;if(sc)body.appSecret=sc;
+  try{await api('/admin/wa',{method:'POST',body});toast('נשמר');waLoad()}catch(e){toast('השמירה לא הצליחה')}});
+$('#waCheck').addEventListener('click',async()=>{$('#waInfo').textContent='בודק…';try{const r=await api('/admin/wastatus');
+  if(!r.ok){$('#waInfo').textContent='❌ '+(r.error||r.phone?.error?.message||'לא מחובר');return}const ph=r.phone;
+  const tp=Array.isArray(r.templates)?r.templates.map(t=>`${t.name} (${t.status==='APPROVED'?'מאושרת':t.status})`).join(', '):'';
+  $('#waInfo').innerHTML=`✅ מחובר: <b dir="ltr">${esc(ph.display_phone_number||'')}</b> · ${esc(ph.verified_name||'')}<br>אימות המספר: ${esc(ph.code_verification_status||'—')} · איכות: ${esc(ph.quality_rating||'—')} · אישור השם: ${esc(ph.name_status||'—')}${tp?'<br>תבניות: '+esc(tp):''}`}catch(e){$('#waInfo').textContent='❌ הבדיקה לא הצליחה'}});
+$('#waTest').addEventListener('click',async()=>{const to=$('#waTo').value.trim();if(!to)return toast('צריך מספר לבדיקה');try{const r=await api('/admin/watest',{method:'POST',body:{to}});
+  toast(r.ok?'ההודעה נשלחה. בדקו את הוואטסאפ במספר הזה':'השליחה נכשלה: '+(r.error||''));waLogLoad()}catch(e){toast('השליחה נכשלה')}});
+async function waLogLoad(){try{const {log}=await api('/admin/walog');$('#waLog').innerHTML=log.length?log.map(x=>`<div dir="rtl">${new Date(x.t).toLocaleString('he-IL')} · ${x.kind==='send'?(x.ok?'נשלח ל':'נכשל ל'):x.kind==='status'?'עדכון ל':'תשובה מ'}<span dir="ltr">${esc(x.to||x.from||'')}</span> ${esc(x.status||x.text||x.err||'')}</div>`).join(''):'עוד אין רשומות'}catch(e){}}
+$('#waLog').closest('details').addEventListener('toggle',e=>{if(e.target.open)waLogLoad()});
 
 /* ---------- סימולציה 9.14 ---------- */
 // איפוס מתנות: לחיצה ראשונה מבקשת לחיצה נוספת, לחיצה שנייה מאפסת

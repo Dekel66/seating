@@ -38,6 +38,8 @@ export default {
       const email = await userEmail(request, env, pin);
       return json({ ok: true, app: 'seating', login: email ? 'access' : 'phone' });
     }
+    // וואטסאפ אוטומטי: מטא שולחת לכאן אימות, עדכוני מסירה ותשובות של מוזמנים
+    if (p === '/wa/webhook') return store().fetch(new Request('https://internal/__wa' + url.search, { method: request.method, headers: { 'x-hub-signature-256': request.headers.get('x-hub-signature-256') || '' }, body: request.method === 'POST' ? await request.text() : undefined }));
     if (p.startsWith('/i/')) return store().fetch(new Request(request.url, { method: 'GET' }));
     // אפליקציית מנהל האירוע: דף נפרד לגמרי מהאפליקציה של הלקוח
     if (p === '/m' || p.startsWith('/m/')) return env.ASSETS.fetch(new Request(new URL('/manager', url), request));
