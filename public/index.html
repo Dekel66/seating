@@ -1120,12 +1120,12 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.10';
+const KEY='seating.v1',APP_VERSION='9.11';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 // שם קריא למי שעשה שינוי: המפתח, לקוח לפי השם או הטלפון, או מייל בלי הסיומת
-const short=e=>{e=String(e||'');if(e==='dev:owner')return C.dev?'המפתח':'צוות האפליקציה';if(/^device:/.test(e))return 'מכשיר';if(/^ph:/.test(e)){if(C.client&&e==='ph:'+C.client.phone)return C.client.name||'את/ה';const c=window.__CL?CL.clients.find(x=>'ph:'+x.phone===e):null;const p=e.slice(3);return c?.name||(p.length===10?p.slice(0,3)+'-'+p.slice(3):p)}return e.split('@')[0]};
+const short=e=>{e=String(e||'');if(e==='dev:owner')return C.dev?(C.devName||'המפתח'):(C.meta&&C.meta.owner==='dev:owner'&&C.meta.ownerName)||'צוות האפליקציה';if(/^device:/.test(e))return 'מכשיר';if(/^ph:/.test(e)){if(C.client&&e==='ph:'+C.client.phone)return C.client.name||'את/ה';const c=window.__CL?CL.clients.find(x=>'ph:'+x.phone===e):null;const p=e.slice(3);return c?.name||(p.length===10?p.slice(0,3)+'-'+p.slice(3):p)}return e.split('@')[0]};
 const hue=e=>[...String(e)].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
 function ago(t){if(!t)return '';const s=(Date.now()-t)/1000;if(s<45)return 'עכשיו';if(s<3600){const m=Math.round(s/60);return m<=1?'לפני דקה':m===2?'לפני שתי דקות':`לפני ${m} דקות`}if(s<86400){const h=Math.round(s/3600);return h===1?'לפני שעה':h===2?'לפני שעתיים':`לפני ${h} שעות`}return new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' '+new Date(t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}
 
@@ -2113,7 +2113,7 @@ async function initCloud(){
     let tries=0;for(;;){try{me=await api('/me');break}catch(e){if(e.auth&&(hl.login==='phone'||hl.login==='code')&&tries++<20){await showLogin(e.body?.gate==='revoked'?'הגישה של המספר הזה הופסקה. אפשר לפנות לבעל האפליקציה.':'');continue}
       if(e.auth&&hl.login==='none'&&tries++<2){try{const j=await api('/auth/device',{method:'POST',body:{}});localStorage.setItem(TK,j.token)}catch(x){}continue}hl=null;if(!e.auth)toast('אין חיבור לשרת. עובדים מקומית בינתיים.');break}}}
   if(!hl)try{throw 0}catch(e){C.mode='local';C.setup=!!(e.body&&e.body.setup);C.dev=/claude|localhost|127\.0\.0\.1/.test(location.hostname);C.as=ls('seating.as')||'dev';return}
-  C.mode='cloud';C.email=me.email;C.device=/^device:/.test(me.email);C.dev=!!me.dev;C.client=me.client||null;C.as=C.dev?(ls('seating.as')||'dev'):'client';
+  C.mode='cloud';C.email=me.email;C.device=/^device:/.test(me.email);C.dev=!!me.dev;C.devName=me.devName||'';C.client=me.client||null;C.as=C.dev?(ls('seating.as')||'dev'):'client';
   try{
     await refreshEvents();
     if(!C.events.length&&fresh0){C.firstRun=true}
