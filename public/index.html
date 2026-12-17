@@ -138,11 +138,11 @@ body.beta #glist{overflow-x:clip}body.beta #glist .gr{position:relative;touch-ac
 .swbg{position:absolute;top:-1px;bottom:-1px;left:calc(100% + 8px);width:104px;min-height:0;border:0;border-radius:16px;background:#D93A2B;color:#fff;display:grid;place-items:center;align-content:center;gap:2px;font:600 14px var(--b);padding:0}
 .swbg span{font-size:13px}.swbg.armed{background:#A8231A;line-height:1.15}.swbg.armed b{font-size:14px}
 
-/* 9.7 סימולציה: ”מוזמנים ללא שולחן” באדום במקום כחול (רק הצבע) */
-body.b2 :is(#gSt,#rvF) .nofree{border-color:#D93A2B;color:#D93A2B}
-body.b2 :is(#gSt,#rvF) .nofree b{background:#D93A2B;color:#fff}
-body.b2 :is(#gSt,#rvF) .nofree[aria-pressed=true]{background:#D93A2B;color:#fff}
-body.b2 :is(#gSt,#rvF) .nofree[aria-pressed=true] b{background:#fff;color:#D93A2B}
+/* 9.8: ”מוזמנים ללא שולחן” באדום במקום כחול (רק הצבע) */
+body.beta :is(#gSt,#rvF) .nofree{border-color:#D93A2B;color:#D93A2B}
+body.beta :is(#gSt,#rvF) .nofree b{background:#D93A2B;color:#fff}
+body.beta :is(#gSt,#rvF) .nofree[aria-pressed=true]{background:#D93A2B;color:#fff}
+body.beta :is(#gSt,#rvF) .nofree[aria-pressed=true] b{background:#fff;color:#D93A2B}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -1095,7 +1095,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.7';
+const KEY='seating.v1',APP_VERSION='9.8';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
