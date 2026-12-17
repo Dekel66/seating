@@ -134,7 +134,7 @@ body.beta .gfbar{grid-template-columns:1fr}
 .evbig.dp-premium .ebn{background-image:linear-gradient(115deg,#7A520C 0%,#C08F2C 20%,#F2D27C 31%,#9E7019 48%,#DDB04E 64%,#7A520C 84%)}.evbig.dp-premium .ebn i{color:#B07D1E;-webkit-text-fill-color:#B07D1E}
 
 /* 9.2 החלקה למחיקה */
-body.b2 #glist{overflow-x:clip}body.b2 #glist .gr{position:relative;touch-action:pan-y;transition:transform .2s ease}body.b2 #glist .gr.swing{transition:none}
+body.beta #glist{overflow-x:clip}body.beta #glist .gr{position:relative;touch-action:pan-y;transition:transform .2s ease}body.beta #glist .gr.swing{transition:none}
 .swbg{position:absolute;top:-1px;bottom:-1px;left:calc(100% + 8px);width:104px;min-height:0;border:0;border-radius:16px;background:#D93A2B;color:#fff;display:grid;place-items:center;align-content:center;gap:2px;font:600 14px var(--b);padding:0}
 .swbg span{font-size:13px}.swbg.armed{background:#A8231A;line-height:1.15}.swbg.armed b{font-size:14px}
 </style>
@@ -1089,7 +1089,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.3';
+const KEY='seating.v1',APP_VERSION='9.4';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1538,7 +1538,9 @@ function end(p,x,y){
   if(p.kind==='table'){tidy([],p.id);placeAll();const t=tById(p.id);persist();note(`הזיז/ה את שולחן ${t.num}`)}
   else{tidy();placeAll();persist();note('הזיז/ה אזור באולם')}
 }
-function tap(p){
+// אחרי נגיעה שפותחת חלון, הדפדפן שולח ”לחיצה” לאותה נקודה. בולעים אותה כדי שלא תבחר משהו בחלון שנפתח
+let tapAt=0;document.addEventListener('click',e=>{if(Date.now()-tapAt<500&&e.target.closest('dialog[open]')){e.preventDefault();e.stopPropagation();tapAt=0}},true);
+function tap(p){tapAt=Date.now();
   if(p.kind==='guest'){if(B()&&!p.el.closest('#guests')){sel=null;return openGuest(p.id)}
     if(B()){const q=p.tg&&p.tg.closest&&p.tg.closest('#guests .rb,#guests .tp');if(q)return quickPick(p.id,q.classList.contains('rb')?'st':'tb')}
     sel=sel===p.id?null:p.id;render();if(B()&&sel)toast(`${gById(sel).name}: עכשיו בוחרים שולחן באולם`);if(sel&&matchMedia('(max-width:900px)').matches&&p.el.closest('#guests'))setTab('hall');return}
@@ -3100,7 +3102,7 @@ requestAnimationFrame(settle);
 let SW=null;
 function swGone(r){setTimeout(()=>{if(!r.classList.contains('swo')&&!r.classList.contains('swing'))r.querySelector('.swbg')?.remove()},230)}
 function swClose(except){$$('#glist .gr.swo').forEach(r=>{if(r!==except){r.classList.remove('swo');r.style.transform='';swGone(r)}})}
-$('#glist').addEventListener('touchstart',e=>{if(!B2())return;const r=e.target.closest('.gr[data-guest]');if(!r||e.target.closest('.swbg'))return;const t=e.touches[0];
+$('#glist').addEventListener('touchstart',e=>{const r=e.target.closest('.gr[data-guest]');if(!r||e.target.closest('.swbg'))return;const t=e.touches[0];
   SW={r,x0:t.clientX,y0:t.clientY,dx:0,on:false,base:r.classList.contains('swo')?-SWW:0};swClose(r)},{passive:true});
 const SWW=112;
 $('#glist').addEventListener('touchmove',e=>{if(!SW)return;const t=e.touches[0],dx=t.clientX-SW.x0,dy=t.clientY-SW.y0;
