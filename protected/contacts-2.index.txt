@@ -1,0 +1,1 @@
+$('#bFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';if(/\.vcf$/i.test(f.name)||/vcard/i.test(f.type)){addContacts(parseVcf(await f.text()),'מקובץ אנשי קשר');return}$('#dBulk').close();try{await importXL(f)}catch(err){toast('לא הצלחתי לקרוא את הקובץ. ודאו שזה קובץ ‎.xlsx‎')}});

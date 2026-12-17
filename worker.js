@@ -16,6 +16,7 @@ export default {
       return json({ v: m.id || 'dev', t: m.timestamp || '' });
     }
     // שיתוף לאפליקציה (מוואטסאפ או מאנשי הקשר): הקבצים והטקסט עוברים לאפליקציה דרך האחסון של הדפדפן
+    // 🔒 PROTECTED:contacts-3:START — קבלת שיתוף אנשי קשר מהטלפון. אסור לשנות בלי אישור מפורש של דקל
     if (p === '/share') {
       let txt = '', files = [];
       if (request.method === 'POST') {
@@ -28,6 +29,7 @@ export default {
       const data = JSON.stringify({ t: Date.now(), text: txt, files }).replace(/</g, '\\u003c');
       return new Response(`<!DOCTYPE html><meta charset="utf-8"><script>try{localStorage.setItem('seating.share',${JSON.stringify(data).replace(/</g, '\\u003c')})}catch(e){}location.replace('/?share=1')</script>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
     }
+    // 🔒 PROTECTED:contacts-3:END
     const store = () => env.STORE.get(env.STORE.idFromName('main'));
     if (p === '/diag') return store().fetch(new Request('https://internal/__diag', { method: request.method === 'POST' ? 'POST' : 'GET', body: request.method === 'POST' ? (await request.text()).slice(0, 2000) : undefined }));
     // נעילת הצוות של Cloudflare Access בכניסה הראשונה (בקשה פנימית בלבד, לא נגישה מבחוץ)

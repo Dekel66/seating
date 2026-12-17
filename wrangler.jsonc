@@ -17,6 +17,8 @@
   "keep_vars": true,
   "workers_dev": true,
   "observability": { "enabled": true },
+  // 🔒 לפני כל עלייה לאוויר: בדיקה שהקוד של אנשי הקשר לא השתנה (אחרת העלייה נעצרת)
+  "build": { "command": "node scripts/check-protected.mjs" },
   // תזכורות לפי לוח הזמנים
   "triggers": { "crons": ["*/15 * * * *"] }
 }

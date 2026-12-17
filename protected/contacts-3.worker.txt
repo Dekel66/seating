@@ -1,0 +1,12 @@
+    if (p === '/share') {
+      let txt = '', files = [];
+      if (request.method === 'POST') {
+        try {
+          const fd = await request.formData();
+          txt = [fd.get('title'), fd.get('text'), fd.get('url')].filter(Boolean).join('\n');
+          for (const f of fd.getAll('files')) if (f && typeof f.text === 'function') files.push((await f.text()).replace(/^PHOTO[^\n]*\n(?:[ \t][^\n]*\n)*/gim, '').slice(0, 2_000_000));
+        } catch (e) {}
+      } else txt = [url.searchParams.get('title'), url.searchParams.get('text'), url.searchParams.get('url')].filter(Boolean).join('\n');
+      const data = JSON.stringify({ t: Date.now(), text: txt, files }).replace(/</g, '\\u003c');
+      return new Response(`<!DOCTYPE html><meta charset="utf-8"><script>try{localStorage.setItem('seating.share',${JSON.stringify(data).replace(/</g, '\\u003c')})}catch(e){}location.replace('/?share=1')</script>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+    }
