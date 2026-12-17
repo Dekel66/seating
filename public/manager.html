@@ -289,5 +289,9 @@ function render(){
 if(!TOK){$('#err').hidden=false;$('#errTxt').textContent='צריך קישור אישי מבעלי האירוע כדי להיכנס.'}else load();
 }
 </script>
+<script>
+// סימולציה אצל המפתח: ”דיילת” במקום ”מנהל אירוע”
+try{if(localStorage.getItem('seating.beta')==='1'){const fix=()=>{document.title=document.title.replace('מנהל אירוע','דיילת');document.querySelectorAll('h1,#who').forEach(e=>{e.textContent=e.textContent.replace('מנהל אירוע','דיילת').replace('מנהל/ת:','דיילת:')})};fix();setInterval(fix,1500)}}catch(e){}
+</script>
 </body>
 </html>
