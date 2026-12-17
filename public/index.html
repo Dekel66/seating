@@ -197,6 +197,45 @@ body.b2 #clList .cli .clev .cle{padding:10px 0;border-bottom:1px solid var(--lin
 .calgrid button .hd{display:block;font-size:9.5px;line-height:1;opacity:.7;font-weight:400}.calgrid button{line-height:1.1}
 #calM .hm{display:block;font:500 13px var(--b);color:var(--mute);text-align:center}
 #calBox a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:inherit;flex:1}#calBox a.btn.pri{background:var(--wine);color:#fff;border-color:var(--wine)}
+
+/* 9.20 פעיל */
+#bsd{display:none}body.beta #bsd{display:block;position:fixed;top:calc(env(safe-area-inset-top) + 4px);left:8px;z-index:9999;padding:1px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);font:600 12px var(--b);color:var(--ink);pointer-events:none}
+body.beta .hicons{justify-content:center}
+body.beta .pkex{display:grid;grid-template-columns:1fr 1fr;gap:8px}body.beta .pkex>span{grid-column:1/-1}
+body.beta .pkex .chk{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.frows{display:grid;gap:8px}.fr{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:6px}
+.fr .fl{font:600 13px var(--b);color:var(--mute)}
+.fsc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 1px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,#000 88%,transparent)}.fsc::-webkit-scrollbar{display:none}
+.fsc button{flex:0 0 auto;min-height:36px;padding:2px 14px;font-size:13.5px;border-radius:99px;white-space:nowrap;scroll-snap-align:start}
+.fsc button b{margin-inline-start:6px;font-size:12px;padding:1px 7px;border-radius:99px;background:var(--line)}
+.fsc .fadd{border-style:dashed;color:var(--wine)}
+body.beta .gst .fsc .nofree{display:inline-flex;min-height:36px;padding:2px 14px;font:inherit;font-size:13.5px;border-radius:99px}
+.fsc .fnoph{border-color:#E0B000;background:light-dark(#FFF7D6,#3A3418)}.fsc .fnoph b{background:#E0B000;color:#3A2E00}.fsc .fnoph[aria-pressed=true]{background:#E0B000;color:#2B2200}
+.fsc .fflag{border:1.5px dashed #C98A00;color:light-dark(#7A5500,#FFD27A)}.fsc .fflag b{background:#C98A00;color:#fff}.fsc .fflag[aria-pressed=true]{background:#C98A00;color:#fff;border-style:solid}
+.facts{display:flex;gap:8px;justify-content:space-between}.facts button{flex:1;min-height:38px;font-size:13.5px}.facts .fclr{color:var(--wine)}
+.gflag{display:inline-flex;align-items:center;gap:4px;margin-inline-start:8px;padding:1px 8px;border:1px dashed #C98A00;border-radius:99px;font:500 11.5px var(--b);color:light-dark(#7A5500,#FFD27A);background:light-dark(#FFFBEB,#3A3418);vertical-align:middle;white-space:nowrap}.gflag i{font-style:normal}
+.rvn .gflag{margin:4px 0 0;width:max-content}
+.callb{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:99px;border:1.5px solid #C98A00;color:light-dark(#7A5500,#FFD27A);text-decoration:none;font-weight:600}
+.sendrow{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.sendrow #rvAll{grid-column:1/-1}.sendrow button{margin:0}
+#rvPick[aria-pressed=true]{background:var(--ink);color:#fff}
+#rvPickBar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;margin:0 0 10px;border-radius:14px;background:var(--card);box-shadow:0 6px 18px -10px #14283A}#rvPickBar[hidden]{display:none}#rvPickBar span{flex:1 0 100%;font-weight:600}#rvPickBar button{flex:1;min-height:38px;font-size:13.5px}
+.rv2.pk{position:relative;padding-inline-start:52px}.rvck{position:absolute;inset-inline-start:12px;top:16px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--card)}.rvck[aria-pressed=true]{background:var(--wine);border-color:var(--wine)}.rvck[aria-pressed=true]::after{content:'✓';color:#fff;font-weight:700}
+.rv2.pkon{box-shadow:inset 0 0 0 2px var(--wine)}
+body.beta .kindrow #rvKind{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:1}body.beta .kindrow #rvKind button{min-width:0;padding:2px 4px}
+body.beta .gfoot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}body.beta .gfoot #bAddG{grid-column:1/-1}body.beta .gfoot button{min-width:0;padding:6px 4px;font-size:14px}
+.hebd{display:block;margin:4px 2px 0;font-size:12.5px;color:var(--wine);font-weight:500}.hebd[hidden]{display:none}
+.nssug{margin-top:10px}.nslist{display:grid;gap:6px;margin-top:12px}.nsi{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:10px}
+#fGuest.gnew{display:grid;gap:12px}#fGuest.gnew>h2{margin:0}
+.gsec{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:16px;background:light-dark(#F7FAFD,#1A2634)}
+.gsec>h3{margin:0;font:600 13.5px var(--b);color:var(--mute)}.gsec label{margin:0}.gsec .hint{margin:-4px 0 0!important;font-size:12px;line-height:1.45}
+.gsec .row{margin:0}.gsec .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gsec .g2 label{min-width:0}
+.gsec:has(#gRsBox[hidden]){display:none}.gsec .sfxbox{margin:0}.gsec #gPrev:empty{display:none}
+#fGuest.gnew label:has(#gSide){display:none}
+.gsch{display:flex;flex-wrap:wrap;gap:6px}.gsch button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:2px 14px;border-radius:99px;font-size:14px}.gsch button i{width:10px;height:10px;border-radius:50%;background:var(--sc)}#fGuest .gsch button[aria-pressed=true]{background:var(--sc);border-color:var(--sc);color:#fff}#fGuest .gsch button[aria-pressed=true] i{background:#fff}.gsch .fadd{border-style:dashed;color:var(--wine)}
+.gflch{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:stretch}.gflch small{grid-column:1/-1;color:var(--mute)}.gflch button{min-width:0;justify-content:center;text-align:center;line-height:1.25;padding:4px 8px!important;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:2px 12px;border-radius:99px;font-size:13px;border:1px dashed #C98A00}.gflch button i{font-style:normal}.gflch button[aria-pressed=true]{background:#C98A00;color:#fff;border-style:solid}
+#fGuest.gnew .btns{position:sticky;bottom:-1px;background:var(--card);padding-top:10px;margin:0}
+
+.gencard{display:grid;gap:8px;margin:0 0 12px;padding:14px;border-radius:16px;border:1.5px solid var(--wine);background:var(--card)}.gencard h3{margin:0;font-size:16px}.gencard p{margin:0;font-size:13.5px;color:var(--mute)}.gencard .genok{color:light-dark(#0F7A3E,#7FE0A6);font-weight:500}.gencard .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.gencard[hidden]{display:none}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -352,6 +391,7 @@ body[data-view=dev] main,body[data-view=gifts] main,body[data-view=rsvp] main{di
 .gfoot{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper);flex-wrap:wrap}
 .gfoot button{flex:1 1 auto}
 </style>
+<span id="bsd" aria-hidden="true">בס״ד</span>
 <main>
 <section id="guests" aria-label="רשימת מוזמנים">
   <div class="gtools">
@@ -715,6 +755,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
   </details>
     <div class="rcol">
       <div class="row" style="margin:0 0 10px"><button id="bXlRsvp">ייצוא אישורי הגעה לאקסל</button></div>
+      <div class="gencard" id="genCard" hidden><h3>הזמנה כללית לקבוצה</h3><p>זו לא הזמנה אישית: אין בה ”שלום + שם”. שולחים קישור אחד לקבוצת וואטסאפ, וכל אחד כותב שם וטלפון ומסמן אם מגיע.</p><p class="genok">✓ מי שכבר ברשימה מזוהה לבד לפי הטלפון (או השם), ולא נוצר מוזמן כפול. מה שהוא מסמן נכנס אצלו אוטומטית.</p><div class="row"><button type="button" class="pri" id="genWa">שליחה לקבוצה בוואטסאפ</button><button type="button" id="genCopy">העתקת הקישור</button></div></div>
       <div class="gfbar"><input id="rvQ" type="search" placeholder="חיפוש לפי שם, טלפון או שיוך"><select id="rvSide"></select></div>
       <div class="chips" id="rvSt"></div>
       <div class="gst betaonly"><div class="chips frow" id="rvF"></div></div>
@@ -1198,7 +1239,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.19';
+const KEY='seating.v1',APP_VERSION='9.21';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1413,7 +1454,7 @@ function renderGuests(){
   $('#sideF').innerHTML=[['all','כולם'],...SIDES.map(s=>[s,sideName(s)])].map(([k,l])=>`<button data-side="${k}" aria-pressed="${ui.side===k}">${esc(l)}</button>`).join('');
   const q=ui.q.trim();
   const bt=B();if(bt)renderGst();const noT=bt?ui.noTable:ui.onlyFree;
-  let list=sorted(S.guests.filter(g=>(ui.side==='all'||g.side===ui.side)&&(!noT||!g.table||!tById(g.table))&&(!bt||!ui.gst||ui.gst==='all'||rst(g)===ui.gst)&&(!q||[g.name,g.group,g.phone,g.note].join(' ').includes(q))));
+  let list=sorted(S.guests.filter(g=>(ui.side==='all'||g.side===ui.side)&&(!noT||!g.table||!tById(g.table))&&(!bt||!ui.gst||ui.gst==='all'||rst(g)===ui.gst)&&(!q||[g.name,g.group,g.phone,g.note].join(' ').includes(q))&&fx2(g,ui)));
   let declined=[];if(bt&&ui.noTable){declined=list.filter(g=>g.rsvp?.s==='no');list=list.filter(g=>g.rsvp?.s!=='no');if(!list.length&&declined.length){list=declined;declined=[]}}
   if(!list.length){$('#glist').innerHTML=`<div class="empty">${S.guests.length?'אין תוצאות לסינון הזה.':'הרשימה ריקה. הוסיפו מוזמן חדש או הדביקו רשימה שלמה.'}</div>`;return}
   let h='',cs=null,cg=null;
@@ -1686,7 +1727,7 @@ function openGuest(id){
 }
 $('#fGuest').addEventListener('submit',e=>{
   if(e.submitter?.value!=='save')return;
-  const v={name:cleanName($('#gName').value),count:Math.max(1,+$('#gCount').value||1),side:$('#gSide').value,group:$('#gGroup').value.trim(),close:+$('#gClose').value,phone:$('#gPhone').value.trim(),note:$('#gNote').value.trim(),table:$('#gTable').value||null,wife:gS.wife,partner:gS.partner,fam:gS.fam,sfx:gS.sfx||undefined};
+  const v={name:cleanName($('#gName').value),count:Math.max(1,+$('#gCount').value||1),side:$('#gSide').value,group:$('#gGroup').value.trim(),close:+$('#gClose').value,phone:$('#gPhone').value.trim(),note:$('#gNote').value.trim(),table:$('#gTable').value||null,wife:gS.wife,partner:gS.partner,fam:gS.fam,sfx:gS.sfx||undefined,flag:gFlag||undefined};
   if(!v.name){e.preventDefault();return}
   const dd=dupsOf(v,editId);
   if(dd.length&&!gConfirm){e.preventDefault();gConfirm=true;const [p,why]=dd[0];$('#gWarn').hidden=false;$('#gWarn').innerHTML=`שימו לב: ${esc(why)} כמו <b>${esc(p.name)}</b>${p.phone?' ('+esc(p.phone)+')':''}${dd.length>1?` ועוד ${dd.length-1}`:''}. אם זה אותו אדם, עדיף לערוך את הקיים.`;$('#fGuest .pri').textContent='לשמור בכל זאת';return}
@@ -2282,7 +2323,7 @@ const minsLeft=t=>{const m=Math.round((t-Date.now())/6e4);return m>=120?`עוד 
 async function loadClients(){try{CL=await api('/admin/clients')}catch(e){CL=null}window.__CL=CL}
 const PKN={basic:'בסיסי',combo:'משולב',premium:'פרימיום'};
 function bill(c){const P=CL.pricing||{},pk=c.pkg||'basic',o=typeof P[pk]==='object'?P[pk]:{base:0,per:+P[pk]||0},base=+o.base||0,per=+o.per||0;let tot=0;const rows=c.events.map(e=>{const amt=base+e.phones*per;tot+=amt;return `<div class="bl1"><b>${esc(e.name||'ללא שם')}</b><span>📞 ${e.phones} טלפונים ברשימה</span>${amt?`<span>${base?base.toLocaleString('he-IL')+' + ':''}${per?`${e.phones} × ${per}`:''} = <b>${amt.toLocaleString('he-IL')} ש״ח</b></span>`:'<span class="devnote">אין מחיר לחבילה הזו עדיין</span>'}${e.sched?schList(e.sched,pk,c.extras):''}</div>`}).join('');
-  return `<div class="bill">${rows||'<small class="devnote">אין אירועים</small>'}${tot?`<div class="btot">לתשלום: <b>${tot.toLocaleString('he-IL')} ש״ח</b></div>`:''}</div>`}
+  if(!rows)return '';return `<div class="bill">${rows||'<small class="devnote">אין אירועים</small>'}${tot?`<div class="btot">לתשלום: <b>${tot.toLocaleString('he-IL')} ש״ח</b></div>`:''}</div>`}
 function schList(sc,pkg,ex){const L={inv:'הזמנה',r1:'אישור הגעה',r2:'אישור נוסף',c1:'טלפונים 1',c2:'טלפונים 2'};return '<small class="devnote">'+Object.entries(L).filter(([k])=>sc[k]&&sc[k].at&&(k[0]!=='c'||pkg!=='basic'||(ex&&ex.calls))).map(([k,l])=>`${l}: ${sc[k].at==='now'?'עכשיו':sc[k].at.slice(8,10)+'.'+sc[k].at.slice(5,7)+' '+sc[k].at.slice(11,16)}${sc[k].done?' ✓':''}`).join(' · ')+'</small>'}
 async function renderClients(force){
   if(!(C.mode==='cloud'&&C.dev)){$('#clCard').hidden=true;return}$('#clCard').hidden=false;
@@ -2646,7 +2687,7 @@ const PKGS=[['basic','בסיסי',['הודעות וואטסאפ']],['combo','מ�
 const SCH=[['inv','שליחת ההזמנה לכולם','inv'],['r1','בקשת אישור הגעה','rem'],['r2','סבב נוסף של אישורי הגעה','rem'],['c1','סבב טלפונים ראשון','call'],['c2','סבב טלפונים שני','call'],['day','תזכורת יום לפני האירוע','day'],['thx','הודעת תודה יום אחרי האירוע','thx']];
 function schAuto(k){const d=S.event.date;if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return '';const x=new Date(d+'T12:00');x.setDate(x.getDate()+(k==='day'?-1:1));return x.toISOString().slice(0,10)+(k==='day'?'T10:00':'T12:00')}
 function schGet(k){const s=(S.settings.sched||{})[k]||{};if((k==='day'||k==='thx')&&!s.manual)return {...s,at:schAuto(k),auto:true};return s}
-const schFmt=at=>{if(at==='now')return 'נשלח עכשיו';if(!at)return '';const d=new Date(at);return d.toLocaleDateString('he-IL',{weekday:'short',day:'numeric',month:'numeric'})+' בשעה '+at.slice(11,16)};
+const schFmt=at=>{if(at==='now')return 'נשלח עכשיו';if(!at)return '';const d=new Date(at);return d.toLocaleDateString('he-IL',{weekday:'short',day:'numeric',month:'numeric'})+' בשעה '+at.slice(11,16)+' · '+hebDate(d)};
 function renderPlan(){const box=$('#pkgPlan');if(!box)return;box.hidden=!B();if(!B())return;
   box.hidden=!schOpenF;
   const calls=feat('calls'),now=Date.now();let ix=0;
@@ -2812,7 +2853,7 @@ function renderRsvp(){
   $('#rvSide').innerHTML=opt('all','כל הצדדים')+SIDES.map(s=>opt(s,sideName(s),rv.side===s)).join('');
   const q=rv.q.trim(),qd=q.replace(/\D/g,'');
   if(B())renderRvF();
-  const list=sorted(G.filter(g=>(rv.st==='all'||rst(g)===rv.st)&&(rv.side==='all'||g.side===rv.side)&&(!B()||!rv.noTable||!g.table||!tById(g.table))&&(!q||g.name.includes(q)||(g.group||'').includes(q)||(qd.length>=3&&normPhone(g.phone).includes(qd)))));
+  const list=sorted(G.filter(g=>(rv.st==='all'||rst(g)===rv.st)&&(rv.side==='all'||g.side===rv.side)&&(!B()||!rv.noTable||!g.table||!tById(g.table))&&(!q||g.name.includes(q)||(g.group||'').includes(q)||(qd.length>=3&&normPhone(g.phone).includes(qd)))&&fx2(g,rv)));
   const kl=KINDS.find(x=>x[0]===rv.kind)[1],nx=G.filter(g=>eligible(rv.kind,g)).length;
   $('#rvNext').textContent=`${kl} לבא בתור (${nx})`;$('#rvNext').disabled=!nx;$('#rvAll').textContent=`שליחת ${kl} עכשיו לכולם (${nx})`;$('#rvAll').disabled=!nx;
   $('#rvList').innerHTML=list.map(g=>{const s=rst(g),r=g.rsvp||{},sentK=g[KF[rv.kind]];
@@ -3222,6 +3263,118 @@ requestAnimationFrame(settle);
 
 
 
+
+
+
+/* ---------- 9.21: הזמנה כללית לקבוצה, וזיהוי אוטומטי של מי שכבר ברשימה ---------- */
+const genUrl=()=>`${location.origin}/r/${S.event.pub}`;
+function genText(){const e=S.event,d=e.date?new Date(e.date+'T12:00'):null;return `שלום לכולם 🎉\nאתם מוזמנים ל${e.name||'אירוע שלנו'}${d?` ב${d.toLocaleDateString('he-IL',{weekday:'long'})} ${d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'numeric'})} (${hebDate(d)})`:''}.\nלאישור הגעה כותבים שם וטלפון ומסמנים כמה מגיעים:\n${genUrl()}`}
+function genCard(){const c=$('#genCard');if(c)c.hidden=!(cloudOn()&&S.event.pub)}
+$('#genWa').addEventListener('click',async()=>{if(!S.event.pub)return;const t=genText();if(navigator.share){try{await navigator.share({text:t});return}catch(x){if(x&&x.name==='AbortError')return}}location.href='https://wa.me/?text='+encodeURIComponent(t)});
+$('#genCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(genText());toast('ההודעה עם הקישור הכללי הועתקה')}catch(x){toast(genUrl(),6000)}});
+const _renderRsvp921=renderRsvp;renderRsvp=function(){_renderRsvp921();genCard()};
+// אם המוזמן אישר בעצמו, שינוי ידני מבקש אישור
+const _setRsvp=setRsvp;setRsvp=async function(id,o){const g=gById(id),r=g&&g.rsvp;
+  if(r&&r.via==='link'){const L={yes:'מגיע/ה',no:'לא מגיע/ה',maybe:'אולי'},was=r.s==='yes'?`מגיעים ${r.n||1}`:L[r.s]||'',to=o.s===''?'לא ענה':o.s?(o.s==='yes'?`מגיעים ${o.n||r.n||+g.count||1}`:L[o.s]):`מגיעים ${o.n}`;
+    if(was!==to&&!await soAsk('המוזמן אישר בעצמו',`<p><b>${esc(g.name)}</b> סימן/ה בעצמו/ה בקישור: <b>${esc(was)}</b>.</p><p>לשנות ל־<b>${esc(to)}</b>?</p>`,'כן, לשנות','ביטול'))return renderRsvp()}
+  return _setRsvp(id,o)};
+
+/* ---------- 9.20 (פעיל לכולם) ---------- */
+// הערה מיוחדת למוזמן (שונה מ”אין טלפון”): יש טלפון, אבל צריך לשים לב
+const FLAGS={nowa:['אין וואטסאפ','💬'],kosher:['טלפון כשר · רק שיחות','☎'],call:['להתקשר ולא לשלוח','📞'],rel:['הטלפון של קרוב משפחה','👪']},NOMSG=new Set(['nowa','kosher','call']);
+let gFlag='';
+const flagPill=g=>g.flag&&FLAGS[g.flag]?`<span class="gflag"><i aria-hidden="true">${FLAGS[g.flag][1]}</i>${FLAGS[g.flag][0]}</span>`:'';
+// סינון נוסף: ללא טלפון והערה מיוחדת 
+function fx2(g,o){if(!B())return true;if(o.noPh&&hasPhone(g))return false;if(o.flagF&&!g.flag)return false;return true}
+const _eligible=eligible;eligible=function(k,g){if(B()&&NOMSG.has(g.flag))return false;return _eligible(k,g)};
+// צדדים נוספים שהלקוח מוסיף
+const XCOL=['#2F9C8A','#D2912A','#8C6BB1','#C2577A','#5A8F3C','#B86B3C'];
+function syncSides(){const X=(S&&S.settings&&S.settings.xSides)||[];SIDES.splice(3,SIDES.length,...X);X.forEach((k,i)=>SO[k]=3+i);
+  let st=$('#xsideCss');if(!st){st=document.createElement('style');st.id='xsideCss';document.head.appendChild(st)}
+  st.textContent=X.map((k,i)=>`.s-${k}{--sc:${XCOL[i%XCOL.length]}}.ch.s-${k}{fill:${XCOL[i%XCOL.length]};stroke:none}`).join('')}
+const _render=render;render=function(){syncSides();_render()};
+async function addSide(after){const X=S.settings.xSides||[],used=k=>S.guests.some(g=>g.side===k);
+  const sug=['חברים','משותפים','עבודה','שכנים','קהילה'].filter(n=>!SIDES.some(k=>sideName(k)===n));
+  const ok=await soAsk('צד חדש',`<label style="display:grid;gap:6px">שם הצד<input id="nsIn" autocomplete="off" placeholder="למשל: חברים"></label><div class="chips nssug">${sug.map(n=>`<button type="button" data-ns="${esc(n)}">${esc(n)}</button>`).join('')}</div>${X.length?`<div class="nslist"><small>צדדים שנוספו:</small>${X.map(k=>`<span class="nsi"><b>${esc(sideName(k))}</b>${used(k)?'<small>בשימוש</small>':`<button type="button" class="lnk" data-delside="${k}">הסרה</button>`}</span>`).join('')}</div>`:''}`,'הוספה','ביטול');
+  const n=($('#nsIn')?.value||'').trim();if(!ok||!n)return;if(SIDES.some(k=>sideName(k)===n))return toast('הצד הזה כבר קיים');
+  const k='x'+uid().slice(0,6);commit(()=>{S.settings.xSides=[...(S.settings.xSides||[]),k];S.settings.sideNames[k]=n},`הוסיף/ה צד ”${n}”`,{layout:false});toast(`נוסף הצד ”${n}”`);after&&after(k)}
+$('#soB').addEventListener('click',e=>{const a=e.target.closest('[data-ns]'),d=e.target.closest('[data-delside]');
+  if(a){$('#nsIn').value=a.dataset.ns;$('#nsIn').focus()}
+  if(d){const k=d.dataset.delside;if(S.guests.some(g=>g.side===k))return;commit(()=>{S.settings.xSides=(S.settings.xSides||[]).filter(x=>x!==k);delete S.settings.sideNames[k]},'הסיר/ה צד',{layout:false});d.closest('.nsi').remove()}});
+// מסננים מסודרים בשורות (גוללים ימינה ושמאלה)
+function fRows(o,kSide,kSt,kNt,kPh,kFl,n,extra){const F=[['all','הכל'],['none','לא נשלח'],['wait','טרם ענו'],['yes','מגיעים'],['maybe','אולי'],['no','לא מגיעים']],st=o.gst??o.st;
+  const nph=S.guests.filter(g=>!hasPhone(g)).length,nfl=S.guests.filter(g=>g.flag).length,on=o.side!=='all'||(st&&st!=='all')||o.noTable||o.noPh||o.flagF;
+  return `<div class="frows">
+  <div class="fr"><span class="fl">צד</span><div class="fsc">${[['all','כולם'],...SIDES.map(x=>[x,sideName(x)])].map(([k,l])=>`<button type="button" ${kSide}="${k}" aria-pressed="${o.side===k}">${esc(l)}</button>`).join('')}<button type="button" class="fadd" data-addside>+ צד</button></div></div>
+  <div class="fr"><span class="fl">הגעה</span><div class="fsc">${F.map(([k,l])=>`<button type="button" ${kSt}="${k}" aria-pressed="${(st||'all')===k}">${l}</button>`).join('')}</div></div>
+  <div class="fr"><span class="fl">הצגה</span><div class="fsc"><button type="button" class="nofree" ${kNt} aria-pressed="${!!o.noTable}">ללא שולחן <b>${n}</b></button><button type="button" class="fnoph" ${kPh} aria-pressed="${!!o.noPh}">ללא טלפון <b>${nph}</b></button><button type="button" class="fflag" ${kFl} aria-pressed="${!!o.flagF}">הערה מיוחדת <b>${nfl}</b></button></div></div>
+  </div><div class="facts">${extra||''}${on?`<button type="button" class="fclr" data-fclr>ניקוי הסינון</button>`:''}</div>`}
+const _renderGst2=renderGst;renderGst=function(){if(!B())return _renderGst2();ui.gst||='all';const n=S.guests.filter(g=>(!g.table||!tById(g.table))&&g.rsvp?.s!=='no').length;
+  $('#gSt').innerHTML=fRows(ui,'data-side','data-gst','data-notable','data-noph','data-flagf',n,`<button type="button" class="multib" data-multi aria-pressed="${!!ui.multi}">☑ בחירה מרובה</button>`)};
+$('#gSt').addEventListener('click',e=>{if(!B())return;const t=e.target;
+  if(t.closest('[data-addside]')){e.stopImmediatePropagation();return addSide()}
+  if(t.closest('[data-noph]'))ui.noPh=!ui.noPh;else if(t.closest('[data-flagf]'))ui.flagF=!ui.flagF;else if(t.closest('[data-fclr]')){ui.side='all';ui.gst='all';ui.noTable=ui.noPh=ui.flagF=false}else return;e.stopImmediatePropagation();renderGuests()},true);
+const _renderRvF=renderRvF;renderRvF=function(){if(!B())return _renderRvF();const n=S.guests.filter(g=>(!g.table||!tById(g.table))&&g.rsvp?.s!=='no').length;$('#rvF').innerHTML=fRows(rv,'data-rvs','data-rvt','data-rvn','data-rvph','data-rvfl',n)};
+$('#rvF').addEventListener('click',e=>{if(!B())return;const t=e.target;
+  if(t.closest('[data-addside]')){e.stopImmediatePropagation();return addSide()}
+  if(t.closest('[data-rvph]'))rv.noPh=!rv.noPh;else if(t.closest('[data-rvfl]'))rv.flagF=!rv.flagF;else if(t.closest('[data-fclr]')){rv.side='all';rv.st='all';rv.noTable=rv.noPh=rv.flagF=false}else return;e.stopImmediatePropagation();renderRsvp()},true);
+// שורה במוזמנים: תגית של הערה מיוחדת
+const _renderGuests=renderGuests;renderGuests=function(){_renderGuests();if(!B())return;$$('#glist .gr[data-guest]').forEach(r=>{const g=gById(r.dataset.guest);if(g&&g.flag){r.classList.add('flg');r.querySelector('.gn')?.insertAdjacentHTML('beforeend',flagPill(g))}})};
+// אישורי הגעה: שמות ברורים, בחירה למי לשלוח, ”להתקשר” למי שאי אפשר לשלוח לו
+rv.pick=new Set();rv.picking=false;
+const _renderRsvp=renderRsvp;renderRsvp=function(){_renderRsvp();rvPost()};
+function rvPost(){const row=$('#rvNext').parentElement;row.classList.toggle('sendrow',B());let pb=$('#rvPick');
+  if(!B()){if(pb)pb.hidden=true;$('#rvPickBar')&&($('#rvPickBar').hidden=true);return}
+  const kl=KINDS.find(x=>x[0]===rv.kind)[1],nx=S.guests.filter(g=>eligible(rv.kind,g)).length;
+  $('#rvNext').textContent=`למוזמן הבא ברשימה (${nx})`;
+  if(!pb){row.insertAdjacentHTML('beforeend','<button type="button" id="rvPick">בחירה למי לשלוח</button>');pb=$('#rvPick')}pb.hidden=false;pb.setAttribute('aria-pressed',rv.picking);
+  if(!$('#rvPickBar'))row.insertAdjacentHTML('afterend','<div class="mbar" id="rvPickBar" hidden><span id="rvPkN"></span><button type="button" id="rvPkAll">בחירת כל הרשימה</button><button type="button" class="pri" id="rvPkGo"></button><button type="button" id="rvPkX">סיום</button></div>');
+  const ok=[...rv.pick].filter(id=>{const g=gById(id);return g&&eligible(rv.kind,g)});$('#rvPickBar').hidden=!rv.picking;
+  $('#rvPkN').textContent=`נבחרו ${rv.pick.size}`;$('#rvPkGo').textContent=`שליחת ${kl} ל־${ok.length}`;$('#rvPkGo').disabled=!ok.length;
+  $$('#rvList .rv2').forEach(r=>{const n=r.querySelector('.rvn[data-gid]'),g=n&&gById(n.dataset.gid);if(!g)return;
+    if(g.flag){n.insertAdjacentHTML('beforeend',flagPill(g));if(NOMSG.has(g.flag)&&hasPhone(g))r.querySelector('.rva').innerHTML=`<a class="callb" href="tel:${esc(normPhone(g.phone))}">📞 להתקשר</a>`}
+    if(rv.picking){r.classList.add('pk');r.classList.toggle('pkon',rv.pick.has(g.id));r.insertAdjacentHTML('afterbegin',`<button type="button" class="rvck" data-pk="${g.id}" aria-pressed="${rv.pick.has(g.id)}" aria-label="בחירת ${esc(g.name)}"></button>`)}})}
+$('#rvList').closest('.rcol').addEventListener('click',e=>{const t=e.target;if(!B())return;
+  if(t.closest('#rvPick')){rv.picking=!rv.picking;if(!rv.picking)rv.pick.clear();return renderRsvp()}
+  if(t.closest('#rvPkX')){rv.picking=false;rv.pick.clear();return renderRsvp()}
+  if(t.closest('#rvPkAll')){const ids=$$('#rvList .rvn[data-gid]').map(x=>x.dataset.gid),all=ids.every(i=>rv.pick.has(i));ids.forEach(i=>all?rv.pick.delete(i):rv.pick.add(i));return renderRsvp()}
+  if(t.closest('#rvPkGo'))return sendPicked();
+  const ck=rv.picking&&t.closest('#rvList .rv2.pk')&&!t.closest('.rcs,.rva a,.rva button:not(.rvck)');if(ck){e.stopImmediatePropagation();const id=ck.querySelector('.rvn[data-gid]').dataset.gid;rv.pick.has(id)?rv.pick.delete(id):rv.pick.add(id);renderRsvp()}},true);
+async function sendPicked(){const kl=KINDS.find(x=>x[0]===rv.kind)[1],q=sorted(S.guests.filter(g=>rv.pick.has(g.id)&&eligible(rv.kind,g))).map(g=>g.id);if(!q.length)return toast(`אין למי לשלוח ${kl} מתוך מי שנבחר`);
+  if(!await confirmSend(rv.kind,q.length))return;rv.picking=false;rv.pick.clear();
+  bk={kind:rv.kind,q,i:0,sent:0,skip:0};$('#bkT').textContent=`שליחת ${kl} למי שנבחר (${q.length})`;
+  $('#bkSub').textContent='וואטסאפ פותח הודעה מוכנה לכל מוזמן. לוחצים ”שלח” בוואטסאפ, חוזרים לכאן, והמוזמן הבא כבר מחכה.';
+  $('.bkcard').hidden=$('#bkGo').hidden=$('#bkSkip').hidden=false;$('#bkStop').textContent='עצירה';bkShow();$('#dSendAll').showModal()}
+// תאריך עברי ולועזי מתחת לכל בחירת תאריך
+function hebLine(v){if(!/^\d{4}-\d\d-\d\d$/.test(v||''))return '';const d=new Date(v+'T12:00');return `${d.toLocaleDateString('he-IL',{weekday:'long'})} · ${d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'numeric'})} · ${hebDate(d)}`}
+function hebAll(){const on=B();$$('input[type=date]').forEach(i=>{if(i.id==='evDate')return;const a=i.closest('.in2,label')||i;let h=a.nextElementSibling;if(!h||!h.classList.contains('hebd')){if(!on)return;a.insertAdjacentHTML('afterend','<small class="hebd"></small>');h=a.nextElementSibling}
+  const t=on?hebLine(i.value):'';h.textContent=t;h.hidden=!t})}
+let hebQ=0;new MutationObserver(()=>{if(hebQ)return;hebQ=requestAnimationFrame(()=>{hebQ=0;hebAll()})}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('change',e=>{if(e.target.type==='date')hebAll()},true);document.addEventListener('input',e=>{if(e.target.type==='date')hebAll()},true);
+// עריכת מוזמן: חלוקה לחלקים ברורים
+const GL={done:false};
+function gLayout(on){const f=$('#fGuest');
+  if(on&&!GL.done){GL.orig=[...f.children];GL.rowCS=$('#gCount').closest('.row');GL.rowKids=[...GL.rowCS.children];
+    const L=x=>$(x).closest('label'),sec=(t,...n)=>{const d=document.createElement('section');d.className='gsec';d.innerHTML=t?`<h3>${t}</h3>`:'';n.forEach(x=>x&&d.appendChild(x));return d};
+    const two=document.createElement('div');two.className='row g2';two.append(L('#gCount'),L('#gClose'));
+    const sideCh=document.createElement('div');sideCh.id='gSideCh';sideCh.className='chips gsch';
+    const flagCh=document.createElement('div');flagCh.id='gFlagCh';flagCh.className='chips gflch';
+    const hint=f.querySelector(':scope>p.hint');
+    const S1=sec('',L('#gName'),hint,$('#fGuest .sfxbox'),$('#gPrev')),S2=sec('',$('#gRsBox')),S3=sec('צד ושיוך',sideCh,L('#gSide'),L('#gGroup'),$('#gGrpChips'),two),
+      S4=sec('טלפון והערות',$('#gPhone').closest('.row'),flagCh,L('#gNote')),S5=sec('שולחן',$('#fGuest .tpick'));
+    $('#gTitle').after(S1,S2,S3,S4,S5);GL.secs=[S1,S2,S3,S4,S5];GL.done=true;f.classList.add('gnew')}
+  if(!on&&GL.done){GL.orig.forEach(n=>f.appendChild(n));GL.rowCS.append(...GL.rowKids);GL.secs.forEach(x=>x.remove());GL.done=false;f.classList.remove('gnew')}}
+function gSideRender(){const v=$('#gSide').value;$('#gSideCh').innerHTML=SIDES.map(k=>`<button type="button" class="s-${k}" data-gs="${k}" aria-pressed="${v===k}"><i></i>${esc(sideName(k))}</button>`).join('')+'<button type="button" class="fadd" data-gsadd>+ צד</button>'}
+function gFlagRender(){$('#gFlagCh').innerHTML='<small>הערה מיוחדת:</small>'+Object.entries(FLAGS).map(([k,[l,i]])=>`<button type="button" data-gf="${k}" aria-pressed="${gFlag===k}"><i aria-hidden="true">${i}</i>${l}</button>`).join('')}
+const _openGuest=openGuest;openGuest=function(id){syncSides();const on=B();gLayout(on);const g=id&&gById(id);gFlag=(g&&g.flag)||'';_openGuest(id);if(on){gSideRender();gFlagRender()}};
+$('#fGuest').addEventListener('click',e=>{const a=e.target.closest('[data-gs]'),f=e.target.closest('[data-gf]');
+  if(a){$('#gSide').value=a.dataset.gs;$('#gSide').dispatchEvent(new Event('change',{bubbles:true}));gSideRender()}
+  else if(f){gFlag=gFlag===f.dataset.gf?'':f.dataset.gf;gFlagRender()}
+  else if(e.target.closest('[data-gsadd]'))addSide(k=>{fillSelects();$('#gSide').value=k;gSideRender()})});
+// כפתורים קצרים וסימטריים במוזמנים
+const GFL={bTpl:'סקיצת אקסל',bBulk:'ייבוא מוזמנים',bExport:'ייצוא לאקסל'};
+function gfootLabels(){for(const [id,t] of Object.entries(GFL)){const b=$('#'+id);if(!b)continue;b.dataset.full??=b.textContent;b.textContent=B()?t:b.dataset.full}}
+const _betaApply920=betaApply;betaApply=function(){_betaApply920();gfootLabels();hebAll()};
 
 /* ---------- סימולציה 9.19 ---------- */
 // שיתוף עם בעלי השמחה לפי מספר טלפון
