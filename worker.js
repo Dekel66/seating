@@ -1,4 +1,4 @@
-// השרת של "סידורי הושבה" ב-Cloudflare Workers.
+// השרת של "מסודרים בקליק" ב-Cloudflare Workers.
 // כל שינוי שנדחף ל-GitHub נפרס אוטומטית; האפליקציה הפתוחה אצל המשתמשים מזהה גרסה חדשה ומתרעננת לבד.
 import { userEmail, json } from './lib/core.js';
 import { Store } from './lib/store.js';

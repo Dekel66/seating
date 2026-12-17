@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#EAF3F9">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('seating.theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}if(document.documentElement.dataset.theme==='dark')document.documentElement.style.background='#16141F'</script>
-<title>סידורי הושבה</title>
+<title>מסודרים בקליק</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
@@ -108,7 +108,7 @@ body.beta #sideF{display:none}
 .evbig{container-type:inline-size;padding:12px 10px 10px;background:radial-gradient(120% 140% at 100% 0,color-mix(in srgb,var(--wine) 12%,var(--card)),var(--card) 60%)}
 .evbig .ebn{display:flex;align-items:baseline;justify-content:center;width:100%;font:400 min(17cqi,92px)/1 var(--d);letter-spacing:0;background:linear-gradient(100deg,var(--wine) 10%,#4FA3DD 55%,#E0704B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .evbig .ebn i{font-style:normal;color:#E0704B;-webkit-text-fill-color:#E0704B;margin:0 .04em}.evbig .ebs{font-size:15px;margin-top:4px}
-.pk-combo{--pkb:linear-gradient(135deg,#F6F8FA,#D5DBE1 55%,#AEB7C0);--pkc:#59636D;--pke:#9AA4AE}.pk-premium{--pkb:linear-gradient(135deg,#FFF8DC,#F3D37A 55%,#D4A63A);--pkc:#7A5410;--pke:#C79A2C}
+.pk-combo{--pkb:linear-gradient(135deg,#F6F8FA,#D5DBE1 55%,#AEB7C0);--pkc:#59636D;--pke:#9AA4AE}.pk-premium{--pkb:linear-gradient(120deg,#A8781E 0%,#F3D68A 18%,#FFF6D8 30%,#D9AE4E 46%,#FBE7A8 62%,#B4862A 80%,#EBCB78 100%);--pkc:#4A3006;--pke:#A87B1F}
 .ppc.pk-combo,.ppc.pk-premium{background:var(--pkb);border-color:var(--pke)}.ppc.pk-combo b,.ppc.pk-premium b{color:var(--pkc)}.ppc.pk-combo ul,.ppc.pk-premium ul{color:color-mix(in srgb,var(--pkc) 85%,#000)}
 .pkgtag.pk-combo,.pkgtag.pk-premium{background:var(--pkb);border-color:var(--pke);color:var(--pkc)}
 .seg button.pk-combo[aria-pressed=true],.seg button.pk-premium[aria-pressed=true]{background:var(--pkb);color:var(--pkc);border-color:var(--pke)}
@@ -116,7 +116,8 @@ body.beta #sideF{display:none}
 .sfxc button{min-height:36px;padding:2px 14px}
 
 /* 8.4 */
-.evbig .ebn{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}.evbig .ebn i{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.evbig .ebn{background:linear-gradient(115deg,#24384D 0%,#4E6A86 22%,#8FA6BC 34%,#3D566F 50%,#6F88A1 66%,#24384D 85%);-webkit-background-clip:text;background-clip:text;color:transparent}.evbig .ebn i{color:#4E6A86;-webkit-text-fill-color:#4E6A86}
+:root[data-theme=dark] .evbig .ebn{background-image:linear-gradient(115deg,#C9D6E3 0%,#FFFFFF 25%,#93A9BF 45%,#E6EDF4 65%,#A9BCCE 100%)}
 @media(max-width:900px){body.beta:not([data-view=home]) header.band{display:none}}
 body.beta #rSet:not([open]),body.beta #bWa,body.beta #rvSide,body.beta #rvSt,body.beta #mgrSec,body.beta #mgrLock{display:none!important}
 body.beta #rvF .nofree{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:2px 12px;font-size:13.5px;font-weight:600;border-radius:99px;border:1.5px solid var(--wine);color:var(--wine);background:var(--card)}
@@ -125,12 +126,13 @@ body.beta .gfbar{grid-template-columns:1fr}
 .pk-combo{--pkb:linear-gradient(120deg,#8E979F 0%,#E9EDF0 18%,#FFFFFF 30%,#B9C1C8 46%,#F2F4F6 62%,#9AA3AB 80%,#DDE2E6 100%);--pkc:#2F363D;--pke:#7C868F}
 .ppc.pk-combo{box-shadow:inset 0 1px 0 #fff,0 10px 24px -14px #3a434c;position:relative;overflow:hidden}
 .ppc.pk-premium{box-shadow:inset 0 1px 0 #fff8,0 10px 24px -14px #8a6414}
+#bBeta,#betaBar{display:none!important}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
 <div id="login" hidden>
   <form class="card" id="fLogin" novalidate>
-    <div class="lhead"><img src="icon.svg?v=6" alt="" width="76" height="76"><h1>סידורי הושבה</h1><p>מוזמנים, שולחנות, מתנות והזמנות. הכל במקום אחד.</p></div>
+    <div class="lhead"><img src="icon.svg?v=6" alt="" width="76" height="76"><h1>מסודרים בקליק</h1><p>מוזמנים, שולחנות, מתנות והזמנות. הכל במקום אחד.</p></div>
     <div id="lStep1" style="display:grid;gap:14px">
       <label>מספר הטלפון שלך<input id="lPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" placeholder="050-0000000"></label>
       <p class="hint" style="margin:0">הכניסה פתוחה למספרים שאושרו מראש. אחרי האישור מקבלים קוד חד-פעמי של 6 ספרות.</p>
@@ -287,7 +289,7 @@ body[data-view=dev] main,body[data-view=gifts] main,body[data-view=rsvp] main{di
     <label class="chk beta-hide"><input type="checkbox" id="onlyFree"> רק מי שעדיין לא הושב</label>
     <div class="gst betaonly" id="gSt"></div>
   </div>
-  <div class="gfoot"><button class="pri" id="bAddG">מוזמן חדש</button><button id="bBulk">הדבקה / ייבוא מוזמנים</button><button id="bWa">עריכת הזמנה</button><button id="bExport">ייצוא לאקסל</button><button id="bTpl">הורדת סקיצת אקסל למוזמנים</button></div>
+  <div class="gfoot"><button class="pri" id="bAddG">מוזמן חדש</button><button id="bTpl">הורדת סקיצת אקסל למוזמנים</button><button id="bBulk">הדבקה / ייבוא מוזמנים</button><button id="bWa">עריכת הזמנה</button><button id="bExport">ייצוא לאקסל</button></div>
   <div class="dupb" id="dupBar" hidden><span id="dupTxt"></span><button id="dupOpen">בדיקה</button></div>
   <div id="glist"></div>
 </section>
@@ -810,8 +812,9 @@ body.locked{overflow:hidden}
   <fieldset class="betaonly"><legend>הוספה ידנית</legend><button type="button" class="pri" id="bManual" style="width:100%">מוזמן חדש</button></fieldset>
   <fieldset><legend>ייבוא מקובץ אקסל</legend>
     <p class="hint">עמודות מזוהות לפי הכותרת: שם, נפשות, צד, שיוך, קירבה, טלפון, הערות, שולחן. גם קובץ שיוצא מכאן נקלט חזרה, וגם קובץ אנשי קשר (‎.vcf‎).</p>
-    <label class="filebtn" style="background:var(--wine);color:#fff;border-color:transparent;width:100%">בחירת קובץ אקסל<input type="file" id="bFile" accept=".xlsx,.vcf,text/vcard,text/x-vcard" hidden></label>
     <button type="button" class="lnk" id="bTpl2">אין קובץ מוכן? הורדת סקיצת אקסל שהאפליקציה מזהה</button>
+    <label class="filebtn" style="background:var(--wine);color:#fff;border-color:transparent;width:100%">בחירת קובץ אקסל<input type="file" id="bFile" accept=".xlsx,.vcf,text/vcard,text/x-vcard" hidden></label>
+    
   </fieldset>
   <fieldset id="ctBox"><legend>מאנשי הקשר ומוואטסאפ</legend>
     <div class="shbox" id="bShared" hidden><b id="bShTxt"></b><button type="button" class="pri" id="bShAdd">הוספה לרשימה</button></div>
@@ -819,7 +822,7 @@ body.locked{overflow:hidden}
     <div class="ctbtns"><button type="button" class="pri" id="bContacts">בחירה מאנשי הקשר</button><label class="filebtn">העלאת קובץ אנשי קשר (vcf)<input type="file" id="bVcf" accept=".vcf,.vcard,text/vcard,text/x-vcard,text/directory" multiple hidden></label></div>
     <p class="ctmsg" id="bCtHint" hidden></p>
     <details class="howto" id="ctHow"><summary>הדרך שעובדת בכל טלפון: שיתוף מאנשי הקשר</summary><div id="ctHowBody"></div><small class="hint" id="ctDbg" style="display:block;opacity:.6;margin-top:6px"></small></details>
-    <div class="row" style="margin-top:8px"><button type="button" class="wbtn" id="bJoinWa" style="width:100%">שליחת קישור הרשמה לקבוצה בוואטסאפ</button></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="wbtn" id="bJoinWa" style="width:100%">שליחת הזמנה לאירוע עם קישור הרשמה, לקבוצה בוואטסאפ</button></div>
     <small class="hint">מי שלוחץ על הקישור בקבוצה או ברשימת התפוצה ממלא שם וטלפון, ונוסף לבד לרשימה תחת ”נרשמו דרך הקישור”.</small>
   </fieldset>
   <p class="hint">שורה לכל מוזמן: שם, נפשות, שיוך. אפשר להדביק ישר מאקסל או מוואטסאפ. השם כפי שכתוב יופיע בהודעה, ומה שבסוגריים, למשל ”אורי (עבודה)”, נשאר רק לרשימות.</p>
@@ -1076,7 +1079,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='8.4';
+const KEY='seating.v1',APP_VERSION='9.0';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1369,9 +1372,9 @@ function renderSel(){
   b.hidden=false;const onHall=document.body.dataset.tab==='hall'||!matchMedia('(max-width:900px)').matches;b.innerHTML=`<span>נבחר: <b>${esc(g.name)}</b>${g.count>1?' ('+g.count+')':''}. ${onHall?'הקישו על שולחן כדי להושיב.':'עברו לאולם והקישו על שולחן כדי להושיב.'}</span><span style="display:flex;gap:6px">${onHall?'':'<button data-act="tohall" class="tohall">לאולם ←</button>'}${g.table?'<button data-act="unseat">הוצאה מהשולחן</button>':''}<button data-act="cancel">ביטול</button></span>`;
 }
 /* ---------- סימולציה למפתח: כל השינויים החדשים מוצגים רק אצלו עד אישור ---------- */
-const B=()=>!!(C.dev&&ls('seating.beta')==='1');
-function betaApply(){const on=B();document.body.classList.toggle('beta',on);const bb=$('#betaBar');if(bb)bb.hidden=!on;const bs=$('#bBeta');if(bs){bs.setAttribute('aria-pressed',on);$('#bBetaS').textContent=on?'פעילה. רק אתה רואה אותה.':'כבויה. רק אתה רואה אותה.'}
-  document.title=on?'מסודרים בקליק':'סידורי הושבה';twMark()}
+const B=()=>true; // כל השינויים אושרו ופעילים לכולם
+function betaApply(){const on=B();document.body.classList.toggle('beta',on);const bb=$('#betaBar');if(bb)bb.hidden=true;const bs=$('#bBeta');if(bs){bs.setAttribute('aria-pressed',on);$('#bBetaS').textContent=on?'פעילה. רק אתה רואה אותה.':'כבויה. רק אתה רואה אותה.'}
+  document.title=on?'מסודרים בקליק':'מסודרים בקליק';twMark()}
 function setBeta(on){ls('seating.beta',on?'1':'');betaApply();render();if(document.body.dataset.view==='rsvp')renderRsvp();toast(on?'הסימולציה פעילה. רק אתה רואה את השינויים.':'הסימולציה כבויה');if(on)showBetaList()}
 function showBetaList(){const L=[
   ['שם האפליקציה „מסודרים בקליק” (בפס העליון ובכותרת)','login','מסך הכניסה'],
@@ -1389,7 +1392,7 @@ function showBetaList(){const L=[
   ['תפריט מפתח: תצוגת לקוח לפי חבילה, ודוגמאות רגיל או מלא','',''],
   ['טקסטים ארוכים יורדים שורה לפי מילים, לא לפי אותיות','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
 $('#betaList').addEventListener('click',e=>{const k=e.target.dataset.bgo;if(!k)return;$('#dBeta').close();
-  if(k==='login'){const lg=$('#login');lg.querySelector('h1').textContent='מסודרים בקליק';lg.hidden=false;lShow(1);toast('תצוגה בלבד. לחיצה על המסך הכהה תסגור',3500);const cl=()=>{lg.hidden=true;lg.querySelector('h1').textContent='סידורי הושבה';lg.removeEventListener('click',h)},h=ev=>{if(ev.target===lg)cl()};lg.addEventListener('click',h);return}
+  if(k==='login'){const lg=$('#login');lg.querySelector('h1').textContent='מסודרים בקליק';lg.hidden=false;lShow(1);toast('תצוגה בלבד. לחיצה על המסך הכהה תסגור',3500);const cl=()=>{lg.hidden=true;lg.querySelector('h1').textContent='מסודרים בקליק';lg.removeEventListener('click',h)},h=ev=>{if(ev.target===lg)cl()};lg.addEventListener('click',h);return}
   if(k==='time')return twOpen(null,'שעת החופה');if(k==='det')return openDetails();if(k==='rsvp')return setTab('rsvp');if(k==='dev'){setView('dev');return}if(k==='hall')return setTab('hall')});
 $('#bBeta').addEventListener('click',()=>{$('#dDevMenu').close();setBeta(!B())});
 $('#bbOff').addEventListener('click',()=>setBeta(false));$('#bbList').addEventListener('click',showBetaList);
@@ -1901,7 +1904,7 @@ const fname=s=>(s||'אירוע').replace(/[\\/:*?"<>|]/g,'').trim();
 async function downloadTemplate(){
   toast('מכין את הסקיצה…');let X;
   try{X=await loadXL()}catch(e){return toast('רכיב האקסל לא נטען. בדקו חיבור לאינטרנט ונסו שוב.')}
-  const wb=new X.Workbook();wb.creator='סידורי הושבה';wb.created=new Date();
+  const wb=new X.Workbook();wb.creator='מסודרים בקליק';wb.created=new Date();
   const F='Arial',BLUE='FF1F6FA6',SOFT='FFE3EFF8',bd={style:'thin',color:{argb:'FFC9DAE6'}},border={top:bd,bottom:bd,left:bd,right:bd};
   const sides=SIDES.map(sideName),closes=[1,2,3,4,5].map(cl).filter(Boolean);
   const grs=[...new Set([...groups(),...(S.settings.groupHints||[]),...(TY().groups||[])])].filter(Boolean).slice(0,80);
@@ -1934,7 +1937,7 @@ async function downloadTemplate(){
 async function exportXL(focus){
   toast('מכין קובץ אקסל…');let X;
   try{X=await loadXL()}catch(e){return toast('רכיב האקסל לא נטען. בדקו חיבור לאינטרנט ונסו שוב.')}
-  const wb=new X.Workbook();wb.creator='סידורי הושבה';wb.created=new Date();
+  const wb=new X.Workbook();wb.creator='מסודרים בקליק';wb.created=new Date();
   const F='Arial',WINE='FF1F6FA6',BAND='FFE3EFF8',ALT='FFF6FAFD',SIDEC={bride:'FFFBE3E8',groom:'FFE1EBF7',both:'FFEDE8F7'};
   const bd={style:'thin',color:{argb:'FFD3E0EA'}},border={top:bd,bottom:bd,left:bd,right:bd};
   const title=`${S.event.name||'סידור הושבה'}${S.event.date?'   '+S.event.date.split('-').reverse().join('.'):''}`;
@@ -2167,7 +2170,7 @@ async function renderClients(force){
   $('#clStats').innerHTML=`<span><b>${CL.clients.length}</b>לקוחות</span><span><b>${on}</b>נכנסו</span>${pend?`<span style="background:light-dark(#FFF1C2,#4A4220)"><b>${pend}</b>מחכים לקוד</span>`:''}`;
   const KO=`<option value="">איפוס סימונים…</option><option value="inv">הזמנות</option><option value="rem">תזכורות</option><option value="day">יום האירוע</option><option value="thx">תודה</option><option value="all">כל השליחות</option><option value="arr">ניקוי ”נכח” (הגעה בפועל)</option>`;
   $('#clList').innerHTML=L.map(c=>{const st=c.disabled?'<span class="clc no">חסום</span>':c.lastLogin?`<span class="clc ok">נכנס ${c.logins} פעמים · ${esc(ago(c.lastLogin))}</span>`:'<span class="clc">עוד לא נכנס</span>';
-    const o=c.otp,msg=o?`קוד הכניסה שלך לסידורי הושבה: ${o.code}`:'';
+    const o=c.otp,msg=o?`קוד הכניסה שלך למסודרים בקליק: ${o.code}`:'';
     return `<div class="cli${c.disabled?' off':''}" data-ph="${c.phone}">
       <div class="clt"><span class="clav" style="--h:${hue(c.phone)}">${esc((c.name||'?')[0])}</span><div class="clnm"><b>${esc(c.name||'ללא שם')}</b><a href="tel:${c.phone}">${telFmt(c.phone)}</a></div></div>
       <div class="clm">${st}${c.allowNew?'<span class="clc">כמה אירועים</span>':''}${c.otpVia==='sms'?'<span class="clc ok">קוד נשלח ב-SMS</span>':''}${c.otpErr?`<span class="clc no" title="${esc(c.otpErr)}">ה-SMS נכשל</span>`:''}</div>
@@ -2267,7 +2270,7 @@ $('#onlyFree').addEventListener('change',e=>{ui.onlyFree=e.target.checked;render
 $('#showNames').addEventListener('change',e=>{document.body.classList.toggle('nonames',!e.target.checked)});
 $('#glist').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openGuest(b.dataset.edit)});
 $('#bAddG').addEventListener('click',()=>openGuest(null));
-const APP_SHARE=()=>({title:'סידורי הושבה',text:'אפליקציה לסידורי הושבה ואישורי הגעה לאירועים:',url:location.origin+'/'});
+const APP_SHARE=()=>({title:'מסודרים בקליק',text:'מסודרים בקליק: אפליקציה לסידור הושבה ואישורי הגעה לאירועים:',url:location.origin+'/'});
 $('#shApp').addEventListener('click',async()=>{const d=APP_SHARE();if(navigator.share){try{await navigator.share(d)}catch(e){}}else{try{await navigator.clipboard.writeText(d.url);toast('הקישור הועתק')}catch(e){toast(d.url)}}});
 $('#shAppWa').addEventListener('click',()=>{const d=APP_SHARE();open('https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url),'_blank')});
 $('#shAppCopy').addEventListener('click',async()=>{const d=APP_SHARE();try{await navigator.clipboard.writeText(d.url);toast('הקישור הועתק')}catch(e){toast(d.url)}});
@@ -2516,7 +2519,7 @@ const MSG_DEF={
  day:'שלום {שם המוזמן},\nמחכים לראותך מחר! {שם האירוע}\n🕖 {שעה} | 📍 {אולם}, {כתובת}\nניווט בוויז: {וויז}',
  thx:'שלום {שם המוזמן},\nתודה רבה שבאתם לשמוח איתנו! היה לנו חשוב ומרגש שהייתם חלק מהיום הזה.\n{חתימה}'};
 const KINDS=[['inv','הזמנה'],['rem','תזכורת'],['day','יום לפני'],['thx','תודה']];
-const PKGS=[['basic','בסיסי',['הודעות וואטסאפ']],['combo','משולב',['הודעות וואטסאפ','2 סבבי טלפונים למי שלא ענה']],['premium','פרימיום',['הודעות וואטסאפ','2 סבבי טלפונים למי שלא ענה','סידורי הושבה עם דיילת במקום']]];
+const PKGS=[['basic','בסיסי',['הודעות וואטסאפ']],['combo','משולב',['הודעות וואטסאפ','2 סבבי טלפונים למי שלא ענה']],['premium','פרימיום',['הודעות וואטסאפ','2 סבבי טלפונים למי שלא ענה','מסודרים בקליק עם דיילת במקום']]];
 // לוח הזמנים. תזכורת ותודה מחושבות לבד מתאריך האירוע, עד שהלקוח משנה אותן
 const SCH=[['inv','שליחת ההזמנה לכולם','inv'],['r1','בקשת אישור הגעה','rem'],['r2','סבב נוסף של אישורי הגעה','rem'],['c1','סבב טלפונים ראשון','call'],['c2','סבב טלפונים שני','call'],['day','תזכורת יום לפני האירוע','day'],['thx','הודעת תודה יום אחרי האירוע','thx']];
 function schAuto(k){const d=S.event.date;if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return '';const x=new Date(d+'T12:00');x.setDate(x.getDate()+(k==='day'?-1:1));return x.toISOString().slice(0,10)+(k==='day'?'T10:00':'T12:00')}
