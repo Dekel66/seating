@@ -184,6 +184,19 @@ body.beta #glist .gr.noph{background:light-dark(#FFF4C2,#4A4220)}
 body.dhon{overflow:hidden}#dhView .vopt{display:flex!important}
 .dhp details.clset{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}.dhp details.clset>summary{font-weight:600;font-size:16px;cursor:pointer;color:var(--ink)}
 #dhView .vgrid,#dhView{display:grid;gap:8px}
+
+/* 9.19 סימולציה */
+body.b2 #clList .cli{margin-bottom:22px;padding:16px;border:1.5px solid var(--line);border-radius:20px;box-shadow:0 8px 22px -16px #14283A}
+body.b2 #clList .cli>*+*{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+body.b2 #clList .cli .clev .cle{padding:10px 0;border-bottom:1px solid var(--line)}body.b2 #clList .cli .clev .cle:last-child{border-bottom:0}
+.hostb{display:grid;gap:8px}.hostr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hostr span{flex:1 1 120px;font-weight:500}.hostr button{min-height:38px;font-size:13.5px}
+.rsb{display:grid;gap:6px;margin-top:8px;flex-basis:100%}.rsb small{color:var(--mute)}.rsbtn{display:flex;flex-wrap:wrap;gap:6px}
+.rsg{min-height:34px;padding:2px 12px;font-size:13px;border-radius:99px;background:#1FA75B;color:#fff;border-color:#1FA75B}.rsg[data-armed="1"]{background:#0F7A3E}
+.rsarr{min-height:34px;padding:2px 12px;font-size:13px;border-radius:99px}.rsarr[data-armed="1"]{background:#D93A2B;color:#fff}
+.rsok{color:#0F7A3E;font-size:13.5px;font-weight:600}.rswait{color:#8A6A00;font-size:13.5px}
+.calgrid button .hd{display:block;font-size:9.5px;line-height:1;opacity:.7;font-weight:400}.calgrid button{line-height:1.1}
+#calM .hm{display:block;font:500 13px var(--b);color:var(--mute);text-align:center}
+#calBox a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:inherit;flex:1}#calBox a.btn.pri{background:var(--wine);color:#fff;border-color:var(--wine)}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -723,7 +736,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
     <div class="dhp" data-dhp="clients"><div class="dhsum" id="dhSum"></div><div class="dhpend" id="dhPend" hidden></div><div id="dhClients"></div></div>
     <div class="dhp" data-dhp="mine"><div id="dhMine"></div></div>
     <div class="dhp" data-dhp="tests"><div class="lbl">איך הלקוח רואה</div><div id="dhView"></div><div class="lbl">כלים לבדיקה</div><div class="vgrid two" id="dhTools"></div></div>
-    <div class="dhp" data-dhp="set"><div id="dhSet"></div><div class="lbl">עוד</div><div class="vgrid two" id="dhMore"></div></div>
+    <div class="dhp" data-dhp="set"><details class="clset" id="calCard"><summary>יומן סבבי הטלפונים בטלפון שלי</summary><div id="calBox"></div></details><div id="dhSet"></div><div class="lbl">עוד</div><div class="vgrid two" id="dhMore"></div></div>
   </div>
 </section>
 <section id="devView" aria-label="לוח מפתח">
@@ -1185,7 +1198,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.18';
+const KEY='seating.v1',APP_VERSION='9.19';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1485,7 +1498,12 @@ function betaApply(){const on=B2();document.body.classList.toggle('beta',true);d
   document.title=on?'מסודרים בקליק':'מסודרים בקליק';twMark()}
 function setBeta(on){ls('seating.beta',on?'1':'');betaApply();render();if(document.body.dataset.view==='rsvp')renderRsvp();toast(on?'הסימולציה פעילה. רק אתה רואה את השינויים.':'הסימולציה כבויה');if(on)showBetaList()}
 function showBetaList(){const L=[
-  ['אזור המפתח במסך אחד עם 4 לשוניות: לקוחות, האירועים שלי, בדיקות, הגדרות (כפתור המפתח למעלה)','',''],
+  ['שיתוף עם בעלי השמחה לפי מספר טלפון','',''],
+  ['סבבי טלפונים: התראות למפתח 3 ימים לפני, יום לפני, בבוקר ושעה לפני, ויומן בטלפון שמתעדכן לבד (אזור המפתח ← הגדרות)','',''],
+  ['לקוחות: הפרדה ברורה, ”בחבילה” מסומן, ודיילת עם קישור ושליחה','',''],
+  ['”סבב שליחה נוסף” בכפתורים ירוקים, עם בדיקה שהלקוח באמת קיבל','',''],
+  ['תאריך עברי בתאריך הגדול ובלוח השנה','',''],
+  ['אזור המפתח במסך אחד עם 4 לשוניות','',''],
   ['לוח מערכת: ”וואטסאפ אוטומטי (API של מטא)”','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
 $('#betaList').addEventListener('click',e=>{const k=e.target.dataset.bgo;if(!k)return;$('#dBeta').close();
   if(k==='login'){const lg=$('#login');lg.querySelector('h1').textContent='מסודרים בקליק';lg.hidden=false;lShow(1);toast('תצוגה בלבד. לחיצה על המסך הכהה תסגור',3500);const cl=()=>{lg.hidden=true;lg.querySelector('h1').textContent='מסודרים בקליק';lg.removeEventListener('click',h)},h=ev=>{if(ev.target===lg)cl()};lg.addEventListener('click',h);return}
@@ -2191,14 +2209,14 @@ async function initCloud(){
 
 /* ---------- דיאלוג שיתוף ---------- */
 function renderShare(){
-  const m=C.meta;if(!m)return;const me=C.email,owner=m.owner;
+  shMode();const m=C.meta;if(!m)return;const me=C.email,owner=m.owner;
   const row=(e,role)=>`<div class="mem"><span class="av" style="--h:${hue(e)}">${esc(short(e)[0]||'?').toUpperCase()}</span><span>${esc(/^(dev:|ph:|device:)/.test(e)?short(e):e)}${e===me&&e!=='dev:owner'?' (את/ה)':''}<br><small>${role}</small></span>${(e!==owner&&(m.role==='owner'||m.role==='dev'||e===me))?`<button data-rm="${esc(e)}">${e===me?'יציאה':'הסרה'}</button>`:''}</div>`;
   $('#shList').innerHTML=row(owner,'בעלים')+m.members.map(e=>row(e,'מנהל/ת שותף/ה')).join('');
 }
 $('#bShare').addEventListener('click',async()=>{if(!cloudOn())return toast('שיתוף ומנהל אירוע עובדים בכתובת של האפליקציה ב-Cloudflare');
   $('#shMembers').hidden=!!C.device;if(!C.device){try{const j=await api('/events/'+C.id);C.meta=j.meta}catch(e){}renderShare()}
   $('#shEmail').value='';mgrs=[];renderMgrs();loadMgrs();$('#dShare').showModal()});
-$('#fShare').addEventListener('submit',async e=>{e.preventDefault();const em=$('#shEmail').value.trim().toLowerCase();if(!em)return;
+$('#fShare').addEventListener('submit',async e=>{e.preventDefault();if(B2())return shareByPhone();const em=$('#shEmail').value.trim().toLowerCase();if(!em)return;
   try{await api(`/events/${C.id}/members`,{method:'POST',body:{email:em}});const j=await api('/events/'+C.id);C.meta=j.meta;renderShare();$('#shEmail').value='';toast(`האירוע שותף עם ${em}`);pullLog()}catch(err){toast(err.status===400?'כתובת המייל לא תקינה':'השיתוף לא הצליח, נסו שוב')}});
 $('#shList').addEventListener('click',async e=>{const em=e.target.dataset.rm;if(!em)return;
   try{await api(`/events/${C.id}/members?email=${encodeURIComponent(em)}`,{method:'DELETE'});
@@ -2280,7 +2298,7 @@ async function renderClients(force){
       <div class="clm">${st}${c.allowNew?'<span class="clc">כמה אירועים</span>':''}${c.otpVia==='sms'?'<span class="clc ok">קוד נשלח ב-SMS</span>':''}${c.otpErr?`<span class="clc no" title="${esc(c.otpErr)}">ה-SMS נכשל</span>`:''}</div>
       ${B()?pkgCtl(c):''}${c.note?`<p class="devnote">${esc(c.note)}</p>`:''}${B()?bill(c):''}
       ${o?`<div class="otpbox"><small>${o.kind==='req'?`ביקש/ה קוד ${esc(ago(o.req))}`:'סיסמה חד-פעמית'} · ${minsLeft(o.exp)}</small><div class="clcode">${o.code}</div><div class="clr"><a class="wbtn" target="_blank" rel="noopener" href="${waPh(c.phone,msg)}">וואטסאפ</a><a class="filebtn" href="sms:${c.phone}?body=${encodeURIComponent(msg)}">SMS</a><button type="button" data-clcopy="${o.code}">העתקה</button></div></div>`:''}
-      <div class="clev">${c.events.length?c.events.map(e=>`<div class="cle"><b>${esc(e.name||'ללא שם')}</b><small>${e.people} נפשות · ${esc(ago(e.updated))}</small><span class="clea"><button type="button" data-clopen="${e.id}">פתיחה</button><button type="button" data-clinv="${e.id}">עריכת ההזמנה</button><button type="button" class="danger" data-cldelev="${e.id}">מחיקה</button></span><select data-clreset="${e.id}" aria-label="איפוס סימוני שליחה">${KO}</select></div>`).join(''):'<small class="devnote">עוד אין אירוע</small>'}</div>
+      <div class="clev">${c.events.length?c.events.map(e=>`<div class="cle"><b>${esc(e.name||'ללא שם')}</b><small>${e.people} נפשות · ${esc(ago(e.updated))}</small><span class="clea"><button type="button" data-clopen="${e.id}">פתיחה</button><button type="button" data-clinv="${e.id}">עריכת ההזמנה</button><button type="button" class="danger" data-cldelev="${e.id}">מחיקה</button></span>${B2()?rsBlock(e):`<select data-clreset="${e.id}" aria-label="איפוס סימוני שליחה">${KO}</select>`}</div>`).join(''):'<small class="devnote">עוד אין אירוע</small>'}</div>
       <div class="cla"><button type="button" data-clotp>סיסמה חד-פעמית</button><button type="button" data-cledit>עריכה</button><button type="button" class="danger" data-cldel>הסרה</button></div>
     </div>`}).join('')||`<p class="devnote">${q?'לא נמצא לקוח כזה.':'עוד אין לקוחות. מוסיפים מספר טלפון למעלה.'}</p>`;
   const opts=CL.clients.map(c=>`<option value="${c.phone}">${esc(c.name||c.phone)} · ${telFmt(c.phone)}</option>`).join('');
@@ -3204,6 +3222,41 @@ requestAnimationFrame(settle);
 
 
 
+
+/* ---------- סימולציה 9.19 ---------- */
+// שיתוף עם בעלי השמחה לפי מספר טלפון
+function shMode(){const i=$('#shEmail');if(!i)return;if(B2()){i.type='tel';i.inputMode='tel';i.placeholder='מספר הטלפון של השותף';i.dir='ltr'}else{i.type='email';i.inputMode='email';i.placeholder='המייל של השותף';i.dir=''}}
+async function shareByPhone(){const ph=$('#shEmail').value.replace(/\D/g,'');if(ph.length<9)return toast('צריך מספר טלפון תקין');
+  try{await api(`/events/${C.id}/members`,{method:'POST',body:{phone:ph}});const j=await api('/events/'+C.id);C.meta=j.meta;renderShare();$('#shEmail').value='';toast(`האירוע שותף עם ${telFmt(ph)}. הוא נכנס לאפליקציה עם המספר הזה וקוד.`,5000);pullLog()}catch(err){toast(err.status===400?'מספר הטלפון לא תקין':'השיתוף לא הצליח, נסו שוב')}}
+// דיילת: קישור לדף של אירוע אחד, וכניסה ישירה מהמפתח
+function hostBlock(c){if(!c.events.length)return '';return `<div class="hostb"><b>דיילת</b>${c.events.map(e=>`<div class="hostr"><span>${esc(e.name||'ללא שם')}</span><button type="button" data-hsend="${e.id}">שליחת קישור לדיילת</button><button type="button" class="pri" data-hopen="${e.id}">כניסה לדף הדיילת</button></div>`).join('')}</div>`}
+async function hostUrl(id){const j=await api('/admin/host',{method:'POST',body:{event:id}});return location.origin+j.path}
+$('#clList').addEventListener('click',async e=>{const s=e.target.closest('[data-hsend]'),o=e.target.closest('[data-hopen]');if(!s&&!o)return;e.stopPropagation();
+  try{if(o){const u=await hostUrl(o.dataset.hopen);window.open(u,'_blank');return}
+    const ev=(CL.clients.flatMap(c=>c.events)).find(x=>x.id===s.dataset.hsend),u=await hostUrl(s.dataset.hsend),t=`דף הדיילת לאירוע ${ev?ev.name:''}:\n${u}`;
+    if(navigator.share){try{await navigator.share({title:'דף הדיילת',text:t});return}catch(x){if(x&&x.name==='AbortError')return}}
+    location.href='https://wa.me/?text='+encodeURIComponent(t)}catch(x){toast('לא הצלחתי ליצור את הקישור')}},true);
+// סבב שליחה נוסף: כפתורים ירוקים, בדיקה בשרת, ואישור שהלקוח באמת קיבל
+const RSK=[['inv','הזמנות'],['rem','תזכורות'],['day','יום האירוע'],['thx','תודה'],['all','הכל']];
+function rsBlock(e){const r=e.rack,KL={inv:'ההזמנות',rem:'התזכורות',day:'יום האירוע',thx:'התודה',all:'כל השליחות',arr:'”נכח”'};
+  const st=r?(r.ack?`<span class="rsok">✓ הלקוח קיבל: האפליקציה שלו התעדכנה ${esc(ago(r.ack))} (סבב נוסף ל${KL[r.kind]||''})</span>`:`<span class="rswait">⏳ נשמר ונבדק בשרת. מחכה שהלקוח יפתח את האפליקציה (סבב נוסף ל${KL[r.kind]||''}, ${esc(ago(r.t))})</span>`):'';
+  return `<div class="rsb"><small>סבב שליחה נוסף (פותח שוב את השליחה ללקוח):</small><div class="rsbtn">${RSK.map(([k,l])=>`<button type="button" class="rsg" data-rs="${e.id}" data-rk="${k}">${l}</button>`).join('')}<button type="button" class="rsarr" data-rs="${e.id}" data-rk="arr">ניקוי ”נכח”</button></div>${st}</div>`}
+$('#clList').addEventListener('click',async e=>{const b=e.target.closest('[data-rs]');if(!b)return;e.stopPropagation();
+  if(b.dataset.armed!=='1'){$$('#clList [data-rs][data-armed="1"]').forEach(x=>{x.dataset.armed='';x.textContent=x.dataset.lbl});b.dataset.lbl=b.textContent;b.dataset.armed='1';b.textContent='לאשר?';return}
+  b.disabled=true;try{const j=await api('/admin/resetsent',{method:'POST',body:{event:b.dataset.rs,kind:b.dataset.rk}});
+    toast(j.verified?`✓ נבדק בשרת: ${j.n} מוזמנים פתוחים שוב. כשהלקוח יפתח את האפליקציה תראה כאן ”הלקוח קיבל”.`:`⚠ האיפוס לא הושלם (${j.left} עדיין מסומנים). נסו שוב.`,6000);
+    if(b.dataset.rs===C.id)poll();renderClients(true)}catch(x){toast('הפעולה לא הצליחה');b.disabled=false}},true);
+// יומן סבבי הטלפונים בטלפון של המפתח
+async function calCard(){const box=$('#calBox');if(!box)return;try{const j=await api('/admin/cal');const https=location.origin+j.path,web=https.replace(/^https?:/,'webcal:');
+  box.innerHTML=`<p class="devnote">כל סבבי הטלפונים של כל הלקוחות נכנסים ליומן בטלפון שלך, עם תזכורות 3 ימים לפני, יום לפני, בבוקר של אותו יום ושעה לפני. כשלקוח משנה מועד, היומן מתעדכן לבד.</p>
+  <div class="row"><a class="btn pri" href="${web}">הוספה ליומן באייפון</a><a class="btn" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(web)}" target="_blank" rel="noopener">הוספה ליומן גוגל</a></div>
+  <p class="devnote">באנדרואיד: לפתוח את הכפתור של גוגל במחשב או בדפדפן, ולאשר ”הוספה”. אחר כך היומן מופיע באפליקציית היומן בטלפון.</p><p dir="ltr" class="wacode">${esc(https)}</p>
+  <p class="devnote">התראות לטלפון על הסבבים מגיעות גם מהאפליקציה עצמה (כפתור הטלפון הקטן בדף הבית צריך להיות עם נקודה ירוקה).</p>`}catch(e){box.textContent='לא הצלחתי לטעון'}}
+// תאריך עברי
+const hebFmt=new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}),hebDay=new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{day:'numeric'});
+function gem(n){const O='אבגדהוזחט',T='יכלמנסעפצ',H='קרשת';n%=1000;let r='';while(n>=400){r+='ת';n-=400}if(n>=100){r+=H[Math.floor(n/100)-1];n%=100}if(n===15||n===16){r+='ט'+O[n-10];n=0}if(n>=10){r+=T[Math.floor(n/10)-1];n%=10}if(n)r+=O[n-1];return r.length>1?r.slice(0,-1)+'״'+r.slice(-1):r+'׳'}
+const hebDate=d=>{const p={};for(const x of hebFmt.formatToParts(d))p[x.type]=x.value;return `${gem(+p.day)} ב${p.month} ${gem(+p.year)}`};
+
 /* ---------- סימולציה 9.18: אזור מפתח מסודר במסך אחד עם 4 לשוניות ---------- */
 let dhOpen=false,dhTab='clients';const DHM=[];
 function dhMove(el,to){if(!el||!to)return;const ph=document.createComment('dh');el.before(ph);DHM.push([el,ph]);to.appendChild(el)}
@@ -3227,6 +3280,7 @@ function dhSummary(){try{const L=(window.__CL||CL||{}).clients||[];const pend=L.
   $('#dhPend').hidden=!pend.length;$('#dhPend').innerHTML=pend.map(c=>`<div>${esc(c.name||c.phone)}: ${[c.otp&&c.otp.kind==='req'?'מבקש/ת קוד כניסה':'',c.upreq?'ביקש/ה שדרוג':''].filter(Boolean).join(' · ')}</div>`).join('')}catch(e){}}
 $('#devHub').addEventListener('click',e=>{const t=e.target.closest('[data-dh]');if(t)return dhShow(t.dataset.dh);
   const v=e.target.closest('#dhView .vopt,#dhTools .vopt,#dhMore .vopt');if(v)setTimeout(closeHub,0)});
+$('#calCard').addEventListener('toggle',()=>{if($('#calCard').open)calCard()});
 $('#dhBack').addEventListener('click',()=>{closeHub();try{if(history.state&&history.state.dh)history.back()}catch(e){}});
 addEventListener('popstate',()=>closeHub());
 $('#devPill').addEventListener('click',e=>{if(!C.dev||!B2())return;e.stopImmediatePropagation();renderTop();openHub()},true);
@@ -3406,7 +3460,7 @@ async function schNow(k){const row=SCH.find(x=>x[0]===k);if(!row)return;const [,
 function renderEvBig(){const b=$('#evBig'),on=B();b.hidden=!on;b.className='evbig dp-'+myPkg();$('#evDate').classList.toggle('evhide',on);if(!on)return;const d=S.event.date;
   if(!d){b.innerHTML='<span class="ebn">בחירת תאריך</span><span class="ebs">מתי האירוע?</span>';return}
   const [y,m,dd]=d.split('-').map(Number),dt=new Date(y,m-1,dd);
-  b.innerHTML=`<span class="ebn"><b>${dd}</b><i>.</i><b>${m}</b><i>.</i><b>${y}</b></span><span class="ebs">${dt.toLocaleDateString('he-IL',{weekday:'long'})} · ${dt.toLocaleDateString('he-IL',{day:'numeric',month:'long'})}</span>`}
+  b.innerHTML=`<span class="ebn"><b>${dd}</b><i>.</i><b>${m}</b><i>.</i><b>${y}</b></span><span class="ebs">${dt.toLocaleDateString('he-IL',{weekday:'long'})} · ${B2()?hebDate(dt):dt.toLocaleDateString('he-IL',{day:'numeric',month:'long'})}</span>`}
 $('#evBig').addEventListener('click',()=>calOpen($('#evDate'),'תאריך האירוע'));
 
 /* ---------- סימולציה 8.1: חבילות, לוח זמנים כדף, תאריכים, התראות ועוד (רק אצל המפתח עד אישור) ---------- */
@@ -3433,7 +3487,7 @@ $('#upList').addEventListener('click',async e=>{const b=e.target.closest('[data-
 // לוח המפתח: חבילה ותוספות לכל לקוח, ואישור בקשות שדרוג
 function pkgCtl(c){const ex=c.extras||{},rq=c.upreq,pk=c.pkg||'basic';
   return `<div class="pkctl" data-ph="${c.phone}"><div class="seg sm" role="group" aria-label="חבילה">${PKO.map(k=>`<button type="button" class="pk-${k}" data-cpk="${k}" aria-pressed="${pk===k}">${PKD[k][0]}</button>`).join('')}</div>
-  <div class="pkex"><span>תוספות:</span><label class="chk"><input type="checkbox" data-cex="calls"${ex.calls?' checked':''}${pk!=='basic'?' disabled':''}> סבבי טלפונים</label><label class="chk"><input type="checkbox" data-cex="manager"${ex.manager?' checked':''}${pk==='premium'?' disabled':''}> דיילת</label></div>
+  <div class="pkex"><span>תוספות:</span><label class="chk"><input type="checkbox" data-cex="calls"${ex.calls||(B2()&&pk!=='basic')?' checked':''}${pk!=='basic'?' disabled':''}> סבבי טלפונים${B2()&&pk!=='basic'?' (בחבילה)':''}</label><label class="chk"><input type="checkbox" data-cex="manager"${ex.manager||(B2()&&pk==='premium')?' checked':''}${pk==='premium'?' disabled':''}> דיילת${B2()&&pk==='premium'?' (בחבילה)':''}</label></div>${B2()&&(pk==='premium'||ex.manager)?hostBlock(c):''}
   ${rq?`<div class="upreq"><span><b>ביקש/ה לשדרג לחבילת ${esc(PKD[rq.pkg]?.[0]||rq.pkg)}</b><small>${esc(ago(rq.t))}</small></span><button type="button" class="pri" data-cupok="${rq.pkg}">אישור השדרוג</button><button type="button" data-cupno>דחייה</button></div>`:''}</div>`}
 $('#clList').addEventListener('click',async e=>{const b=e.target.closest('[data-cpk],[data-cupok],[data-cupno]');if(!b)return;const ph=b.closest('[data-ph]').dataset.ph,body={phone:ph};
   if(b.dataset.cpk)body.pkg=b.dataset.cpk;else if(b.dataset.cupok)body.pkg=b.dataset.cupok;else body.dismiss=1;
@@ -3485,8 +3539,8 @@ let calIn=null,calY=0,calM=0;
 function calOpen(input,title){calIn=input;const v=/^\d{4}-\d{2}-\d{2}$/.test(input?.value||'')?input.value:'',d=v?new Date(v+'T12:00'):new Date();calY=d.getFullYear();calM=d.getMonth();
   $('#calT').textContent=title||(input&&input.id==='evDate'?'תאריך האירוע':input?.closest('label')?.childNodes[0]?.textContent?.trim()||input?.getAttribute('aria-label')||'בחירת תאריך');calDraw();$('#dCal').showModal()}
 function calDraw(){const sel=calIn?.value||'',start=new Date(calY,calM,1).getDay(),days=new Date(calY,calM+1,0).getDate(),tk=isoD(new Date());
-  $('#calM').textContent=`${HM[calM]} ${calY}`;let h=['א','ב','ג','ד','ה','ו','ש'].map(x=>`<span class="cw">${x}׳</span>`).join('')+'<span></span>'.repeat(start);
-  for(let d=1;d<=days;d++){const k=`${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;h+=`<button type="button" data-cd="${k}" class="${k===sel?'on':''}${k===tk?' td':''}${k<tk?' pa':''}" aria-label="${d} ב${HM[calM]}">${d}</button>`}
+  $('#calM').textContent=`${HM[calM]} ${calY}`;if(B2()){const a=new Date(calY,calM,1,12),z=new Date(calY,calM+1,0,12),mf=new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{month:'long'}),yf={format:x=>gem(+new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{year:'numeric'}).format(x).replace(/\D/g,''))};$('#calM').innerHTML=`${HM[calM]} ${calY}<small class="hm">${mf.format(a)}${mf.format(a)!==mf.format(z)?'–'+mf.format(z):''} ${yf.format(z)}</small>`}let h=['א','ב','ג','ד','ה','ו','ש'].map(x=>`<span class="cw">${x}׳</span>`).join('')+'<span></span>'.repeat(start);
+  for(let d=1;d<=days;d++){const k=`${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;h+=`<button type="button" data-cd="${k}" class="${k===sel?'on':''}${k===tk?' td':''}${k<tk?' pa':''}" aria-label="${d} ב${HM[calM]}">${d}${B2()?`<small class="hd">${gem(+hebDay.format(new Date(calY,calM,d,12)).replace(/\D/g,'')).replace(/[״׳]/g,'')}</small>`:''}</button>`}
   $('#calG').innerHTML=h}
 function calSet(v){if(calIn){calIn.value=v;calIn.dispatchEvent(new Event('input',{bubbles:true}));calIn.dispatchEvent(new Event('change',{bubbles:true}))}$('#dCal').close()}
 $('#calG').addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(b)calSet(b.dataset.cd)});
