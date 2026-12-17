@@ -114,6 +114,17 @@ body.beta #sideF{display:none}
 .seg button.pk-combo[aria-pressed=true],.seg button.pk-premium[aria-pressed=true]{background:var(--pkb);color:var(--pkc);border-color:var(--pke)}
 .saw{border:1px solid var(--line);border-radius:14px;padding:8px 12px;display:grid;gap:6px}.saw legend{font-weight:600;font-size:14px;padding:0 4px}
 .sfxc button{min-height:36px;padding:2px 14px}
+
+/* 8.4 */
+.evbig .ebn{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}.evbig .ebn i{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+@media(max-width:900px){body.beta:not([data-view=home]) header.band{display:none}}
+body.beta #rSet:not([open]),body.beta #bWa,body.beta #rvSide,body.beta #rvSt,body.beta #mgrSec,body.beta #mgrLock{display:none!important}
+body.beta #rvF .nofree{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:2px 12px;font-size:13.5px;font-weight:600;border-radius:99px;border:1.5px solid var(--wine);color:var(--wine);background:var(--card)}
+body.beta #rvF .nofree b{background:var(--wine);color:#fff;border-radius:99px;padding:1px 8px;font-size:12.5px}body.beta #rvF .nofree[aria-pressed=true]{background:var(--wine);color:#fff}
+body.beta .gfbar{grid-template-columns:1fr}
+.pk-combo{--pkb:linear-gradient(120deg,#8E979F 0%,#E9EDF0 18%,#FFFFFF 30%,#B9C1C8 46%,#F2F4F6 62%,#9AA3AB 80%,#DDE2E6 100%);--pkc:#2F363D;--pke:#7C868F}
+.ppc.pk-combo{box-shadow:inset 0 1px 0 #fff,0 10px 24px -14px #3a434c;position:relative;overflow:hidden}
+.ppc.pk-premium{box-shadow:inset 0 1px 0 #fff8,0 10px 24px -14px #8a6414}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -583,12 +594,12 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
     <button type="button" class="ht" data-home="add"><span class="hi" aria-hidden="true">➕</span><b>הוספת מוזמנים</b><small>הדבקה, אנשי קשר או אקסל</small></button>
     <button type="button" class="ht" data-home="sfx"><span class="hi" aria-hidden="true">💑</span><b>תוספת שם בהזמנה</b><small>”ובן/בת הזוג” לכל המוזמנים</small></button>
     <button type="button" class="ht" data-home="hall"><span class="hi" aria-hidden="true">🪑</span><b>סידור הושבה</b><small>השולחנות באולם</small></button>
-    <button type="button" class="ht" data-home="host"><span class="hi" aria-hidden="true">🙋‍♀️</span><b>דיילת ביום האירוע</b><small id="hHost">מקבלת את האורחים ומושיבה</small></button>
+    <button type="button" class="ht" data-home="gifts"><span class="hi" aria-hidden="true">🎁</span><b>מתנות</b><small>מי נתן וכמה, וסיכום לכל צד</small></button>
     <button type="button" class="ht" data-home="share"><span class="hi" aria-hidden="true">🤝</span><b>שיתוף האירוע</b><small>עם בן/בת הזוג או המשפחה</small></button>
   </div>
 </section>
 <section id="rsvpView" aria-label="אישורי הגעה">
-  <div class="rtop betaonly"><button type="button" class="pri" data-home="inv">עריכת ההזמנה</button><button type="button" data-home="sched">לוח זמנים לשליחה</button></div>
+  <div class="rtop betaonly"><button type="button" data-home="sched">🗓 לוח זמנים לשליחה</button></div>
   <div class="ghead">
     <div class="gtot"><span>אישרו הגעה (נפשות)</span><b id="rvYes">0</b><small id="rvSub"></small></div>
     <div class="gbars" id="rvBars"></div>
@@ -632,6 +643,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
       <div class="row" style="margin:0 0 10px"><button id="bXlRsvp">ייצוא אישורי הגעה לאקסל</button></div>
       <div class="gfbar"><input id="rvQ" type="search" placeholder="חיפוש לפי שם, טלפון או שיוך"><select id="rvSide"></select></div>
       <div class="chips" id="rvSt"></div>
+      <div class="gst betaonly"><div class="chips frow" id="rvF"></div></div>
       <div class="kindrow"><span>שליחת:</span><div class="chips" id="rvKind"></div></div>
       <div class="row" style="margin:10px 0"><button class="pri" id="rvAll">שליחה עכשיו לכולם</button><button id="rvNext">הזמנה לבא בתור</button></div>
       <div id="rvList"></div>
@@ -795,6 +807,7 @@ body.locked{overflow:hidden}
 
 <dialog id="dBulk"><form method="dialog" id="fBulk">
   <h2>הוספת רשימה</h2>
+  <fieldset class="betaonly"><legend>הוספה ידנית</legend><button type="button" class="pri" id="bManual" style="width:100%">מוזמן חדש</button></fieldset>
   <fieldset><legend>ייבוא מקובץ אקסל</legend>
     <p class="hint">עמודות מזוהות לפי הכותרת: שם, נפשות, צד, שיוך, קירבה, טלפון, הערות, שולחן. גם קובץ שיוצא מכאן נקלט חזרה, וגם קובץ אנשי קשר (‎.vcf‎).</p>
     <label class="filebtn" style="background:var(--wine);color:#fff;border-color:transparent;width:100%">בחירת קובץ אקסל<input type="file" id="bFile" accept=".xlsx,.vcf,text/vcard,text/x-vcard" hidden></label>
@@ -1063,7 +1076,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='8.3';
+const KEY='seating.v1',APP_VERSION='8.4';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -2673,7 +2686,8 @@ function renderRsvp(){
   $('#rvSt').innerHTML=[['all','כולם'],['none','לא נשלח'],['wait','טרם ענו'],['yes','מגיעים'],['maybe','אולי'],['no','לא מגיעים']].map(([k,l])=>`<button data-rst="${k}" aria-pressed="${rv.st===k}">${l}</button>`).join('');
   $('#rvSide').innerHTML=opt('all','כל הצדדים')+SIDES.map(s=>opt(s,sideName(s),rv.side===s)).join('');
   const q=rv.q.trim(),qd=q.replace(/\D/g,'');
-  const list=sorted(G.filter(g=>(rv.st==='all'||rst(g)===rv.st)&&(rv.side==='all'||g.side===rv.side)&&(!q||g.name.includes(q)||(g.group||'').includes(q)||(qd.length>=3&&normPhone(g.phone).includes(qd)))));
+  if(B())renderRvF();
+  const list=sorted(G.filter(g=>(rv.st==='all'||rst(g)===rv.st)&&(rv.side==='all'||g.side===rv.side)&&(!B()||!rv.noTable||!g.table||!tById(g.table))&&(!q||g.name.includes(q)||(g.group||'').includes(q)||(qd.length>=3&&normPhone(g.phone).includes(qd)))));
   const kl=KINDS.find(x=>x[0]===rv.kind)[1],nx=G.filter(g=>eligible(rv.kind,g)).length;
   $('#rvNext').textContent=`${kl} לבא בתור (${nx})`;$('#rvNext').disabled=!nx;$('#rvAll').textContent=`שליחת ${kl} עכשיו לכולם (${nx})`;$('#rvAll').disabled=!nx;
   $('#rvList').innerHTML=list.map(g=>{const s=rst(g),r=g.rsvp||{},sentK=g[KF[rv.kind]];
@@ -3083,11 +3097,13 @@ requestAnimationFrame(settle);
 const BZ='ובן/בת הזוג';
 // דף הבית
 document.addEventListener('click',e=>{const b=e.target.closest('[data-home]');if(!b)return;const k=b.dataset.home;
-  if(k==='inv')return openInvEdit();if(k==='sched')return openSched();if(k==='send'){setTab('rsvp');return}
-  if(k==='add'){setTab('guests');return $('#bBulk').click()}if(k==='sfx')return openSfxAll();if(k==='hall')return setTab('hall');
+  if(k==='inv'||k==='sched')fromHome=document.body.dataset.view==='home';if(k==='inv')return openInvEdit();if(k==='sched')return openSched();if(k==='send'){setTab('rsvp');return}
+  if(k==='add'){setTab('guests');return $('#bBulk').click()}if(k==='sfx')return openSfxAll();if(k==='hall')return setTab('hall');if(k==='gifts')return setTab('gifts');
   if(k==='host'){if(!feat('manager'))return openUpg();$('#bShare').click();setTimeout(()=>$('#mgrSec')?.scrollIntoView({block:'start'}),300);return}
   if(k==='share')return $('#bShare').click()});
-function renderHome(){const h=$('#hHost');if(h)h.textContent=feat('manager')?'מקבלת את האורחים ומושיבה':'כלולה בחבילת פרימיום'}
+let fromHome=false;function backHome(){if(fromHome&&B()){fromHome=false;setTab('home')}}
+function renderHome(){}
+$('#ipBack').addEventListener('click',()=>setTimeout(backHome,0));
 // כשנכנסים לסימולציה מתחילים מדף הבית
 let homeOnce=false;function homeStart(){if(homeOnce||!B()||!S.event)return;homeOnce=true;setTab('home')}
 // טקסטים: ”דיילת” במקום ”מנהל אירוע”
@@ -3119,6 +3135,14 @@ $('#saDel').addEventListener('click',async()=>{const L=S.guests.filter(hasSfx);i
   if(!await soAsk('הסרת התוספת',`<p>להסיר את התוספת לשם מ־${L.length} מוזמנים?</p>`,'כן, להסיר','ביטול'))return;
   commit(()=>{for(const g of S.guests){g.wife=g.partner=g.fam=false;delete g.sfx}},`הסיר/ה תוספות לשם מ־${L.length} מוזמנים`,{layout:false});$('#dSfxAll').close();toast('התוספות הוסרו')});
 
+
+// הגעה: אותם מסננים כמו במוזמנים
+function renderRvF(){const F=[['none','לא נשלח'],['wait','טרם ענו'],['yes','מגיעים'],['maybe','אולי'],['no','לא מגיעים']],n=S.guests.filter(g=>(!g.table||!tById(g.table))&&g.rsvp?.s!=='no').length;
+  $('#rvF').innerHTML=[['all','כולם'],...SIDES.map(x=>[x,sideName(x)])].map(([k,l])=>`<button type="button" data-rvs="${k}" aria-pressed="${rv.side===k}">${esc(l)}</button>`).join('')+'<span class="fsep" aria-hidden="true"></span>'+F.map(([k,l])=>`<button type="button" data-rvt="${k}" aria-pressed="${rv.st===k}">${l}</button>`).join('')+`<button type="button" class="nofree" data-rvn aria-pressed="${!!rv.noTable}">מוזמנים ללא שולחן <b>${n}</b></button>`}
+$('#rvF').addEventListener('click',e=>{const a=e.target.closest('[data-rvs]'),t=e.target.closest('[data-rvt]'),n=e.target.closest('[data-rvn]');
+  if(a)rv.side=a.dataset.rvs;else if(t)rv.st=rv.st===t.dataset.rvt?'all':t.dataset.rvt;else if(n)rv.noTable=!rv.noTable;else return;renderRsvp()});
+$('#bManual').addEventListener('click',()=>{$('#dBulk').close();openGuest(null)});
+
 /* ---------- סימולציה 8.2 ---------- */
 // לשונית המוזמנים: לחיצה על מצב ההגעה או על השולחן פותחת שינוי מהיר
 function quickPick(id,what){const g=gById(id);if(!g)return;$('#qkT').textContent=g.name;
@@ -3148,7 +3172,7 @@ $('#evBig').addEventListener('click',()=>calOpen($('#evDate'),'תאריך האי
 
 /* ---------- סימולציה 8.1: חבילות, לוח זמנים כדף, תאריכים, התראות ועוד (רק אצל המפתח עד אישור) ---------- */
 const PK0=['הזמנה ותזכורות בוואטסאפ','אישורי הגעה בקישור','לוח זמנים לשליחה','סידור הושבה באולם','רשימת מתנות'],PK1=[...PK0,'2 סבבי טלפונים למי שלא ענה'];
-const PKD={basic:['בסיסי',PK0],combo:['משולב',PK1],premium:['פרימיום',[...PK1,'דיילת ביום האירוע: מקבלת את האורחים ומושיבה לפי הסידור','אפליקציה לדיילת לסימון מי הגיע']]};
+const PKD={basic:['בסיסי',PK0],combo:['משולב',PK1],premium:['פרימיום',[...PK1,'דיילת מקצועית ביום האירוע שמקבלת כל אורח ומושיבה אותו בדיוק במקומו','חיסכון אמיתי בכסף: בלי שולחנות רזרבה שנפתחים סתם','שקט נפשי מלא: אתם חוגגים, והיא דואגת לכל השאר']]};
 const PKO=['basic','combo','premium'];C.viewPkg=ls('seating.vpkg')||'premium';
 function myPkg(){if(C.dev)return C.as==='client'?(C.viewPkg||'premium'):'premium';return (C.client&&C.client.pkg)||'basic'}
 function feat(k){if(!B())return true;const p=myPkg(),ex=(!C.dev&&C.client&&C.client.extras)||{};if(k==='calls')return p!=='basic'||!!ex.calls;if(k==='manager')return p==='premium'||!!ex.manager;return true}
@@ -3183,7 +3207,7 @@ function pickPkg(name){return new Promise(res=>{$('#ppName').textContent=name;$(
 let schOpenF=false;
 function openSched(k){schOpenF=true;try{history.pushState({sch:1},'')}catch(e){}if(document.body.dataset.view!=='rsvp')setTab('rsvp');renderPlan();
   if(k)setTimeout(()=>{const r=$(`#sched [data-sk="${k}"]`);if(r){r.scrollIntoView({block:'center'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}},60)}
-function closeSched(){if(!schOpenF)return;schOpenF=false;$('#pkgPlan').hidden=true;renderTop()}
+function closeSched(){if(!schOpenF)return;schOpenF=false;$('#pkgPlan').hidden=true;renderTop();backHome()}
 $('#bSched').addEventListener('click',()=>openSched());$('#schBack').addEventListener('click',()=>{const was=schOpenF;closeSched();try{if(was&&history.state&&history.state.sch)history.back()}catch(e){}});
 addEventListener('popstate',()=>closeSched());addEventListener('keydown',e=>{if(e.key==='Escape'&&schOpenF&&!document.querySelector('dialog[open]'))closeSched()});
 const SCHS={inv:'הזמנה',r1:'אישור הגעה',r2:'אישור נוסף',c1:'טלפונים 1',c2:'טלפונים 2',day:'יום לפני',thx:'תודה'};
