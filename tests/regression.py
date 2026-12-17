@@ -56,6 +56,15 @@ with sync_playwright() as p:
     E(h,"$('#mOff').click()")
     # שיוכים בחלון מוזמן
     E(h,"openGuest(null)");h.wait_for_timeout(400);check('רשימת שיוכים בחלון מוזמן',h.locator('#gGrpChips button').count()>0);E(h,"$('#dGuest').close()")
+    # 9.14 (סימולציה): בחירה מרובה עם מצב הגעה ושולחן, צהוב ללא טלפון, אזור אישי
+    E(h,"setBeta(true)");h.wait_for_timeout(300);E(h,"document.querySelectorAll('dialog[open]').forEach(d=>d.close());setTab('guests')");h.wait_for_timeout(400)
+    check('מוזמן בלי טלפון בצהוב',E(h,"[...document.querySelectorAll('#glist .gr[data-guest]')].every(r=>r.classList.contains('noph')===!String(gById(r.dataset.guest).phone||'').replace(/\\D/g,''))"))
+    E(h,"$('#gSt [data-multi]').click()");h.wait_for_timeout(200);tapel(h,'#glist .gr .gn',0);tapel(h,'#glist .gr .gn',1)
+    E(h,"$('#mEdit').click()");h.wait_for_timeout(200);E(h,"$('#muSt [data-must=maybe]').click()");E(h,"$('#muTb').value=S.tables[0].id;$('#muGo').click()");h.wait_for_timeout(300)
+    check('בחירה מרובה: מצב הגעה ושולחן',E(h,"S.guests.filter(g=>g.rsvp?.s==='maybe'&&g.table===S.tables[0].id).length")>=2)
+    E(h,"$('#mOff').click()");check('בלי ”טלפון כמעט זהה”',E(h,"!simil({name:'א ב',phone:'0501234567'},{name:'ג ד',phone:'0501234568'})"))
+    E(h,"$('#devPill').click()");h.wait_for_timeout(300);E(h,"$('#bMine').click()");h.wait_for_timeout(800);E(h,"$('#mineAdd').click()");h.wait_for_timeout(800)
+    check('אזור אישי: הוספת האירוע הפתוח',E(h,"$('#dMine').open&&document.querySelectorAll('#mineList .minei').length")==1);E(h,"$('#dMine').close();setBeta(false)")
     check('אין שגיאות בדף',not errs)
     if errs:print(errs)
     b.close()

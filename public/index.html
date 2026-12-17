@@ -157,6 +157,12 @@ body.beta :is(#gSt,#rvF) .nofree[aria-pressed=true] b{background:#fff;color:#D93
 .mbar b{flex:1 1 100%;font-size:14px}.mbar button{flex:1 1 auto;min-height:40px;font-size:14px}
 @media(min-width:901px){.mbar{bottom:16px;max-width:640px;margin-inline:auto}}
 @media(max-width:900px){body:not([data-tab=guests]) .mbar{display:none!important}}
+
+/* 9.14 סימולציה */
+.b2only{display:none}body.b2 .b2only{display:block}body.b2 .vopt.b2only{display:flex}
+body.b2 #glist .gr.noph{background:light-dark(#FFF4C2,#4A4220)}
+.minei{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.minei>div{flex:1 1 200px;display:grid;gap:2px}.minei small{color:var(--mute)}.minei button{min-height:38px}
+#muTb{width:100%}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -260,6 +266,7 @@ header.band{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;padding
   </div>
   <div class="lbl">כלים</div>
   <div class="vgrid two" id="dvTools">
+    <button class="vopt b2only" id="bMine"><b>האזור האישי שלי</b><span>האירועים הפרטיים שלי, עם מי ששותף בכל אחד.</span></button>
     <button class="vopt" id="bDevPanel"><b>לוח מערכת</b><span>לקוחות מאושרים, קודי כניסה וכל האירועים.</span></button>
     <button class="vopt" id="bCustom"><b>התאמה אישית</b><span>סוג אירוע, צדדים וצבע.</span></button>
     <button class="vopt" id="bSetDev"><b>הגדרות</b><span>גיבוי, מייל, אירוע חדש.</span></button>
@@ -961,7 +968,16 @@ body.locked{overflow:hidden}
   <div class="chips" id="muSide"></div>
   <label>שיוך / קבוצה<input id="muGrp" placeholder="השאירו ריק כדי לא לשנות שיוך" autocomplete="off"></label>
   <div class="grpchips" id="muChips"></div>
+  <div class="b2only"><div class="lbl">מצב הגעה</div><div class="chips" id="muSt"></div>
+  <label>שולחן<select id="muTb"></select></label></div>
   <div class="btns"><button class="pri" id="muGo">שמירה</button><button class="ghost" id="muNo">ביטול</button></div>
+</div></dialog>
+<dialog id="dMine"><div class="dlg">
+  <h2>האזור האישי שלי</h2>
+  <p class="hint">האירועים הפרטיים שלך. ליד כל אירוע רואים מי שותף בו.</p>
+  <div id="mineList"></div>
+  <button type="button" class="pri" id="mineAdd" style="width:100%">הוספת האירוע הפתוח לאזור האישי</button>
+  <div class="btns"><button class="ghost" id="mineNo">סגירה</button></div>
 </div></dialog>
 <dialog id="dBeta"><div class="dlg">
   <h2>מה בסימולציה</h2>
@@ -1120,7 +1136,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.13';
+const KEY='seating.v1',APP_VERSION='9.14';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1348,7 +1364,7 @@ function renderGuests(){
     if(g.group!==cg){cg=g.group;const all=S.guests.filter(x=>x.side===cs&&x.group===cg);
       h+=`<div class="grp"><h4><span>${esc(cg||'ללא שיוך')}</span><span>${sum(all.filter(x=>x.table),x=>+x.count||1)} מתוך ${sum(all,x=>+x.count||1)}</span></h4></div>`}
     const t=g.table&&tById(g.table);
-    h+=`<div class="gr s-${g.side}${g.rsvp?.s==='no'?' st-no':''}${sel===g.id?' on':''}" data-guest="${g.id}"><span class="gn">${esc(g.name)}${pips(g)}</span><span class="gc">${rb(g)}</span>${t?`<span class="tp" title="שולחן ${t.num}"><b>${t.num}${t.res?'R':''}</b><small>שולחן</small></span>`:g.rsvp?.s==='no'?'':'<span class="tp no">בלי שולחן</span>'}<button class="ed" data-edit="${g.id}" aria-label="עריכת ${esc(g.name)}"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M11 2.5l2.5 2.5-7.5 7.5H3.5V10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>`;
+    h+=`<div class="gr s-${g.side}${g.rsvp?.s==='no'?' st-no':''}${sel===g.id?' on':''}${B2()&&!String(g.phone||'').replace(/\D/g,'')?' noph':''}" data-guest="${g.id}"><span class="gn">${esc(g.name)}${pips(g)}</span><span class="gc">${rb(g)}</span>${t?`<span class="tp" title="שולחן ${t.num}"><b>${t.num}${t.res?'R':''}</b><small>שולחן</small></span>`:g.rsvp?.s==='no'?'':'<span class="tp no">בלי שולחן</span>'}<button class="ed" data-edit="${g.id}" aria-label="עריכת ${esc(g.name)}"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M11 2.5l2.5 2.5-7.5 7.5H3.5V10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>`;
   }
   if(declined.length)h+=`</div></section><section class="sd s-decl"><h3>לא מגיעים<small>${declined.length} הזמנות</small></h3><div>`+declined.map(g=>`<div class="gr s-${g.side} st-no${sel===g.id?' on':''}" data-guest="${g.id}"><span class="gn">${esc(g.name)}</span><span class="gc">${rb(g)}</span><span></span><button class="ed" data-edit="${g.id}" aria-label="עריכת ${esc(g.name)}">✎</button></div>`).join('');
   $('#glist').innerHTML=h+'</div></section>';
@@ -1420,8 +1436,10 @@ function betaApply(){const on=B2();document.body.classList.toggle('beta',true);d
   document.title=on?'מסודרים בקליק':'מסודרים בקליק';twMark()}
 function setBeta(on){ls('seating.beta',on?'1':'');betaApply();render();if(document.body.dataset.view==='rsvp')renderRsvp();toast(on?'הסימולציה פעילה. רק אתה רואה את השינויים.':'הסימולציה כבויה');if(on)showBetaList()}
 function showBetaList(){const L=[
-  ['בלשונית מוזמנים: ”בחירה מרובה” — בוחרים כמה מוזמנים ומשנים לכולם שיוך או צד','',''],
-  ['בשיוך מופיעים רק השיוכים של הצד שנבחר','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
+  ['בחירה מרובה: אפשר לשנות גם מצב הגעה ושולחן','',''],
+  ['תפריט מפתח: ”האזור האישי שלי” עם האירועים שלך והשותפים בכל אחד','',''],
+  ['מוזמן בלי מספר טלפון מסומן בצהוב ברשימה','',''],
+  ['כפילויות: רק טלפון זהה לגמרי או שמות דומים (בלי ”טלפון כמעט זהה”)','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
 $('#betaList').addEventListener('click',e=>{const k=e.target.dataset.bgo;if(!k)return;$('#dBeta').close();
   if(k==='login'){const lg=$('#login');lg.querySelector('h1').textContent='מסודרים בקליק';lg.hidden=false;lShow(1);toast('תצוגה בלבד. לחיצה על המסך הכהה תסגור',3500);const cl=()=>{lg.hidden=true;lg.querySelector('h1').textContent='מסודרים בקליק';lg.removeEventListener('click',h)},h=ev=>{if(ev.target===lg)cl()};lg.addEventListener('click',h);return}
   if(k==='time')return twOpen(null,'שעת החופה');if(k==='det')return openDetails();if(k==='rsvp')return setTab('rsvp');if(k==='dev'){setView('dev');return}if(k==='hall')return setTab('hall')});
@@ -2439,7 +2457,7 @@ function simil(a,b){
   if(pa.length>=9&&pa===pb)return 'אותו מספר טלפון';
   const ta=nTokens(a.name),tb=nTokens(b.name),ka=[...ta].sort().join(' '),kb=[...tb].sort().join(' ');
   if(ka&&ka===kb)return 'אותו שם';
-  if(pa.length>=9&&pa.length===pb.length&&[...pa].filter((c,i)=>c!==pb[i]).length===1)return 'טלפון כמעט זהה';
+  if(!B2()&&pa.length>=9&&pa.length===pb.length&&[...pa].filter((c,i)=>c!==pb[i]).length===1)return 'טלפון כמעט זהה';
   if(ka.length>=5&&kb.length>=5&&lev(ka,kb)<=1)return 'שם כמעט זהה';
   const sa=new Set(ta),sb=new Set(tb),sm=sa.size<=sb.size?sa:sb,bg=sm===sa?sb:sa;
   if(sm.size>=2&&[...sm].every(t=>bg.has(t)))return 'שם דומה';
@@ -3136,6 +3154,27 @@ requestAnimationFrame(settle);
 
 
 
+
+/* ---------- סימולציה 9.14 ---------- */
+// בחירה מרובה: גם מצב הגעה ושולחן
+let muSt=null;
+function muStRender(){$('#muSt').innerHTML=[[null,'בלי שינוי'],['yes','מגיע/ה'],['maybe','אולי'],['no','לא מגיע/ה'],['','לא ענה']].map(([k,l])=>`<button type="button" data-must="${k==null?'_':k}" aria-pressed="${muSt===k}">${l}</button>`).join('')}
+function muTbFill(){$('#muTb').innerHTML='<option value="">בלי שינוי</option><option value="-">הוצאה מהשולחן</option>'+[...S.tables].sort((a,b)=>a.num-b.num).map(t=>`<option value="${t.id}">שולחן ${t.num}${t.name?' · '+esc(t.name):''} (${Math.max(0,t.seats-used(t.id))} פנויים)</option>`).join('');muStRender()}
+$('#muSt').addEventListener('click',e=>{const b=e.target.closest('[data-must]');if(!b)return;muSt=b.dataset.must==='_'?null:b.dataset.must;muStRender()});
+// האזור האישי של המפתח
+let MINE=[];
+async function openMine(){try{MINE=(await api('/admin/mine')).ids||[]}catch(e){}try{await refreshEvents()}catch(e){}renderMine();$('#dMine').showModal()}
+function renderMine(){const L=MINE.map(id=>(C.events||[]).find(e=>e.id===id)).filter(Boolean);
+  $('#mineList').innerHTML=L.length?L.map(e=>`<div class="minei"><div><b>${esc(e.name||'ללא שם')}</b><small>${e.people} נפשות · ${e.tables} שולחנות</small><small class="minep">שותפים: ${[e.owner,...(e.members||[])].map(x=>esc(short(x))).join(', ')}</small></div><button type="button" class="pri" data-mopen="${e.id}">פתיחה</button><button type="button" data-mshare="${e.id}">שותפים</button><button type="button" class="ghost" data-mdel="${e.id}" aria-label="הסרה מהאזור האישי">✕</button></div>`).join(''):'<p class="hint">עוד אין כאן אירועים.</p>';
+  $('#mineAdd').disabled=!C.id||MINE.includes(C.id)}
+async function saveMine(){try{MINE=(await api('/admin/mine',{method:'POST',body:{ids:MINE}})).ids}catch(e){toast('השמירה לא הצליחה')}renderMine()}
+$('#bMine').addEventListener('click',()=>{$('#dDevMenu').close();openMine()});
+$('#mineNo').addEventListener('click',()=>$('#dMine').close());
+$('#mineAdd').addEventListener('click',async()=>{if(!C.id)return;MINE.push(C.id);await saveMine();toast('האירוע נוסף לאזור האישי')});
+$('#mineList').addEventListener('click',async e=>{const o=e.target.closest('[data-mopen]'),sh=e.target.closest('[data-mshare]'),dl=e.target.closest('[data-mdel]');
+  if(dl){MINE=MINE.filter(x=>x!==dl.dataset.mdel);return saveMine()}
+  const id=(o||sh)?.dataset.mopen||(o||sh)?.dataset.mshare;if(!id)return;$('#dMine').close();if(id!==C.id)await openEvent(id);if(sh)setTimeout(()=>$('#bShare').click(),300)});
+
 /* ---------- סימולציה 9.2: החלקה למחיקה ברשימת המוזמנים ---------- */
 let SW=null;
 function swGone(r){setTimeout(()=>{if(!r.classList.contains('swo')&&!r.classList.contains('swing'))r.querySelector('.swbg')?.remove()},230)}
@@ -3182,14 +3221,14 @@ function muChips(){const v=$('#muGrp').value.trim(),cnt={};for(const g of S.gues
   let L=Object.keys(cnt).filter(k=>!v||k===v||k.includes(v));if(B()&&!L.length)L=Object.keys(cnt);L.sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'he'));
   $('#muChips').innerHTML=L.map(k=>`<button type="button" data-grp="${esc(k)}" aria-pressed="${k===v}">${esc(k)}</button>`).join('');$('#muChips').hidden=!L.length}
 function muRender(){$('#muSide').innerHTML=[['','בלי שינוי'],...SIDES.map(x=>[x,sideName(x)])].map(([k,l])=>`<button type="button" data-musd="${k}" aria-pressed="${muSd===k}">${esc(l)}</button>`).join('');muChips()}
-$('#mEdit').addEventListener('click',()=>{if(!MS.size)return;muSd='';$('#muGrp').value='';$('#muN').textContent=MS.size;muRender();$('#dMulti').showModal()});
+$('#mEdit').addEventListener('click',()=>{if(!MS.size)return;muSd='';muSt=null;$('#muGrp').value='';muTbFill();$('#muN').textContent=MS.size;muRender();$('#dMulti').showModal()});
 $('#muSide').addEventListener('click',e=>{const b=e.target.closest('[data-musd]');if(!b)return;muSd=b.dataset.musd;muRender()});
 $('#muGrp').addEventListener('input',muChips);
 $('#muChips').addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(!b)return;$('#muGrp').value=b.dataset.grp;muChips()});
 $('#muNo').addEventListener('click',()=>$('#dMulti').close());
-$('#muGo').addEventListener('click',()=>{const grp=$('#muGrp').value.trim(),sd=muSd,ids=new Set(MS);if(!grp&&!sd)return toast('לא נבחר מה לשנות');
-  const what=[sd&&`צד: ${sideName(sd)}`,grp&&`שיוך: ${grp}`].filter(Boolean).join(', ');
-  commit(()=>{for(const g of S.guests)if(ids.has(g.id)){if(sd)g.side=sd;if(grp)g.group=grp}},`שינה/תה ל־${ids.size} מוזמנים (${what})`);
+$('#muGo').addEventListener('click',()=>{const grp=$('#muGrp').value.trim(),sd=muSd,ids=new Set(MS),st=B2()?muSt:null,tb=B2()?$('#muTb').value:'';if(!grp&&!sd&&st==null&&!tb)return toast('לא נבחר מה לשנות');
+  const what=[sd&&`צד: ${sideName(sd)}`,grp&&`שיוך: ${grp}`,st!=null&&`הגעה: ${st?RSL[st]:'לא ענה'}`,tb&&(tb==='-'?'הוצאה משולחן':`שולחן ${tById(tb)?.num}`)].filter(Boolean).join(', ');
+  commit(()=>{for(const g of S.guests)if(ids.has(g.id)){if(sd)g.side=sd;if(grp)g.group=grp;if(st!=null){if(st==='')delete g.rsvp;else g.rsvp={...(g.rsvp||{}),s:st,t:Date.now(),via:'manual',n:st==='no'?0:(g.rsvp?.n||+g.count||1)}}if(tb==='-')delete g.table;else if(tb)g.table=tb}},`שינה/תה ל־${ids.size} מוזמנים (${what})`);
   $('#dMulti').close();toast(`עודכנו ${ids.size} מוזמנים: ${what}`);MS.clear();markMulti()});
 
 /* ---------- סימולציה 8.3 ---------- */
