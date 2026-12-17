@@ -12,7 +12,7 @@
 ההגנה:
 - `scripts/check-protected.mjs` בודק טביעת אצבע (SHA-256) של כל אזור מול `protected/contacts.lock.json`.
 - הבדיקה רצה אוטומטית לפני כל עלייה לאוויר (`build.command` ב־`wrangler.jsonc`). אם משהו השתנה, העלייה נעצרת.
-- עותק מלא של הקוד שעבד שמור בתיקייה `protected/` ובתגית git‏ `contacts-working-9.5`.
+- עותק מלא של הקוד שעבד שמור בתיקייה `protected/` ובענף git‏ `backup-contacts-working-9.5` (הגרסה המדויקת שעבדה).
 - רק אחרי אישור מפורש של דקל: משנים, ואז מעדכנים נעילה עם `node scripts/check-protected.mjs --lock`.
 
 ## כללים כלליים
