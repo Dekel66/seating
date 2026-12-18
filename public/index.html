@@ -286,6 +286,9 @@ body.beta #rvList .rv2.noph{background:light-dark(#FFF4C2,#4A4220)}
 .clev .cle .clea{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px}.clev .cle .clea button{min-width:0;margin:0;min-height:40px;font-size:13.5px;padding:4px 8px}
 .clev .cle .clea .clacc{grid-column:1/-1;min-height:44px;font-size:15px}
 .clev .cle .clea .rsb{grid-column:1/-1}
+
+.sendrow{grid-template-columns:1fr!important}
+#rvPickBar{display:grid!important;grid-template-columns:1fr 1fr}#rvPickBar[hidden]{display:none!important}#rvPickBar span{grid-column:1/-1}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -1290,7 +1293,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.23';
+const KEY='seating.v1',APP_VERSION='9.24';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -2297,8 +2300,8 @@ async function initCloud(){
 function renderShare(){
   shMode();const m=C.meta;if(!m)return;const me=C.email,owner=m.owner;
   const nm=e=>(m.names||{})[e]||(e===owner&&m.ownerName)||'',ph=e=>e.startsWith('ph:')?telFmt(e.slice(3)):/^(dev:|device:)/.test(e)?'':e;
-  const row=(e,role)=>{const n=nm(e),p=ph(e);return `<div class="mem"><span class="av" style="--h:${hue(e)}">${esc((n||short(e))[0]||'?').toUpperCase()}</span><span class="memt"><b>${esc(n||p||short(e))}${e===me&&e!=='dev:owner'?' (את/ה)':''}</b>${n&&p?`<small class="memp" dir="ltr">${esc(p)}</small>`:''}<small>${role}</small></span>${(e!==owner&&(m.role==='owner'||m.role==='dev'||e===me))?`<button data-rm="${esc(e)}">${e===me?'יציאה':'הסרה'}</button>`:''}</div>`};
-  $('#shList').innerHTML=row(owner,'בעלים')+m.members.map(e=>row(e,'מנהל/ת שותף/ה')).join('');
+  const row=(e,role)=>{const n=nm(e),p=ph(e);return `<div class="mem"><span class="av" style="--h:${hue(e)}">${esc((n||short(e))[0]||'?').toUpperCase()}</span><span class="memt"><b>${esc(n||p||short(e))}${e===me&&e!=='dev:owner'?' (את/ה)':''}</b>${n&&p?`<small class="memp" dir="ltr">${esc(p)}</small>`:''}<small>${role}</small></span>${e!==owner?`<button data-rm="${esc(e)}">${e===me?'יציאה':'הסרה'}</button>`:''}</div>`};
+  $('#shList').innerHTML=row(owner,'מנהל/ת האירוע')+m.members.map(e=>row(e,'מנהל/ת האירוע')).join('');
 }
 $('#bShare').addEventListener('click',async()=>{if(!cloudOn())return toast('שיתוף ומנהל אירוע עובדים בכתובת של האפליקציה ב-Cloudflare');
   $('#shMembers').hidden=!!C.device;if(!C.device){try{const j=await api('/events/'+C.id);C.meta=j.meta}catch(e){}renderShare()}
@@ -2368,7 +2371,7 @@ const telFmt=p=>p.length===10?p.slice(0,3)+'-'+p.slice(3):p,waPh=(p,t)=>`https:/
 const minsLeft=t=>{const m=Math.round((t-Date.now())/6e4);return m>=120?`עוד ${Math.round(m/60)} שעות`:`עוד ${Math.max(1,m)} דק׳`};
 async function loadClients(){try{CL=await api('/admin/clients')}catch(e){CL=null}window.__CL=CL}
 const PKN={basic:'בסיסי',combo:'משולב',premium:'פרימיום'};
-function bill(c){const P=CL.pricing||{},pk=c.pkg||'basic',o=typeof P[pk]==='object'?P[pk]:{base:0,per:+P[pk]||0},base=+o.base||0,per=+o.per||0;let tot=0;const rows=c.events.map(e=>{const amt=base+e.phones*per;tot+=amt;return `<div class="bl1"><b>${esc(e.name||'ללא שם')}</b><span>📞 ${e.phones} טלפונים ברשימה</span>${amt?`<span>${base?base.toLocaleString('he-IL')+' + ':''}${per?`${e.phones} × ${per}`:''} = <b>${amt.toLocaleString('he-IL')} ש״ח</b></span>`:'<span class="devnote">אין מחיר לחבילה הזו עדיין</span>'}${e.sched?schList(e.sched,pk,c.extras):''}</div>`}).join('');
+function bill(c){const P=CL.pricing||{},pk=c.pkg||'basic',o=typeof P[pk]==='object'?P[pk]:{base:0,per:+P[pk]||0},base=+o.base||0,per=+o.per||0;let tot=0;const rows=c.events.filter(e=>!e.shared).map(e=>{const amt=base+e.phones*per;tot+=amt;return `<div class="bl1"><b>${esc(e.name||'ללא שם')}</b><span>📞 ${e.phones} טלפונים ברשימה</span>${amt?`<span>${base?base.toLocaleString('he-IL')+' + ':''}${per?`${e.phones} × ${per}`:''} = <b>${amt.toLocaleString('he-IL')} ש״ח</b></span>`:'<span class="devnote">אין מחיר לחבילה הזו עדיין</span>'}${e.sched?schList(e.sched,pk,c.extras):''}</div>`}).join('');
   if(!rows)return '';return `<div class="bill">${rows||'<small class="devnote">אין אירועים</small>'}${tot?`<div class="btot">לתשלום: <b>${tot.toLocaleString('he-IL')} ש״ח</b></div>`:''}</div>`}
 function schList(sc,pkg,ex){const L={inv:'הזמנה',r1:'אישור הגעה',r2:'אישור נוסף',c1:'טלפונים 1',c2:'טלפונים 2'};return '<small class="devnote">'+Object.entries(L).filter(([k])=>sc[k]&&sc[k].at&&(k[0]!=='c'||pkg!=='basic'||(ex&&ex.calls))).map(([k,l])=>`${l}: ${sc[k].at==='now'?'עכשיו':sc[k].at.slice(8,10)+'.'+sc[k].at.slice(5,7)+' '+sc[k].at.slice(11,16)}${sc[k].done?' ✓':''}`).join(' · ')+'</small>'}
 async function renderClients(force){
@@ -3322,6 +3325,9 @@ function gfFRender(){const box=$('#gfF');if(!box)return;const act=(gf.side!=='al
 $('#gfF').addEventListener('click',e=>{const a=e.target.closest('[data-gfs]'),b=e.target.closest('[data-gft]');
   if(a)gf.side=a.dataset.gfs;else if(b)gf.status=b.dataset.gft;else if(e.target.closest('[data-fclr]')){gf.side='all';gf.status='all'}else return;$('#gfStatus').value=gf.status;renderGifts()});
 
+
+// אחרי שינוי לנבחרים מההגעה: יוצאים ממצב הבחירה ומרעננים
+$('#dMulti').addEventListener('close',()=>{if(rv.picking&&document.body.dataset.tab==='rsvp'){rv.picking=false;rv.pick.clear();MS.clear();renderRsvp()}});
 /* ---------- 9.21: הזמנה כללית לקבוצה, וזיהוי אוטומטי של מי שכבר ברשימה ---------- */
 const genUrl=()=>`${location.origin}/r/${S.event.pub}`;
 function genText(){const e=S.event,d=e.date?new Date(e.date+'T12:00'):null;return `שלום לכולם 🎉\nאתם מוזמנים ל${e.name||'אירוע שלנו'}${d?` ב${d.toLocaleDateString('he-IL',{weekday:'long'})} ${d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'numeric'})} (${hebDate(d)})`:''}.\nלאישור הגעה כותבים שם וטלפון ומסמנים כמה מגיעים:\n${genUrl()}`}
@@ -3382,9 +3388,10 @@ const _renderGst2=renderGst;renderGst=function(){if(!B())return _renderGst2();ui
 $('#gSt').addEventListener('click',e=>{if(!B())return;const t=e.target;
   if(t.closest('[data-addside]')){e.stopImmediatePropagation();return addSide()}
   if(t.closest('[data-noph]'))ui.noPh=!ui.noPh;else if(t.closest('[data-flagf]'))ui.flagF=!ui.flagF;else if(t.closest('[data-fclr]')){ui.side='all';ui.gst='all';ui.noTable=ui.noPh=ui.flagF=false}else return;e.stopImmediatePropagation();renderGuests()},true);
-const _renderRvF=renderRvF;renderRvF=function(){if(!B())return _renderRvF();const n=S.guests.filter(g=>(!g.table||!tById(g.table))&&g.rsvp?.s!=='no').length;fKeep($('#rvF'),()=>$('#rvF').innerHTML=fRows(rv,'data-rvs','data-rvt','data-rvn','data-rvph','data-rvfl',n))};
+const _renderRvF=renderRvF;renderRvF=function(){if(!B())return _renderRvF();const n=S.guests.filter(g=>(!g.table||!tById(g.table))&&g.rsvp?.s!=='no').length;fKeep($('#rvF'),()=>$('#rvF').innerHTML=fRows(rv,'data-rvs','data-rvt','data-rvn','data-rvph','data-rvfl',n,`<button type="button" class="multib" data-rvmulti aria-pressed="${!!rv.picking}">☑ בחירה מרובה</button>`))};
 $('#rvF').addEventListener('click',e=>{if(!B())return;const t=e.target;
   if(t.closest('[data-addside]')){e.stopImmediatePropagation();return addSide()}
+  if(t.closest('[data-rvmulti]')){e.stopImmediatePropagation();rv.picking=!rv.picking;rv.pick.clear();return renderRsvp()}
   if(t.closest('[data-rvph]'))rv.noPh=!rv.noPh;else if(t.closest('[data-rvfl]'))rv.flagF=!rv.flagF;else if(t.closest('[data-fclr]')){rv.side='all';rv.st='all';rv.noTable=rv.noPh=rv.flagF=false}else return;e.stopImmediatePropagation();renderRsvp()},true);
 // שורה במוזמנים: תגית של הערה מיוחדת
 const _renderGuests=renderGuests;renderGuests=function(){_renderGuests();if(!B())return;fSum($('#gSt'),$$('#glist .gr[data-guest]').map(r=>r.dataset.guest));$$('#glist .gr[data-guest]').forEach(r=>{const g=gById(r.dataset.guest);if(g&&g.flag){r.classList.add('flg');r.querySelector('.gn')?.insertAdjacentHTML('beforeend',flagPill(g))}})};
@@ -3398,10 +3405,10 @@ function rvPost(){const row=$('#rvNext').parentElement;row.classList.toggle('sen
   {const G=S.guests,np=G.filter(g=>!hasPhone(g)).length,fl=G.filter(g=>hasPhone(g)&&NOMSG.has(g.flag)).length,got=G.filter(g=>hasPhone(g)&&!NOMSG.has(g.flag)&&g[KF[rv.kind]]).length,oth=G.length-nx-np-fl-got;
    const why=[got&&`${got} כבר קיבלו`,np&&`${np} מוזמנים בלי טלפון`,fl&&`${fl} עם הערה מיוחדת (להתקשר)`,oth>0&&`${oth} ${rv.kind==='rem'?'כבר ענו או עוד לא קיבלו הזמנה':rv.kind==='day'?'לא אישרו הגעה':rv.kind==='thx'?'לא הגיעו':'לא רלוונטיים'}`].filter(Boolean);
    if(!$('#rvWhy'))row.insertAdjacentHTML('afterend','<p class="rvwhy" id="rvWhy"></p>');$('#rvWhy').innerHTML=`<b>${nx}</b> מתוך ${G.length-np} טלפונים${why.length?`. לא נכללים: ${why.join(' · ')}`:''}.`}
-  if(!pb){row.insertAdjacentHTML('beforeend','<button type="button" id="rvPick">בחירה למי לשלוח</button>');pb=$('#rvPick')}pb.hidden=false;pb.setAttribute('aria-pressed',rv.picking);
-  if(!$('#rvPickBar'))row.insertAdjacentHTML('afterend','<div class="mbar" id="rvPickBar" hidden><span id="rvPkN"></span><button type="button" id="rvPkAll">בחירת כל הרשימה</button><button type="button" class="pri" id="rvPkGo"></button><button type="button" id="rvPkX">סיום</button></div>');
+  if(pb)pb.remove();
+  if(!$('#rvPickBar'))row.insertAdjacentHTML('afterend','<div class="mbar" id="rvPickBar" hidden><span id="rvPkN"></span><button type="button" id="rvPkAll">בחירת כל הרשימה</button><button type="button" id="rvPkX">סיום</button><button type="button" id="rvPkEd">שינוי לנבחרים</button><button type="button" class="pri" id="rvPkGo"></button></div>');
   const ok=[...rv.pick].filter(id=>{const g=gById(id);return g&&eligible(rv.kind,g)});$('#rvPickBar').hidden=!rv.picking;
-  $('#rvPkN').textContent=`נבחרו ${rv.pick.size}`;$('#rvPkGo').textContent=`שליחת ${kl} ל־${ok.length}`;$('#rvPkGo').disabled=!ok.length;
+  $('#rvPkN').textContent=rv.pick.size?`נבחרו ${rv.pick.size}`:'בוחרים מוזמנים בלחיצה';$('#rvPkEd').disabled=!rv.pick.size;{const ids=$$('#rvList .rvn[data-gid]').map(x=>x.dataset.gid);$('#rvPkAll').textContent=ids.length&&ids.every(i=>rv.pick.has(i))?'ביטול הבחירה':'בחירת כל הרשימה'}$('#rvPkGo').textContent=`שליחת ${kl} ל־${ok.length}`;$('#rvPkGo').disabled=!ok.length;
   $$('#rvList .rv2').forEach(r=>{const n=r.querySelector('.rvn[data-gid]'),g=n&&gById(n.dataset.gid);if(!g)return;r.classList.toggle('noph',!hasPhone(g));
     if(g.flag){n.insertAdjacentHTML('beforeend',flagPill(g));if(NOMSG.has(g.flag)&&hasPhone(g))r.querySelector('.rva').innerHTML=`<a class="callb" href="tel:${esc(normPhone(g.phone))}">📞 להתקשר</a>`}
     if(rv.picking){r.classList.add('pk');r.classList.toggle('pkon',rv.pick.has(g.id));r.insertAdjacentHTML('afterbegin',`<button type="button" class="rvck" data-pk="${g.id}" aria-pressed="${rv.pick.has(g.id)}" aria-label="בחירת ${esc(g.name)}"></button>`)}})}
@@ -3410,7 +3417,8 @@ $('#rvList').closest('.rcol').addEventListener('click',e=>{const t=e.target;if(!
   if(t.closest('#rvPkX')){rv.picking=false;rv.pick.clear();return renderRsvp()}
   if(t.closest('#rvPkAll')){const ids=$$('#rvList .rvn[data-gid]').map(x=>x.dataset.gid),all=ids.every(i=>rv.pick.has(i));ids.forEach(i=>all?rv.pick.delete(i):rv.pick.add(i));return renderRsvp()}
   if(t.closest('#rvPkGo'))return sendPicked();
-  const ck=rv.picking&&t.closest('#rvList .rv2.pk')&&!t.closest('.rcs,.rva a,.rva button:not(.rvck)');if(ck){e.stopImmediatePropagation();const id=ck.querySelector('.rvn[data-gid]').dataset.gid;rv.pick.has(id)?rv.pick.delete(id):rv.pick.add(id);renderRsvp()}},true);
+  if(t.closest('#rvPkEd')){if(!rv.pick.size)return;MS.clear();rv.pick.forEach(i=>MS.add(i));$('#mEdit').disabled=false;return $('#mEdit').click()}
+  const ck=rv.picking&&!t.closest('.rcs,.rva a,.rva button:not(.rvck)')?t.closest('#rvList .rv2.pk'):null;if(ck){e.stopImmediatePropagation();const id=ck.querySelector('.rvn[data-gid]').dataset.gid;rv.pick.has(id)?rv.pick.delete(id):rv.pick.add(id);renderRsvp()}},true);
 async function sendPicked(){const kl=KINDS.find(x=>x[0]===rv.kind)[1],q=sorted(S.guests.filter(g=>rv.pick.has(g.id)&&eligible(rv.kind,g))).map(g=>g.id);if(!q.length)return toast(`אין למי לשלוח ${kl} מתוך מי שנבחר`);
   if(!await confirmSend(rv.kind,q.length))return;rv.picking=false;rv.pick.clear();
   bk={kind:rv.kind,q,i:0,sent:0,skip:0};$('#bkT').textContent=`שליחת ${kl} למי שנבחר (${q.length})`;
