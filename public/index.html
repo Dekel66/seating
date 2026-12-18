@@ -278,6 +278,14 @@ body.beta :is(#gSt,#rvF) .fsc>.fadd{border-style:dashed;color:var(--wine)}
 #fBulk fieldset.gencard{border:1.5px solid var(--wine);background:var(--card);padding:12px 14px 14px}#fBulk .gencard legend{font-weight:700;color:var(--wine)}
 #fBulk .gencard p{margin:0}#fBulk .gencard .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fBulk fieldset[hidden]{display:none}
 #fBulk .btns{position:sticky;bottom:-1px;background:var(--card);padding-top:10px;margin:0}
+
+/* 9.23 */
+body.beta #rvList .rv2.noph{background:light-dark(#FFF4C2,#4A4220)}
+.fsnp{color:light-dark(#7A5D00,#FFD27A);font-weight:600}
+#devPill{gap:8px}
+.clev .cle .clea{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px}.clev .cle .clea button{min-width:0;margin:0;min-height:40px;font-size:13.5px;padding:4px 8px}
+.clev .cle .clea .clacc{grid-column:1/-1;min-height:44px;font-size:15px}
+.clev .cle .clea .rsb{grid-column:1/-1}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -341,7 +349,7 @@ header.band{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;padding
 </style>
 <div class="app">
 <div id="betaBar" hidden><b>מסודרים בקליק</b><span>מצב סימולציה: השינויים החדשים מוצגים רק אצלך</span><button type="button" id="bbList">מה חדש</button><button type="button" id="bbOff">כיבוי</button></div>
-<div class="dvbar" id="dvbar" hidden><button type="button" class="dvsel" id="devPill" aria-label="תפריט מפתח"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="dvLabel">תצוגת מפתח</span> ▾</button></div>
+<div class="dvbar" id="dvbar" hidden><button type="button" class="dvsel" id="devPill" aria-label="תפריט מפתח"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="dvLabel">אזור המפתח</span></button></div>
 <header class="band">
   <div class="brand">
     <img class="logo" src="icon.svg?v=6" alt="" width="48" height="48">
@@ -1282,7 +1290,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.22';
+const KEY='seating.v1',APP_VERSION='9.23';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1481,7 +1489,7 @@ function renderTop(){
   const cloud=C.mode==='cloud';
   $('#bShare').hidden=$('#bLog').hidden=$('#bEvents').hidden=!cloud;
   $('#who').innerHTML=C.client?`מחובר/ת${C.client.name?' כ־'+esc(C.client.name):''} <button class="lnk" id="bLogout">התנתקות</button>`:C.email==='dev:owner'?(C.as==='client'?'נשמר בענן':'מחובר כמפתח'):cloud&&C.device?`נשמר בענן מהמכשיר הזה${C.login==='code'?' <button class="lnk" id="bLinkMail">חיבור מייל</button>':''}`:cloud?`מחובר/ת כ־${esc(C.email)} ${C.login==='access'?'<a href="/cdn-cgi/access/logout">התנתקות</a>':'<button class="lnk" id="bLogout">התנתקות</button>'}`:'נשמר במכשיר הזה בלבד';
-  $('#tabDev').hidden=!devUI();$('#dvbar').hidden=!C.dev;$('#dvLabel').textContent=C.as==='client'?'תצוגת לקוח':document.body.dataset.view==='dev'?'לוח מערכת':S.event.sample?'דוגמה':'תצוגת מפתח';
+  $('#tabDev').hidden=!devUI();$('#dvbar').hidden=!C.dev;$('#dvLabel').textContent='אזור המפתח';
   $$('#dDevMenu [data-as]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vpkg?C.as==='client'&&b.dataset.vpkg===C.viewPkg:b.dataset.as===C.as));
   $('#bDevPanel').setAttribute('aria-pressed',document.body.dataset.view==='dev');$('#bDevPanel b').textContent=document.body.dataset.view==='dev'?'חזרה לאירוע':'לוח מערכת';
   $('#dvHint').textContent=C.as==='client'?'כך הלקוח רואה את האפליקציה':`${typeName()}${C.mode==='cloud'?'':' (שמירה מקומית)'}`;
@@ -2377,7 +2385,7 @@ async function renderClients(force){
       <div class="clm">${st}${c.allowNew?'<span class="clc">כמה אירועים</span>':''}${c.otpVia==='sms'?'<span class="clc ok">קוד נשלח ב-SMS</span>':''}${c.otpErr?`<span class="clc no" title="${esc(c.otpErr)}">ה-SMS נכשל</span>`:''}</div>
       ${B()?pkgCtl(c):''}${c.note?`<p class="devnote">${esc(c.note)}</p>`:''}${B()?bill(c):''}
       ${o?`<div class="otpbox"><small>${o.kind==='req'?`ביקש/ה קוד ${esc(ago(o.req))}`:'סיסמה חד-פעמית'} · ${minsLeft(o.exp)}</small><div class="clcode">${o.code}</div><div class="clr"><a class="wbtn" target="_blank" rel="noopener" href="${waPh(c.phone,msg)}">וואטסאפ</a><a class="filebtn" href="sms:${c.phone}?body=${encodeURIComponent(msg)}">SMS</a><button type="button" data-clcopy="${o.code}">העתקה</button></div></div>`:''}
-      <div class="clev">${c.events.length?c.events.map(e=>`<div class="cle"><b>${esc(e.name||'ללא שם')}</b><small>${e.people} נפשות · ${esc(ago(e.updated))}</small><span class="clea"><button type="button" data-clopen="${e.id}">פתיחה</button><button type="button" data-clinv="${e.id}">עריכת ההזמנה</button><button type="button" class="danger" data-cldelev="${e.id}">מחיקה</button></span>${B()?rsBlock(e):`<select data-clreset="${e.id}" aria-label="איפוס סימוני שליחה">${KO}</select>`}</div>`).join(''):'<small class="devnote">עוד אין אירוע</small>'}</div>
+      <div class="clev">${c.events.length?c.events.map(e=>`<div class="cle"><b>${esc(e.name||'ללא שם')}</b><small>${e.people} נפשות · ${esc(ago(e.updated))}</small><span class="clea"><button type="button" class="pri clacc" data-clopen="${e.id}">כניסה לחשבון הלקוח</button><button type="button" data-hsend="${e.id}">הזמנת דיילת (קישור)</button><button type="button" data-hopen="${e.id}">כניסה לדף הדיילת</button><button type="button" data-clinv="${e.id}">עריכת ההזמנה</button><button type="button" class="danger" data-cldelev="${e.id}">מחיקת האירוע</button></span>${B()?rsBlock(e):`<select data-clreset="${e.id}" aria-label="איפוס סימוני שליחה">${KO}</select>`}</div>`).join(''):'<small class="devnote">עוד אין אירוע</small>'}</div>
       <div class="cla"><button type="button" data-clotp>סיסמה חד-פעמית</button><button type="button" data-cledit>עריכה</button><button type="button" class="danger" data-cldel>הסרה</button></div>
     </div>`}).join('')||`<p class="devnote">${q?'לא נמצא לקוח כזה.':'עוד אין לקוחות. מוסיפים מספר טלפון למעלה.'}</p>`;
   const opts=CL.clients.map(c=>`<option value="${c.phone}">${esc(c.name||c.phone)} · ${telFmt(c.phone)}</option>`).join('');
@@ -2394,7 +2402,7 @@ $('#clList').addEventListener('click',async e=>{const card=e.target.closest('.cl
   if(e.target.dataset.clinv){await openEvent(e.target.dataset.clinv);openInvEdit();toast(`עריכת ההזמנה של ${c?.name||ph}`,3000);return}
   if(e.target.dataset.cldelev){const b=e.target,id=b.dataset.cldelev;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='ללחוץ שוב למחיקה';setTimeout(()=>{if(b.isConnected){b.dataset.armed='';b.textContent='מחיקה'}},4000);return}
     try{await api('/events/'+id,{method:'DELETE'});toast('האירוע נמחק');if(id===C.id){await refreshEvents();if(C.events[0])await openEvent(C.events[0].id)}renderClients(true)}catch(x){toast('המחיקה לא הצליחה')}return}
-  if(e.target.dataset.clopen){await openEvent(e.target.dataset.clopen);setTab(matchMedia('(max-width:900px)').matches?'guests':'hall');toast(`נפתח האירוע של ${c?.name||ph}. כל שינוי נשמר אצל הלקוח.`,4500);return}
+  if(e.target.dataset.clopen){closeHub();await openEvent(e.target.dataset.clopen);setTab('home');toast(`נכנסת לחשבון של ${c?.name||ph}. כל שינוי נשמר אצל הלקוח. חזרה: כפתור ”אזור המפתח”.`,5000);return}
   if(!c)return;
   if(e.target.hasAttribute('data-clotp')){try{const j=await api('/admin/otp',{method:'POST',body:{phone:ph,hours:24}});toast('נוצרה סיסמה חד-פעמית ל-24 שעות');await renderClients(true)}catch(x){toast('לא הצליח')}return}
   if(e.target.hasAttribute('data-cledit')){clEdit=c;$('#ceTel').textContent=telFmt(c.phone);$('#ceName').value=c.name;$('#ceNote').value=c.note;$('#ceNew').checked=c.allowNew;$('#ceOff').checked=c.disabled;$('#dClEdit').showModal();return}
@@ -2656,7 +2664,7 @@ function renderGifts(){renderAtt();
   const q=gf.q.trim(),qd=q.replace(/\D/g,'');
   const list=all.filter(r=>(gf.side==='all'||r.side===gf.side)&&(!gf.group||r.group===gf.group)&&(gf.status==='all'||(gf.status==='paid'?r.amount>0:!r.amount))&&(!q||r.name.includes(q)||(r.group||'').includes(q)||(qd.length>=3&&normPhone(r.phone).includes(qd))))
     .sort((a,b)=>SO[a.side]-SO[b.side]||(a.group||'').localeCompare(b.group||'','he')||a.name.localeCompare(b.name,'he'));
-  $('#gfFiltered').innerHTML=`מוצגים <b>${list.length}</b> הזמנות · <b>${sum(list,r=>r.count)}</b> נפשות · סה״כ בתצוגה: <b>${nis(sum(list,r=>r.amount))}</b>`;gfFRender();
+  {const t=list.filter(r=>normPhone(r.phone).length>=9).length;$('#gfFiltered').innerHTML=`מוצגים <b>${t}</b> טלפונים · <b>${sum(list,r=>r.count)}</b> נפשות${list.length>t?` · <span class="fsnp">${list.length-t} בלי טלפון</span>`:''} · סה״כ: <b>${nis(sum(list,r=>r.amount))}</b>`}gfFRender();
   $('#gfList').innerHTML=list.map((r,i)=>`<div class="gfr s-${r.side}${r.amount?' paid':''}"><div class="gfn"><b>${esc(r.name)}${r.count>1?` <small>(${r.count})</small>`:''}</b><small>${esc([r.group,r.phone].filter(Boolean).join(' | '))}</small></div><input class="amt" inputmode="numeric" enterkeyhint="next" data-k="${r.k}" data-id="${r.id}" data-i="${i}" value="${r.amount||''}" placeholder="ש״ח" aria-label="סכום מ${esc(r.name)}"><select class="mth" data-k="${r.k}" data-id="${r.id}" aria-label="אמצעי תשלום">${opt('','אמצעי')}${METHODS.map(m=>opt(m,m,m===r.method)).join('')}</select>${r.k==='x'?`<button class="ed" data-delx="${r.id}" aria-label="מחיקה">${XSVG}</button>`:'<span></span>'}</div>`).join('')||'<div class="empty">אין תוצאות לסינון הזה.</div>';
 }
 function setGift(k,id,o){
@@ -3361,7 +3369,8 @@ function fRows(o,kSide,kSt,kNt,kPh,kFl,n,extra){const F=[['all','הכל'],['none
   <div class="facts"><span class="fsum"></span>${extra||''}</div>`}
 // כמה מוצגים: הזמנות (שורות) ונפשות, כדי שהמספרים יהיו ברורים
 function fSum(box,ids){const el=box&&box.querySelector('.fsum');if(!el)return;const G=ids.map(gById).filter(Boolean),p=sum(G,g=>+g.count||1);
-  el.innerHTML=`מוצגים <b>${G.length}</b> הזמנות · <b>${p}</b> נפשות${G.length<S.guests.length?` <small>(מתוך ${S.guests.length})</small>`:''}`}
+  const t=G.filter(hasPhone).length,np=G.length-t,T=S.guests.filter(hasPhone).length;
+  el.innerHTML=`מוצגים <b>${t}</b> טלפונים${t<T?` <small>(מתוך ${T})</small>`:''} · <b>${p}</b> נפשות${np?` · <span class="fsnp">${np} בלי טלפון</span>`:''}`}
 // סימן גלילה: חץ קטן כשיש עוד אפשרויות משמאל, ותזוזה קטנה בפעם הראשונה
 function fHints(box){if(!box)return;box.querySelectorAll('.fwrap').forEach(w=>{const sc=w.querySelector('.fsc'),up=()=>{const ov=sc.scrollWidth>sc.clientWidth+2,end=Math.abs(sc.scrollLeft)+sc.clientWidth>=sc.scrollWidth-2;w.classList.toggle('more',ov&&!end)};
   sc.addEventListener('scroll',up,{passive:true});w.querySelector('.fmore').onclick=()=>sc.scrollBy({left:-170,behavior:'smooth'});up()});
@@ -3387,13 +3396,13 @@ function rvPost(){const row=$('#rvNext').parentElement;row.classList.toggle('sen
   const kl=KINDS.find(x=>x[0]===rv.kind)[1],nx=S.guests.filter(g=>eligible(rv.kind,g)).length;
   $('#rvNext').textContent=`למוזמן הבא ברשימה (${nx})`;$('#rvAll').textContent=`שליחת ${kl} לכל מי שעוד לא קיבל (${nx})`;
   {const G=S.guests,np=G.filter(g=>!hasPhone(g)).length,fl=G.filter(g=>hasPhone(g)&&NOMSG.has(g.flag)).length,got=G.filter(g=>hasPhone(g)&&!NOMSG.has(g.flag)&&g[KF[rv.kind]]).length,oth=G.length-nx-np-fl-got;
-   const why=[got&&`${got} כבר קיבלו`,np&&`${np} בלי טלפון`,fl&&`${fl} עם הערה מיוחדת (להתקשר)`,oth>0&&`${oth} ${rv.kind==='rem'?'כבר ענו או עוד לא קיבלו הזמנה':rv.kind==='day'?'לא אישרו הגעה':rv.kind==='thx'?'לא הגיעו':'לא רלוונטיים'}`].filter(Boolean);
-   if(!$('#rvWhy'))row.insertAdjacentHTML('afterend','<p class="rvwhy" id="rvWhy"></p>');$('#rvWhy').innerHTML=`<b>${nx}</b> מתוך ${G.length} הזמנות${why.length?`. לא נכללים: ${why.join(' · ')}`:''}.`}
+   const why=[got&&`${got} כבר קיבלו`,np&&`${np} מוזמנים בלי טלפון`,fl&&`${fl} עם הערה מיוחדת (להתקשר)`,oth>0&&`${oth} ${rv.kind==='rem'?'כבר ענו או עוד לא קיבלו הזמנה':rv.kind==='day'?'לא אישרו הגעה':rv.kind==='thx'?'לא הגיעו':'לא רלוונטיים'}`].filter(Boolean);
+   if(!$('#rvWhy'))row.insertAdjacentHTML('afterend','<p class="rvwhy" id="rvWhy"></p>');$('#rvWhy').innerHTML=`<b>${nx}</b> מתוך ${G.length-np} טלפונים${why.length?`. לא נכללים: ${why.join(' · ')}`:''}.`}
   if(!pb){row.insertAdjacentHTML('beforeend','<button type="button" id="rvPick">בחירה למי לשלוח</button>');pb=$('#rvPick')}pb.hidden=false;pb.setAttribute('aria-pressed',rv.picking);
   if(!$('#rvPickBar'))row.insertAdjacentHTML('afterend','<div class="mbar" id="rvPickBar" hidden><span id="rvPkN"></span><button type="button" id="rvPkAll">בחירת כל הרשימה</button><button type="button" class="pri" id="rvPkGo"></button><button type="button" id="rvPkX">סיום</button></div>');
   const ok=[...rv.pick].filter(id=>{const g=gById(id);return g&&eligible(rv.kind,g)});$('#rvPickBar').hidden=!rv.picking;
   $('#rvPkN').textContent=`נבחרו ${rv.pick.size}`;$('#rvPkGo').textContent=`שליחת ${kl} ל־${ok.length}`;$('#rvPkGo').disabled=!ok.length;
-  $$('#rvList .rv2').forEach(r=>{const n=r.querySelector('.rvn[data-gid]'),g=n&&gById(n.dataset.gid);if(!g)return;
+  $$('#rvList .rv2').forEach(r=>{const n=r.querySelector('.rvn[data-gid]'),g=n&&gById(n.dataset.gid);if(!g)return;r.classList.toggle('noph',!hasPhone(g));
     if(g.flag){n.insertAdjacentHTML('beforeend',flagPill(g));if(NOMSG.has(g.flag)&&hasPhone(g))r.querySelector('.rva').innerHTML=`<a class="callb" href="tel:${esc(normPhone(g.phone))}">📞 להתקשר</a>`}
     if(rv.picking){r.classList.add('pk');r.classList.toggle('pkon',rv.pick.has(g.id));r.insertAdjacentHTML('afterbegin',`<button type="button" class="rvck" data-pk="${g.id}" aria-pressed="${rv.pick.has(g.id)}" aria-label="בחירת ${esc(g.name)}"></button>`)}})}
 $('#rvList').closest('.rcol').addEventListener('click',e=>{const t=e.target;if(!B())return;
@@ -3702,7 +3711,7 @@ $('#upList').addEventListener('click',async e=>{const b=e.target.closest('[data-
 // לוח המפתח: חבילה ותוספות לכל לקוח, ואישור בקשות שדרוג
 function pkgCtl(c){const ex=c.extras||{},rq=c.upreq,pk=c.pkg||'basic';
   return `<div class="pkctl" data-ph="${c.phone}"><div class="seg sm" role="group" aria-label="חבילה">${PKO.map(k=>`<button type="button" class="pk-${k}" data-cpk="${k}" aria-pressed="${pk===k}">${PKD[k][0]}</button>`).join('')}</div>
-  <div class="pkex"><span>תוספות:</span><label class="chk"><input type="checkbox" data-cex="calls"${ex.calls||(B()&&pk!=='basic')?' checked':''}${pk!=='basic'?' disabled':''}> סבבי טלפונים${B()&&pk!=='basic'?' (בחבילה)':''}</label><label class="chk"><input type="checkbox" data-cex="manager"${ex.manager||(B()&&pk==='premium')?' checked':''}${pk==='premium'?' disabled':''}> דיילת${B()&&pk==='premium'?' (בחבילה)':''}</label></div>${B()&&(pk==='premium'||ex.manager)?hostBlock(c):''}
+  <div class="pkex"><span>תוספות:</span><label class="chk"><input type="checkbox" data-cex="calls"${ex.calls||(B()&&pk!=='basic')?' checked':''}${pk!=='basic'?' disabled':''}> סבבי טלפונים${B()&&pk!=='basic'?' (בחבילה)':''}</label><label class="chk"><input type="checkbox" data-cex="manager"${ex.manager||(B()&&pk==='premium')?' checked':''}${pk==='premium'?' disabled':''}> דיילת${B()&&pk==='premium'?' (בחבילה)':''}</label></div>
   ${rq?`<div class="upreq"><span><b>ביקש/ה לשדרג לחבילת ${esc(PKD[rq.pkg]?.[0]||rq.pkg)}</b><small>${esc(ago(rq.t))}</small></span><button type="button" class="pri" data-cupok="${rq.pkg}">אישור השדרוג</button><button type="button" data-cupno>דחייה</button></div>`:''}</div>`}
 $('#clList').addEventListener('click',async e=>{const b=e.target.closest('[data-cpk],[data-cupok],[data-cupno]');if(!b)return;const ph=b.closest('[data-ph]').dataset.ph,body={phone:ph};
   if(b.dataset.cpk)body.pkg=b.dataset.cpk;else if(b.dataset.cupok)body.pkg=b.dataset.cupok;else body.dismiss=1;

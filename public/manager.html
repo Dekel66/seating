@@ -115,6 +115,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const parts=location.pathname.split('/').filter(Boolean);
+// דף הדיילת נעול: כפתור ”חזרה” לא יוצא לאפליקציה של הלקוח או של המפתח
+if(!location.pathname.startsWith('/m/dev/')){try{history.replaceState({mlock:1},'',location.href);history.pushState({mlock:2},'',location.href);addEventListener('popstate',()=>{history.pushState({mlock:2},'',location.href)})}catch(e){}}
 const TOK=parts[1]==='dev'&&parts[2]?'dev~'+parts[2]:(parts[1]||'');
 const auth=()=>{try{const t=localStorage.getItem('seating.token')||sessionStorage.getItem('seating.token');return t&&TOK.startsWith('dev~')?{authorization:'Bearer '+t}:{}}catch(e){return {}}};
 let D=null,ui={tab:'list',q:'',sort:'abc',f:'all',zoom:1,move:false},sheet=null,focusId=null,busy=0;
