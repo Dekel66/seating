@@ -186,9 +186,9 @@ body.dhon{overflow:hidden}#dhView .vopt{display:flex!important}
 #dhView .vgrid,#dhView{display:grid;gap:8px}
 
 /* 9.19 סימולציה */
-body.b2 #clList .cli{margin-bottom:22px;padding:16px;border:1.5px solid var(--line);border-radius:20px;box-shadow:0 8px 22px -16px #14283A}
-body.b2 #clList .cli>*+*{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
-body.b2 #clList .cli .clev .cle{padding:10px 0;border-bottom:1px solid var(--line)}body.b2 #clList .cli .clev .cle:last-child{border-bottom:0}
+body.beta #clList .cli{margin-bottom:22px;padding:16px;border:1.5px solid var(--line);border-radius:20px;box-shadow:0 8px 22px -16px #14283A}
+body.beta #clList .cli>*+*{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+body.beta #clList .cli .clev .cle{padding:10px 0;border-bottom:1px solid var(--line)}body.beta #clList .cli .clev .cle:last-child{border-bottom:0}
 .hostb{display:grid;gap:8px}.hostr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hostr span{flex:1 1 120px;font-weight:500}.hostr button{min-height:38px;font-size:13.5px}
 .rsb{display:grid;gap:6px;margin-top:8px;flex-basis:100%}.rsb small{color:var(--mute)}.rsbtn{display:flex;flex-wrap:wrap;gap:6px}
 .rsg{min-height:34px;padding:2px 12px;font-size:13px;border-radius:99px;background:#1FA75B;color:#fff;border-color:#1FA75B}.rsg[data-armed="1"]{background:#0F7A3E}
@@ -199,7 +199,8 @@ body.b2 #clList .cli .clev .cle{padding:10px 0;border-bottom:1px solid var(--lin
 #calBox a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:inherit;flex:1}#calBox a.btn.pri{background:var(--wine);color:#fff;border-color:var(--wine)}
 
 /* 9.20 פעיל */
-#bsd{display:none}body.beta #bsd{display:block;position:fixed;top:calc(env(safe-area-inset-top) + 4px);left:8px;z-index:9999;padding:1px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);font:600 12px var(--b);color:var(--ink);pointer-events:none}
+#bsd{display:none}body.beta #bsd{display:block;position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:14px;z-index:50;font:600 13px var(--b);color:var(--ink);pointer-events:none}
+body.beta:has(#betaBar:not([hidden])) #bsd{top:calc(env(safe-area-inset-top) + 52px)}
 body.beta .hicons{justify-content:center}
 body.beta .pkex{display:grid;grid-template-columns:1fr 1fr;gap:8px}body.beta .pkex>span{grid-column:1/-1}
 body.beta .pkex .chk{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
@@ -236,6 +237,47 @@ body.beta .gfoot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}body.b
 #fGuest.gnew .btns{position:sticky;bottom:-1px;background:var(--card);padding-top:10px;margin:0}
 
 .gencard{display:grid;gap:8px;margin:0 0 12px;padding:14px;border-radius:16px;border:1.5px solid var(--wine);background:var(--card)}.gencard h3{margin:0;font-size:16px}.gencard p{margin:0;font-size:13.5px;color:var(--mute)}.gencard .genok{color:light-dark(#0F7A3E,#7FE0A6);font-weight:500}.gencard .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.gencard[hidden]{display:none}
+
+#fShare{display:grid!important;grid-template-columns:1fr auto;gap:8px}#fShare #shName{grid-column:1/-1}#fShare #shName[hidden]{display:none}
+.mem .memt{display:grid;gap:1px;flex:1;min-width:0}.mem .memt b{font-weight:600}.mem .memp{font-size:12.5px;color:var(--mute);justify-self:start}
+
+/* 9.22 סינון אחיד */
+#gfStatus{display:none}
+:is(#gSt,#rvF,#gfF){display:grid;gap:10px;margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+:is(#gSt,#rvF,#gfF) .fhead{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px}
+:is(#gSt,#rvF,#gfF) .fhead .ft{font:600 14.5px var(--b);color:var(--ink)}:is(#gSt,#rvF,#gfF) .fhead .ft b{margin-inline-start:6px;padding:1px 8px;border-radius:99px;background:var(--wine);color:#fff;font-size:12px}
+:is(#gSt,#rvF,#gfF) .fhead .fclr{flex:0 0 auto;min-height:32px;padding:0 14px;border-radius:99px;border:1px solid var(--wine);background:var(--card);color:var(--wine);font:600 13px var(--b)}
+:is(#gSt,#rvF,#gfF) .fhead .fclr:disabled{border-color:var(--line);color:var(--mute);opacity:.6}
+:is(#gSt,#rvF,#gfF) .frows{display:grid;gap:8px}
+:is(#gSt,#rvF,#gfF) .fr{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:6px}
+:is(#gSt,#rvF,#gfF) .fl{font:600 13px var(--b);color:var(--mute)}
+.fwrap{position:relative;min-width:0}
+:is(#gSt,#rvF,#gfF) .fsc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 1px;-webkit-mask-image:none;mask-image:none}
+:is(#gSt,#rvF,#gfF) .fmore{position:absolute;left:-2px;top:0;bottom:0;width:52px;min-height:0;display:none;align-items:center;justify-content:flex-start;padding:0 0 0 2px;margin:0;border:0;border-radius:0;background:linear-gradient(to right,var(--card) 55%,transparent);box-shadow:none}
+:is(#gSt,#rvF,#gfF) .fmore i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--wine);color:#fff;box-shadow:0 2px 8px -2px #14283A66}
+.fwrap.more .fmore{display:flex!important}
+body.beta :is(#gSt,#rvF,#gfF) .fsc>button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:0;padding:2px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 13.5px var(--b);white-space:nowrap;justify-self:auto;box-shadow:none}
+body.beta :is(#gSt,#rvF,#gfF) .fsc>button>b{min-width:22px;padding:0 7px;border-radius:99px;font-size:12px;font-weight:700;background:light-dark(#E7EEF4,#2A3A4C);color:inherit}
+body.beta :is(#gSt,#rvF,#gfF) .fsc>button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:light-dark(#fff,#111);font-weight:600}
+body.beta :is(#gSt,#rvF,#gfF) .fsc>button[aria-pressed=true]::before{content:'✓';font-weight:700}
+body.beta :is(#gSt,#rvF,#gfF) .fsc>button[aria-pressed=true]>b{background:rgba(255,255,255,.25)}
+body.beta :is(#gSt,#rvF) .fsc>.nofree{border-color:#D93A2B;color:#D93A2B}body.beta :is(#gSt,#rvF) .fsc>.nofree>b{background:#D93A2B;color:#fff}
+body.beta :is(#gSt,#rvF) .fsc>.nofree[aria-pressed=true]{background:#D93A2B;border-color:#D93A2B;color:#fff}
+body.beta :is(#gSt,#rvF) .fsc>.fnoph{border-color:#E0B000;background:light-dark(#FFF7D6,#3A3418)}body.beta :is(#gSt,#rvF) .fsc>.fnoph>b{background:#E0B000;color:#3A2E00}
+body.beta :is(#gSt,#rvF) .fsc>.fnoph[aria-pressed=true]{background:#E0B000;border-color:#E0B000;color:#2B2200}
+body.beta :is(#gSt,#rvF) .fsc>.fflag{border:1.5px dashed #C98A00;color:light-dark(#7A5500,#FFD27A)}body.beta :is(#gSt,#rvF) .fsc>.fflag>b{background:#C98A00;color:#fff}
+body.beta :is(#gSt,#rvF) .fsc>.fflag[aria-pressed=true]{background:#C98A00;border-style:solid;color:#fff}
+body.beta :is(#gSt,#rvF) .fsc>.fadd{border-style:dashed;color:var(--wine)}
+:is(#gSt,#rvF,#gfF) .facts{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding-top:8px;border-top:1px solid var(--line)}
+:is(#gSt,#rvF,#gfF) .fsum{font-size:13.5px;color:var(--mute)}:is(#gSt,#rvF,#gfF) .fsum b{color:var(--ink)}
+:is(#gSt,#rvF) .facts .multib{flex:0 0 auto;min-height:36px;padding:0 14px;border-radius:99px;font-size:13.5px}
+#gfFiltered{display:none}
+.rvwhy{margin:-2px 2px 12px;font-size:13px;color:var(--mute);line-height:1.5}.rvwhy b{color:var(--ink)}
+
+#dBulk h2{margin-bottom:4px}#fBulk{display:grid;gap:12px}#fBulk fieldset{margin:0;display:grid;gap:8px}#fBulk fieldset .hint{margin:0}
+#fBulk fieldset.gencard{border:1.5px solid var(--wine);background:var(--card);padding:12px 14px 14px}#fBulk .gencard legend{font-weight:700;color:var(--wine)}
+#fBulk .gencard p{margin:0}#fBulk .gencard .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fBulk fieldset[hidden]{display:none}
+#fBulk .btns{position:sticky;bottom:-1px;background:var(--card);padding-top:10px;margin:0}
 </style>
 </head>
 <body data-tab="hall" data-view="plan">
@@ -696,7 +738,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
   <div class="row" style="margin:10px 0"><button class="pri" id="bXlGifts">ייצוא המתנות והכסף לאקסל</button></div>
   <div class="row b2only" style="margin:0 0 10px"><button type="button" class="giftreset" id="bGiftReset">איפוס מתנות</button></div>
   <div class="gfbar"><input id="gfQ" type="search" placeholder="חיפוש לפי שם, טלפון או שיוך"><select id="gfStatus"><option value="all">כולם</option><option value="paid">רק מי שנתן</option><option value="none">רק מי שעוד לא נרשם</option></select><select id="gfGroup"></select><button class="pri" id="gfAdd">מתנה ממי שלא ברשימה</button></div>
-  <div class="chips" id="gfSide"></div>
+  <div class="chips" id="gfSide" hidden></div><div class="gst" id="gfF"></div>
   <p class="gfsum" id="gfFiltered"></p>
   <div id="gfList"></div>
 </section>
@@ -755,10 +797,9 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
   </details>
     <div class="rcol">
       <div class="row" style="margin:0 0 10px"><button id="bXlRsvp">ייצוא אישורי הגעה לאקסל</button></div>
-      <div class="gencard" id="genCard" hidden><h3>הזמנה כללית לקבוצה</h3><p>זו לא הזמנה אישית: אין בה ”שלום + שם”. שולחים קישור אחד לקבוצת וואטסאפ, וכל אחד כותב שם וטלפון ומסמן אם מגיע.</p><p class="genok">✓ מי שכבר ברשימה מזוהה לבד לפי הטלפון (או השם), ולא נוצר מוזמן כפול. מה שהוא מסמן נכנס אצלו אוטומטית.</p><div class="row"><button type="button" class="pri" id="genWa">שליחה לקבוצה בוואטסאפ</button><button type="button" id="genCopy">העתקת הקישור</button></div></div>
       <div class="gfbar"><input id="rvQ" type="search" placeholder="חיפוש לפי שם, טלפון או שיוך"><select id="rvSide"></select></div>
       <div class="chips" id="rvSt"></div>
-      <div class="gst betaonly"><div class="chips frow" id="rvF"></div></div>
+      <div class="gst betaonly" id="rvF"></div>
       <div class="kindrow"><span>שליחת:</span><div class="chips" id="rvKind"></div></div>
       <div class="row" style="margin:10px 0"><button class="pri" id="rvAll">שליחה עכשיו לכולם</button><button id="rvNext">הזמנה לבא בתור</button></div>
       <div id="rvList"></div>
@@ -796,7 +837,7 @@ pre.json{margin:0;max-height:360px;overflow:auto;background:var(--paper);border:
         <b>משולב</b><input id="prC0" type="number" min="0" step="1" inputmode="decimal" aria-label="משולב, מחיר קבוע"><input id="prC" type="number" min="0" step="0.5" inputmode="decimal" aria-label="משולב, לכל טלפון">
         <b>פרימיום</b><input id="prP0" type="number" min="0" step="1" inputmode="decimal" aria-label="פרימיום, מחיר קבוע"><input id="prP" type="number" min="0" step="0.5" inputmode="decimal" aria-label="פרימיום, לכל טלפון">
       </div><button type="button" id="prSave">שמירת המחירים</button><p class="devnote">המחירים לא מוצגים ללקוחות בשום מקום.</p></details>
-      <details class="clset simonly" id="waCard"><summary>וואטסאפ אוטומטי (API של מטא)</summary>
+      <details class="clset" id="waCard"><summary>וואטסאפ אוטומטי (API של מטא)</summary>
         <p class="devnote">את הפרטים מעתיקים מ־developers.facebook.com ← האפליקציה שלך ← WhatsApp ← API Setup. המפתח נשמר רק בשרת ולא מוצג שוב.</p>
         <label>Phone number ID (מזהה המספר)<input id="waPhone" inputmode="numeric" autocomplete="off" dir="ltr"></label>
         <label>WhatsApp Business Account ID<input id="waWaba" inputmode="numeric" autocomplete="off" dir="ltr"></label>
@@ -949,27 +990,29 @@ body.locked{overflow:hidden}
 </form></dialog>
 
 <dialog id="dBulk"><form method="dialog" id="fBulk">
-  <h2>הוספת רשימה</h2>
+  <h2>הוספת מוזמנים</h2>
   <fieldset class="betaonly"><legend>הוספה ידנית</legend><button type="button" class="pri" id="bManual" style="width:100%">מוזמן חדש</button></fieldset>
+  <fieldset class="gencard" id="genCard" hidden><legend>הזמנה כללית לקבוצה</legend><p>זו לא הזמנה אישית: אין בה ”שלום + שם”. שולחים קישור אחד לקבוצת וואטסאפ, וכל אחד כותב שם וטלפון ומסמן אם מגיע.</p><p class="genok">✓ מי שכבר ברשימה מזוהה לבד לפי הטלפון (או השם), ולא נוצר מוזמן כפול. מה שהוא מסמן נכנס אצלו אוטומטית.</p><div class="row"><button type="button" class="pri wbtn" id="genWa">שליחה בוואטסאפ</button><button type="button" id="genCopy">העתקת הקישור</button></div></fieldset>
   <fieldset><legend>ייבוא מקובץ אקסל</legend>
-    <p class="hint">עמודות מזוהות לפי הכותרת: שם, נפשות, צד, שיוך, קירבה, טלפון, הערות, שולחן. גם קובץ שיוצא מכאן נקלט חזרה, וגם קובץ אנשי קשר (‎.vcf‎).</p>
+    <p class="hint">העמודות מזוהות לפי הכותרת: שם, נפשות, צד, שיוך, טלפון ועוד.</p>
     <button type="button" class="lnk" id="bTpl2">אין קובץ מוכן? הורדת סקיצת אקסל שהאפליקציה מזהה</button>
     <label class="filebtn" style="background:var(--wine);color:#fff;border-color:transparent;width:100%">בחירת קובץ אקסל<input type="file" id="bFile" accept=".xlsx,.vcf,text/vcard,text/x-vcard" hidden></label>
     
   </fieldset>
   <fieldset id="ctBox"><legend>מאנשי הקשר ומוואטסאפ</legend>
     <div class="shbox" id="bShared" hidden><b id="bShTxt"></b><button type="button" class="pri" id="bShAdd">הוספה לרשימה</button></div>
-    <p class="hint">בוחרים אנשים, ושם וטלפון נכנסים לבד, עם הצד, הקירבה והשיוך שנבחרו למטה.</p>
+    <p class="hint">בוחרים אנשים, והשם והטלפון נכנסים לבד.</p>
     <div class="ctbtns"><button type="button" class="pri" id="bContacts">בחירה מאנשי הקשר</button><label class="filebtn">העלאת קובץ אנשי קשר (vcf)<input type="file" id="bVcf" accept=".vcf,.vcard,text/vcard,text/x-vcard,text/directory" multiple hidden></label></div>
     <p class="ctmsg" id="bCtHint" hidden></p>
     <details class="howto" id="ctHow"><summary>הדרך שעובדת בכל טלפון: שיתוף מאנשי הקשר</summary><div id="ctHowBody"></div><small class="hint" id="ctDbg" style="display:block;opacity:.6;margin-top:6px"></small></details>
-    <div class="row" style="margin-top:8px"><button type="button" class="wbtn" id="bJoinWa" style="width:100%">שליחת הזמנה לאירוע עם קישור הרשמה, לקבוצה בוואטסאפ</button></div>
-    <small class="hint">מי שלוחץ על הקישור בקבוצה או ברשימת התפוצה ממלא שם וטלפון, ונוסף לבד לרשימה תחת ”נרשמו דרך הקישור”.</small>
+    <div class="row" style="margin-top:8px" hidden><button type="button" class="wbtn" id="bJoinWa" style="width:100%">שליחת הזמנה לאירוע עם קישור הרשמה, לקבוצה בוואטסאפ</button></div>
   </fieldset>
-  <p class="hint">שורה לכל מוזמן: שם, נפשות, שיוך. אפשר להדביק ישר מאקסל או מוואטסאפ. השם כפי שכתוב יופיע בהודעה, ומה שבסוגריים, למשל ”אורי (עבודה)”, נשאר רק לרשימות.</p>
-  <textarea id="bText" rows="7" placeholder="משפחת אברהם, 4, שכנים&#10;דנה ורועי, 2, חברים מהעבודה&#10;סבתא רחל"></textarea>
+  <fieldset><legend>הדבקת רשימה</legend>
+  <p class="hint">שורה לכל מוזמן: שם, נפשות, שיוך. מה שבסוגריים נשאר רק לרשימה.</p>
+  <textarea id="bText" rows="6" placeholder="משפחת אברהם, 4, שכנים&#10;דנה ורועי, 2, חברים מהעבודה&#10;סבתא רחל"></textarea></fieldset>
+  <fieldset><legend>לכל מי שנוסף כאן</legend>
   <div class="row"><label>צד<select id="bSide"></select></label><label>קירבה<select id="bClose"></select></label></div>
-  <label>שיוך ברירת מחדל<input id="bGroup" list="groupsDL" placeholder="אם לא נכתב בשורה"></label>
+  <label>שיוך<input id="bGroup" list="groupsDL" placeholder="אם לא נכתב בשורה"></label></fieldset>
   <div class="btns"><button class="pri" value="ok">הוספה לרשימה</button><button value="cancel" formnovalidate class="ghost">ביטול</button></div>
 </form></dialog>
 
@@ -994,9 +1037,9 @@ body.locked{overflow:hidden}
   <p class="hint">שולחים לחברים קישור לאפליקציה, כדי שיפתחו אירוע משלהם.</p>
   <div class="row" style="gap:8px"><button class="pri" id="shApp">שיתוף האפליקציה</button><button id="shAppWa">בוואטסאפ</button><button id="shAppCopy">העתקת קישור</button></div>
   <h3 style="margin:4px 0 0">עם בעלי השמחה</h3>
-  <p class="hint">מי שמוסיפים כאן מנהל את האירוע איתך: רואה ועורך הכל (מוזמנים, שולחנות, אישורי הגעה ומתנות), וכל שינוי נשמר אצל כולם. הוא נכנס לאותה כתובת של האפליקציה, מתחבר עם המייל שלו, והאירוע מחכה לו.</p>
+  <p class="hint">מי שמוסיפים כאן מנהל את האירוע איתך ורואה ועורך הכל. הוא נכנס לאפליקציה עם מספר הטלפון שלו, והאירוע כבר מחכה לו.</p>
   <div id="shMembers"><div id="shList"></div>
-  <form id="fShare" class="row" style="padding:0;gap:8px"><input id="shEmail" type="email" inputmode="email" placeholder="המייל של השותף" autocomplete="off" required><button class="pri" style="flex:0 0 auto">הוספה</button></form></div>
+  <form id="fShare" class="row" style="padding:0;gap:8px"><input id="shName" placeholder="שם השותף (למשל: יוסי, אבא של הכלה)" autocomplete="off" maxlength="60"><input id="shEmail" type="email" inputmode="email" placeholder="המייל של השותף" autocomplete="off" required><button class="pri" style="flex:0 0 auto">הוספה</button></form></div>
   <div id="mgrSec"><h3 style="margin:14px 0 4px">מנהל אירוע (ביום האירוע)</h3>
   <p class="hint">מנהל האירוע מקבל אפליקציה נפרדת: רשימת המוזמנים לסימון מי הגיע וכמה, וסקיצת האולם. הוא לא רואה הודעות, מתנות או הגדרות. הכניסה רק בקישור אישי שנשלח לטלפון או למייל שאישרתם, ואפשר לבטל אותה בכל רגע.</p>
   <div id="mgrList"></div>
@@ -1239,7 +1282,7 @@ body.locked{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEY='seating.v1',APP_VERSION='9.21';
+const KEY='seating.v1',APP_VERSION='9.22';
 const SIDES=['bride','groom','both'],SO={bride:0,groom:1,both:2};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1539,13 +1582,7 @@ function betaApply(){const on=B2();document.body.classList.toggle('beta',true);d
   document.title=on?'מסודרים בקליק':'מסודרים בקליק';twMark()}
 function setBeta(on){ls('seating.beta',on?'1':'');betaApply();render();if(document.body.dataset.view==='rsvp')renderRsvp();toast(on?'הסימולציה פעילה. רק אתה רואה את השינויים.':'הסימולציה כבויה');if(on)showBetaList()}
 function showBetaList(){const L=[
-  ['שיתוף עם בעלי השמחה לפי מספר טלפון','',''],
-  ['סבבי טלפונים: התראות למפתח 3 ימים לפני, יום לפני, בבוקר ושעה לפני, ויומן בטלפון שמתעדכן לבד (אזור המפתח ← הגדרות)','',''],
-  ['לקוחות: הפרדה ברורה, ”בחבילה” מסומן, ודיילת עם קישור ושליחה','',''],
-  ['”סבב שליחה נוסף” בכפתורים ירוקים, עם בדיקה שהלקוח באמת קיבל','',''],
-  ['תאריך עברי בתאריך הגדול ובלוח השנה','',''],
-  ['אזור המפתח במסך אחד עם 4 לשוניות','',''],
-  ['לוח מערכת: ”וואטסאפ אוטומטי (API של מטא)”','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
+  ['אין כרגע שינויים שמחכים בסימולציה. כל העדכונים פעילים לכולם.','','']];$('#betaList').innerHTML=L.map(([t,k,b])=>`<li>${esc(t)}${k?` <button type="button" data-bgo="${k}">${esc(b)}</button>`:''}</li>`).join('');$('#dBeta').showModal()}
 $('#betaList').addEventListener('click',e=>{const k=e.target.dataset.bgo;if(!k)return;$('#dBeta').close();
   if(k==='login'){const lg=$('#login');lg.querySelector('h1').textContent='מסודרים בקליק';lg.hidden=false;lShow(1);toast('תצוגה בלבד. לחיצה על המסך הכהה תסגור',3500);const cl=()=>{lg.hidden=true;lg.querySelector('h1').textContent='מסודרים בקליק';lg.removeEventListener('click',h)},h=ev=>{if(ev.target===lg)cl()};lg.addEventListener('click',h);return}
   if(k==='time')return twOpen(null,'שעת החופה');if(k==='det')return openDetails();if(k==='rsvp')return setTab('rsvp');if(k==='dev'){setView('dev');return}if(k==='hall')return setTab('hall')});
@@ -2251,13 +2288,14 @@ async function initCloud(){
 /* ---------- דיאלוג שיתוף ---------- */
 function renderShare(){
   shMode();const m=C.meta;if(!m)return;const me=C.email,owner=m.owner;
-  const row=(e,role)=>`<div class="mem"><span class="av" style="--h:${hue(e)}">${esc(short(e)[0]||'?').toUpperCase()}</span><span>${esc(/^(dev:|ph:|device:)/.test(e)?short(e):e)}${e===me&&e!=='dev:owner'?' (את/ה)':''}<br><small>${role}</small></span>${(e!==owner&&(m.role==='owner'||m.role==='dev'||e===me))?`<button data-rm="${esc(e)}">${e===me?'יציאה':'הסרה'}</button>`:''}</div>`;
+  const nm=e=>(m.names||{})[e]||(e===owner&&m.ownerName)||'',ph=e=>e.startsWith('ph:')?telFmt(e.slice(3)):/^(dev:|device:)/.test(e)?'':e;
+  const row=(e,role)=>{const n=nm(e),p=ph(e);return `<div class="mem"><span class="av" style="--h:${hue(e)}">${esc((n||short(e))[0]||'?').toUpperCase()}</span><span class="memt"><b>${esc(n||p||short(e))}${e===me&&e!=='dev:owner'?' (את/ה)':''}</b>${n&&p?`<small class="memp" dir="ltr">${esc(p)}</small>`:''}<small>${role}</small></span>${(e!==owner&&(m.role==='owner'||m.role==='dev'||e===me))?`<button data-rm="${esc(e)}">${e===me?'יציאה':'הסרה'}</button>`:''}</div>`};
   $('#shList').innerHTML=row(owner,'בעלים')+m.members.map(e=>row(e,'מנהל/ת שותף/ה')).join('');
 }
 $('#bShare').addEventListener('click',async()=>{if(!cloudOn())return toast('שיתוף ומנהל אירוע עובדים בכתובת של האפליקציה ב-Cloudflare');
   $('#shMembers').hidden=!!C.device;if(!C.device){try{const j=await api('/events/'+C.id);C.meta=j.meta}catch(e){}renderShare()}
-  $('#shEmail').value='';mgrs=[];renderMgrs();loadMgrs();$('#dShare').showModal()});
-$('#fShare').addEventListener('submit',async e=>{e.preventDefault();if(B2())return shareByPhone();const em=$('#shEmail').value.trim().toLowerCase();if(!em)return;
+  $('#shEmail').value='';$('#shName').value='';mgrs=[];renderMgrs();loadMgrs();$('#dShare').showModal()});
+$('#fShare').addEventListener('submit',async e=>{e.preventDefault();if(B())return shareByPhone();const em=$('#shEmail').value.trim().toLowerCase();if(!em)return;
   try{await api(`/events/${C.id}/members`,{method:'POST',body:{email:em}});const j=await api('/events/'+C.id);C.meta=j.meta;renderShare();$('#shEmail').value='';toast(`האירוע שותף עם ${em}`);pullLog()}catch(err){toast(err.status===400?'כתובת המייל לא תקינה':'השיתוף לא הצליח, נסו שוב')}});
 $('#shList').addEventListener('click',async e=>{const em=e.target.dataset.rm;if(!em)return;
   try{await api(`/events/${C.id}/members?email=${encodeURIComponent(em)}`,{method:'DELETE'});
@@ -2339,7 +2377,7 @@ async function renderClients(force){
       <div class="clm">${st}${c.allowNew?'<span class="clc">כמה אירועים</span>':''}${c.otpVia==='sms'?'<span class="clc ok">קוד נשלח ב-SMS</span>':''}${c.otpErr?`<span class="clc no" title="${esc(c.otpErr)}">ה-SMS נכשל</span>`:''}</div>
       ${B()?pkgCtl(c):''}${c.note?`<p class="devnote">${esc(c.note)}</p>`:''}${B()?bill(c):''}
       ${o?`<div class="otpbox"><small>${o.kind==='req'?`ביקש/ה קוד ${esc(ago(o.req))}`:'סיסמה חד-פעמית'} · ${minsLeft(o.exp)}</small><div class="clcode">${o.code}</div><div class="clr"><a class="wbtn" target="_blank" rel="noopener" href="${waPh(c.phone,msg)}">וואטסאפ</a><a class="filebtn" href="sms:${c.phone}?body=${encodeURIComponent(msg)}">SMS</a><button type="button" data-clcopy="${o.code}">העתקה</button></div></div>`:''}
-      <div class="clev">${c.events.length?c.events.map(e=>`<div class="cle"><b>${esc(e.name||'ללא שם')}</b><small>${e.people} נפשות · ${esc(ago(e.updated))}</small><span class="clea"><button type="button" data-clopen="${e.id}">פתיחה</button><button type="button" data-clinv="${e.id}">עריכת ההזמנה</button><button type="button" class="danger" data-cldelev="${e.id}">מחיקה</button></span>${B2()?rsBlock(e):`<select data-clreset="${e.id}" aria-label="איפוס סימוני שליחה">${KO}</select>`}</div>`).join(''):'<small class="devnote">עוד אין אירוע</small>'}</div>
+      <div class="clev">${c.events.length?c.events.map(e=>`<div class="cle"><b>${esc(e.name||'ללא שם')}</b><small>${e.people} נפשות · ${esc(ago(e.updated))}</small><span class="clea"><button type="button" data-clopen="${e.id}">פתיחה</button><button type="button" data-clinv="${e.id}">עריכת ההזמנה</button><button type="button" class="danger" data-cldelev="${e.id}">מחיקה</button></span>${B()?rsBlock(e):`<select data-clreset="${e.id}" aria-label="איפוס סימוני שליחה">${KO}</select>`}</div>`).join(''):'<small class="devnote">עוד אין אירוע</small>'}</div>
       <div class="cla"><button type="button" data-clotp>סיסמה חד-פעמית</button><button type="button" data-cledit>עריכה</button><button type="button" class="danger" data-cldel>הסרה</button></div>
     </div>`}).join('')||`<p class="devnote">${q?'לא נמצא לקוח כזה.':'עוד אין לקוחות. מוסיפים מספר טלפון למעלה.'}</p>`;
   const opts=CL.clients.map(c=>`<option value="${c.phone}">${esc(c.name||c.phone)} · ${telFmt(c.phone)}</option>`).join('');
@@ -2618,7 +2656,7 @@ function renderGifts(){renderAtt();
   const q=gf.q.trim(),qd=q.replace(/\D/g,'');
   const list=all.filter(r=>(gf.side==='all'||r.side===gf.side)&&(!gf.group||r.group===gf.group)&&(gf.status==='all'||(gf.status==='paid'?r.amount>0:!r.amount))&&(!q||r.name.includes(q)||(r.group||'').includes(q)||(qd.length>=3&&normPhone(r.phone).includes(qd))))
     .sort((a,b)=>SO[a.side]-SO[b.side]||(a.group||'').localeCompare(b.group||'','he')||a.name.localeCompare(b.name,'he'));
-  $('#gfFiltered').textContent=`מוצגים ${list.length}. סה״כ בתצוגה: ${nis(sum(list,r=>r.amount))}`;
+  $('#gfFiltered').innerHTML=`מוצגים <b>${list.length}</b> הזמנות · <b>${sum(list,r=>r.count)}</b> נפשות · סה״כ בתצוגה: <b>${nis(sum(list,r=>r.amount))}</b>`;gfFRender();
   $('#gfList').innerHTML=list.map((r,i)=>`<div class="gfr s-${r.side}${r.amount?' paid':''}"><div class="gfn"><b>${esc(r.name)}${r.count>1?` <small>(${r.count})</small>`:''}</b><small>${esc([r.group,r.phone].filter(Boolean).join(' | '))}</small></div><input class="amt" inputmode="numeric" enterkeyhint="next" data-k="${r.k}" data-id="${r.id}" data-i="${i}" value="${r.amount||''}" placeholder="ש״ח" aria-label="סכום מ${esc(r.name)}"><select class="mth" data-k="${r.k}" data-id="${r.id}" aria-label="אמצעי תשלום">${opt('','אמצעי')}${METHODS.map(m=>opt(m,m,m===r.method)).join('')}</select>${r.k==='x'?`<button class="ed" data-delx="${r.id}" aria-label="מחיקה">${XSVG}</button>`:'<span></span>'}</div>`).join('')||'<div class="empty">אין תוצאות לסינון הזה.</div>';
 }
 function setGift(k,id,o){
@@ -3266,13 +3304,23 @@ requestAnimationFrame(settle);
 
 
 
+
+/* ---------- 9.22: סינון המתנות באותו עיצוב כמו בשאר הלשוניות ---------- */
+function gfFRender(){const box=$('#gfF');if(!box)return;const act=(gf.side!=='all')+(gf.status!=='all');
+  const row=(l,h)=>`<div class="fr"><span class="fl">${l}</span><div class="fwrap"><div class="fsc">${h}</div><button type="button" class="fmore" tabindex="-1" aria-label="עוד אפשרויות"><i><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button></div></div>`;
+  fKeep(box,()=>box.innerHTML=`<div class="fhead"><span class="ft">סינון${act?` <b>${act} פעיל</b>`:''}</span><button type="button" class="fclr" data-fclr${act?'':' disabled'}>ניקוי הסינון</button></div><div class="frows">
+   ${row('צד',[['all','כולם'],...SIDES.map(x=>[x,sideName(x)])].map(([k,l])=>`<button type="button" data-gfs="${k}" aria-pressed="${gf.side===k}">${esc(l)}</button>`).join(''))}
+   ${row('מתנה',[['all','הכל'],['paid','נתנו'],['none','עוד לא נרשם']].map(([k,l])=>`<button type="button" data-gft="${k}" aria-pressed="${gf.status===k}">${l}</button>`).join(''))}</div><div class="facts"><span class="fsum">${$('#gfFiltered').innerHTML}</span></div>`)}
+$('#gfF').addEventListener('click',e=>{const a=e.target.closest('[data-gfs]'),b=e.target.closest('[data-gft]');
+  if(a)gf.side=a.dataset.gfs;else if(b)gf.status=b.dataset.gft;else if(e.target.closest('[data-fclr]')){gf.side='all';gf.status='all'}else return;$('#gfStatus').value=gf.status;renderGifts()});
+
 /* ---------- 9.21: הזמנה כללית לקבוצה, וזיהוי אוטומטי של מי שכבר ברשימה ---------- */
 const genUrl=()=>`${location.origin}/r/${S.event.pub}`;
 function genText(){const e=S.event,d=e.date?new Date(e.date+'T12:00'):null;return `שלום לכולם 🎉\nאתם מוזמנים ל${e.name||'אירוע שלנו'}${d?` ב${d.toLocaleDateString('he-IL',{weekday:'long'})} ${d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'numeric'})} (${hebDate(d)})`:''}.\nלאישור הגעה כותבים שם וטלפון ומסמנים כמה מגיעים:\n${genUrl()}`}
 function genCard(){const c=$('#genCard');if(c)c.hidden=!(cloudOn()&&S.event.pub)}
 $('#genWa').addEventListener('click',async()=>{if(!S.event.pub)return;const t=genText();if(navigator.share){try{await navigator.share({text:t});return}catch(x){if(x&&x.name==='AbortError')return}}location.href='https://wa.me/?text='+encodeURIComponent(t)});
 $('#genCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(genText());toast('ההודעה עם הקישור הכללי הועתקה')}catch(x){toast(genUrl(),6000)}});
-const _renderRsvp921=renderRsvp;renderRsvp=function(){_renderRsvp921();genCard()};
+{const d=$('#dBulk'),sm=d.showModal.bind(d);d.showModal=()=>{genCard();sm()}}
 // אם המוזמן אישר בעצמו, שינוי ידני מבקש אישור
 const _setRsvp=setRsvp;setRsvp=async function(id,o){const g=gById(id),r=g&&g.rsvp;
   if(r&&r.via==='link'){const L={yes:'מגיע/ה',no:'לא מגיע/ה',maybe:'אולי'},was=r.s==='yes'?`מגיעים ${r.n||1}`:L[r.s]||'',to=o.s===''?'לא ענה':o.s?(o.s==='yes'?`מגיעים ${o.n||r.n||+g.count||1}`:L[o.s]):`מגיעים ${o.n}`;
@@ -3302,31 +3350,45 @@ $('#soB').addEventListener('click',e=>{const a=e.target.closest('[data-ns]'),d=e
   if(a){$('#nsIn').value=a.dataset.ns;$('#nsIn').focus()}
   if(d){const k=d.dataset.delside;if(S.guests.some(g=>g.side===k))return;commit(()=>{S.settings.xSides=(S.settings.xSides||[]).filter(x=>x!==k);delete S.settings.sideNames[k]},'הסיר/ה צד',{layout:false});d.closest('.nsi').remove()}});
 // מסננים מסודרים בשורות (גוללים ימינה ושמאלה)
+// סינון אחיד בכל הלשוניות: כותרת + ניקוי באותו מקום, שורות נגללות עם סימן גלילה, ושורת ספירה
 function fRows(o,kSide,kSt,kNt,kPh,kFl,n,extra){const F=[['all','הכל'],['none','לא נשלח'],['wait','טרם ענו'],['yes','מגיעים'],['maybe','אולי'],['no','לא מגיעים']],st=o.gst??o.st;
-  const nph=S.guests.filter(g=>!hasPhone(g)).length,nfl=S.guests.filter(g=>g.flag).length,on=o.side!=='all'||(st&&st!=='all')||o.noTable||o.noPh||o.flagF;
-  return `<div class="frows">
-  <div class="fr"><span class="fl">צד</span><div class="fsc">${[['all','כולם'],...SIDES.map(x=>[x,sideName(x)])].map(([k,l])=>`<button type="button" ${kSide}="${k}" aria-pressed="${o.side===k}">${esc(l)}</button>`).join('')}<button type="button" class="fadd" data-addside>+ צד</button></div></div>
-  <div class="fr"><span class="fl">הגעה</span><div class="fsc">${F.map(([k,l])=>`<button type="button" ${kSt}="${k}" aria-pressed="${(st||'all')===k}">${l}</button>`).join('')}</div></div>
-  <div class="fr"><span class="fl">הצגה</span><div class="fsc"><button type="button" class="nofree" ${kNt} aria-pressed="${!!o.noTable}">ללא שולחן <b>${n}</b></button><button type="button" class="fnoph" ${kPh} aria-pressed="${!!o.noPh}">ללא טלפון <b>${nph}</b></button><button type="button" class="fflag" ${kFl} aria-pressed="${!!o.flagF}">הערה מיוחדת <b>${nfl}</b></button></div></div>
-  </div><div class="facts">${extra||''}${on?`<button type="button" class="fclr" data-fclr>ניקוי הסינון</button>`:''}</div>`}
+  const nph=S.guests.filter(g=>!hasPhone(g)).length,nfl=S.guests.filter(g=>g.flag).length,act=(o.side!=='all')+(!!st&&st!=='all')+!!o.noTable+!!o.noPh+!!o.flagF;
+  const row=(l,h)=>`<div class="fr"><span class="fl">${l}</span><div class="fwrap"><div class="fsc">${h}</div><button type="button" class="fmore" tabindex="-1" aria-label="עוד אפשרויות"><i><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button></div></div>`;
+  return `<div class="fhead"><span class="ft">סינון${act?` <b>${act} פעיל</b>`:''}</span><button type="button" class="fclr" data-fclr${act?'':' disabled'}>ניקוי הסינון</button></div>
+  <div class="frows">${row('צד',[['all','כולם'],...SIDES.map(x=>[x,sideName(x)])].map(([k,l])=>`<button type="button" ${kSide}="${k}" aria-pressed="${o.side===k}">${esc(l)}</button>`).join('')+'<button type="button" class="fadd" data-addside>+ צד</button>')}
+  ${row('הגעה',F.map(([k,l])=>`<button type="button" ${kSt}="${k}" aria-pressed="${(st||'all')===k}">${l}</button>`).join(''))}
+  ${row('הצגה',`<button type="button" class="nofree" ${kNt} aria-pressed="${!!o.noTable}">ללא שולחן <b>${n}</b></button><button type="button" class="fnoph" ${kPh} aria-pressed="${!!o.noPh}">ללא טלפון <b>${nph}</b></button><button type="button" class="fflag" ${kFl} aria-pressed="${!!o.flagF}">הערה מיוחדת <b>${nfl}</b></button>`)}</div>
+  <div class="facts"><span class="fsum"></span>${extra||''}</div>`}
+// כמה מוצגים: הזמנות (שורות) ונפשות, כדי שהמספרים יהיו ברורים
+function fSum(box,ids){const el=box&&box.querySelector('.fsum');if(!el)return;const G=ids.map(gById).filter(Boolean),p=sum(G,g=>+g.count||1);
+  el.innerHTML=`מוצגים <b>${G.length}</b> הזמנות · <b>${p}</b> נפשות${G.length<S.guests.length?` <small>(מתוך ${S.guests.length})</small>`:''}`}
+// סימן גלילה: חץ קטן כשיש עוד אפשרויות משמאל, ותזוזה קטנה בפעם הראשונה
+function fHints(box){if(!box)return;box.querySelectorAll('.fwrap').forEach(w=>{const sc=w.querySelector('.fsc'),up=()=>{const ov=sc.scrollWidth>sc.clientWidth+2,end=Math.abs(sc.scrollLeft)+sc.clientWidth>=sc.scrollWidth-2;w.classList.toggle('more',ov&&!end)};
+  sc.addEventListener('scroll',up,{passive:true});w.querySelector('.fmore').onclick=()=>sc.scrollBy({left:-170,behavior:'smooth'});up()});
+  try{if(!sessionStorage.getItem('fnudge')){const w=box.querySelector('.fwrap.more .fsc');if(w){sessionStorage.setItem('fnudge','1');setTimeout(()=>{w.scrollBy({left:-56,behavior:'smooth'});setTimeout(()=>w.scrollBy({left:56,behavior:'smooth'}),650)},500)}}}catch(e){}}
+// שומרים את מקום הגלילה של כל שורה כשהסינון מתעדכן
+function fKeep(box,fn){const k=box?[...box.querySelectorAll('.fsc')].map(x=>x.scrollLeft):[];fn();box&&box.querySelectorAll('.fsc').forEach((x,i)=>{if(k[i])x.scrollLeft=k[i]});fHints(box)}
 const _renderGst2=renderGst;renderGst=function(){if(!B())return _renderGst2();ui.gst||='all';const n=S.guests.filter(g=>(!g.table||!tById(g.table))&&g.rsvp?.s!=='no').length;
-  $('#gSt').innerHTML=fRows(ui,'data-side','data-gst','data-notable','data-noph','data-flagf',n,`<button type="button" class="multib" data-multi aria-pressed="${!!ui.multi}">☑ בחירה מרובה</button>`)};
+  fKeep($('#gSt'),()=>$('#gSt').innerHTML=fRows(ui,'data-side','data-gst','data-notable','data-noph','data-flagf',n,`<button type="button" class="multib" data-multi aria-pressed="${!!ui.multi}">☑ בחירה מרובה</button>`))};
 $('#gSt').addEventListener('click',e=>{if(!B())return;const t=e.target;
   if(t.closest('[data-addside]')){e.stopImmediatePropagation();return addSide()}
   if(t.closest('[data-noph]'))ui.noPh=!ui.noPh;else if(t.closest('[data-flagf]'))ui.flagF=!ui.flagF;else if(t.closest('[data-fclr]')){ui.side='all';ui.gst='all';ui.noTable=ui.noPh=ui.flagF=false}else return;e.stopImmediatePropagation();renderGuests()},true);
-const _renderRvF=renderRvF;renderRvF=function(){if(!B())return _renderRvF();const n=S.guests.filter(g=>(!g.table||!tById(g.table))&&g.rsvp?.s!=='no').length;$('#rvF').innerHTML=fRows(rv,'data-rvs','data-rvt','data-rvn','data-rvph','data-rvfl',n)};
+const _renderRvF=renderRvF;renderRvF=function(){if(!B())return _renderRvF();const n=S.guests.filter(g=>(!g.table||!tById(g.table))&&g.rsvp?.s!=='no').length;fKeep($('#rvF'),()=>$('#rvF').innerHTML=fRows(rv,'data-rvs','data-rvt','data-rvn','data-rvph','data-rvfl',n))};
 $('#rvF').addEventListener('click',e=>{if(!B())return;const t=e.target;
   if(t.closest('[data-addside]')){e.stopImmediatePropagation();return addSide()}
   if(t.closest('[data-rvph]'))rv.noPh=!rv.noPh;else if(t.closest('[data-rvfl]'))rv.flagF=!rv.flagF;else if(t.closest('[data-fclr]')){rv.side='all';rv.st='all';rv.noTable=rv.noPh=rv.flagF=false}else return;e.stopImmediatePropagation();renderRsvp()},true);
 // שורה במוזמנים: תגית של הערה מיוחדת
-const _renderGuests=renderGuests;renderGuests=function(){_renderGuests();if(!B())return;$$('#glist .gr[data-guest]').forEach(r=>{const g=gById(r.dataset.guest);if(g&&g.flag){r.classList.add('flg');r.querySelector('.gn')?.insertAdjacentHTML('beforeend',flagPill(g))}})};
+const _renderGuests=renderGuests;renderGuests=function(){_renderGuests();if(!B())return;fSum($('#gSt'),$$('#glist .gr[data-guest]').map(r=>r.dataset.guest));$$('#glist .gr[data-guest]').forEach(r=>{const g=gById(r.dataset.guest);if(g&&g.flag){r.classList.add('flg');r.querySelector('.gn')?.insertAdjacentHTML('beforeend',flagPill(g))}})};
 // אישורי הגעה: שמות ברורים, בחירה למי לשלוח, ”להתקשר” למי שאי אפשר לשלוח לו
 rv.pick=new Set();rv.picking=false;
-const _renderRsvp=renderRsvp;renderRsvp=function(){_renderRsvp();rvPost()};
+const _renderRsvp=renderRsvp;renderRsvp=function(){_renderRsvp();rvPost();fSum($('#rvF'),$$('#rvList .rvn[data-gid]').map(r=>r.dataset.gid))};
 function rvPost(){const row=$('#rvNext').parentElement;row.classList.toggle('sendrow',B());let pb=$('#rvPick');
   if(!B()){if(pb)pb.hidden=true;$('#rvPickBar')&&($('#rvPickBar').hidden=true);return}
   const kl=KINDS.find(x=>x[0]===rv.kind)[1],nx=S.guests.filter(g=>eligible(rv.kind,g)).length;
-  $('#rvNext').textContent=`למוזמן הבא ברשימה (${nx})`;
+  $('#rvNext').textContent=`למוזמן הבא ברשימה (${nx})`;$('#rvAll').textContent=`שליחת ${kl} לכל מי שעוד לא קיבל (${nx})`;
+  {const G=S.guests,np=G.filter(g=>!hasPhone(g)).length,fl=G.filter(g=>hasPhone(g)&&NOMSG.has(g.flag)).length,got=G.filter(g=>hasPhone(g)&&!NOMSG.has(g.flag)&&g[KF[rv.kind]]).length,oth=G.length-nx-np-fl-got;
+   const why=[got&&`${got} כבר קיבלו`,np&&`${np} בלי טלפון`,fl&&`${fl} עם הערה מיוחדת (להתקשר)`,oth>0&&`${oth} ${rv.kind==='rem'?'כבר ענו או עוד לא קיבלו הזמנה':rv.kind==='day'?'לא אישרו הגעה':rv.kind==='thx'?'לא הגיעו':'לא רלוונטיים'}`].filter(Boolean);
+   if(!$('#rvWhy'))row.insertAdjacentHTML('afterend','<p class="rvwhy" id="rvWhy"></p>');$('#rvWhy').innerHTML=`<b>${nx}</b> מתוך ${G.length} הזמנות${why.length?`. לא נכללים: ${why.join(' · ')}`:''}.`}
   if(!pb){row.insertAdjacentHTML('beforeend','<button type="button" id="rvPick">בחירה למי לשלוח</button>');pb=$('#rvPick')}pb.hidden=false;pb.setAttribute('aria-pressed',rv.picking);
   if(!$('#rvPickBar'))row.insertAdjacentHTML('afterend','<div class="mbar" id="rvPickBar" hidden><span id="rvPkN"></span><button type="button" id="rvPkAll">בחירת כל הרשימה</button><button type="button" class="pri" id="rvPkGo"></button><button type="button" id="rvPkX">סיום</button></div>');
   const ok=[...rv.pick].filter(id=>{const g=gById(id);return g&&eligible(rv.kind,g)});$('#rvPickBar').hidden=!rv.picking;
@@ -3378,9 +3440,9 @@ const _betaApply920=betaApply;betaApply=function(){_betaApply920();gfootLabels()
 
 /* ---------- סימולציה 9.19 ---------- */
 // שיתוף עם בעלי השמחה לפי מספר טלפון
-function shMode(){const i=$('#shEmail');if(!i)return;if(B2()){i.type='tel';i.inputMode='tel';i.placeholder='מספר הטלפון של השותף';i.dir='ltr'}else{i.type='email';i.inputMode='email';i.placeholder='המייל של השותף';i.dir=''}}
+function shMode(){const i=$('#shEmail');if(!i)return;$('#shName').hidden=!B();if(B()){i.type='tel';i.inputMode='tel';i.placeholder='מספר הטלפון של השותף';i.dir='ltr'}else{i.type='email';i.inputMode='email';i.placeholder='המייל של השותף';i.dir=''}}
 async function shareByPhone(){const ph=$('#shEmail').value.replace(/\D/g,'');if(ph.length<9)return toast('צריך מספר טלפון תקין');
-  try{await api(`/events/${C.id}/members`,{method:'POST',body:{phone:ph}});const j=await api('/events/'+C.id);C.meta=j.meta;renderShare();$('#shEmail').value='';toast(`האירוע שותף עם ${telFmt(ph)}. הוא נכנס לאפליקציה עם המספר הזה וקוד.`,5000);pullLog()}catch(err){toast(err.status===400?'מספר הטלפון לא תקין':'השיתוף לא הצליח, נסו שוב')}}
+  const nm=$('#shName').value.trim();if(!nm){$('#shName').focus();return toast('כתבו את שם השותף')}try{await api(`/events/${C.id}/members`,{method:'POST',body:{phone:ph,name:nm}});const j=await api('/events/'+C.id);C.meta=j.meta;renderShare();$('#shEmail').value='';$('#shName').value='';toast(`האירוע שותף עם ${nm} (${telFmt(ph)}). הוא נכנס לאפליקציה עם המספר הזה וקוד.`,5000);pullLog()}catch(err){toast(err.status===400?'מספר הטלפון לא תקין':'השיתוף לא הצליח, נסו שוב')}}
 // דיילת: קישור לדף של אירוע אחד, וכניסה ישירה מהמפתח
 function hostBlock(c){if(!c.events.length)return '';return `<div class="hostb"><b>דיילת</b>${c.events.map(e=>`<div class="hostr"><span>${esc(e.name||'ללא שם')}</span><button type="button" data-hsend="${e.id}">שליחת קישור לדיילת</button><button type="button" class="pri" data-hopen="${e.id}">כניסה לדף הדיילת</button></div>`).join('')}</div>`}
 async function hostUrl(id){const j=await api('/admin/host',{method:'POST',body:{event:id}});return location.origin+j.path}
@@ -3436,7 +3498,7 @@ $('#devHub').addEventListener('click',e=>{const t=e.target.closest('[data-dh]');
 $('#calCard').addEventListener('toggle',()=>{if($('#calCard').open)calCard()});
 $('#dhBack').addEventListener('click',()=>{closeHub();try{if(history.state&&history.state.dh)history.back()}catch(e){}});
 addEventListener('popstate',()=>closeHub());
-$('#devPill').addEventListener('click',e=>{if(!C.dev||!B2())return;e.stopImmediatePropagation();renderTop();openHub()},true);
+$('#devPill').addEventListener('click',e=>{if(!C.dev||!B())return;e.stopImmediatePropagation();renderTop();openHub()},true);
 
 /* ---------- סימולציה 9.17: וואטסאפ אוטומטי (API) ---------- */
 async function waLoad(){try{const w=await api('/admin/wa');$('#waPhone').value=w.phoneId;$('#waWaba').value=w.wabaId;$('#waToken').value='';$('#waSecret').value='';
@@ -3613,7 +3675,7 @@ async function schNow(k){const row=SCH.find(x=>x[0]===k);if(!row)return;const [,
 function renderEvBig(){const b=$('#evBig'),on=B();b.hidden=!on;b.className='evbig dp-'+myPkg();$('#evDate').classList.toggle('evhide',on);if(!on)return;const d=S.event.date;
   if(!d){b.innerHTML='<span class="ebn">בחירת תאריך</span><span class="ebs">מתי האירוע?</span>';return}
   const [y,m,dd]=d.split('-').map(Number),dt=new Date(y,m-1,dd);
-  b.innerHTML=`<span class="ebn"><b>${dd}</b><i>.</i><b>${m}</b><i>.</i><b>${y}</b></span><span class="ebs">${dt.toLocaleDateString('he-IL',{weekday:'long'})} · ${B2()?hebDate(dt):dt.toLocaleDateString('he-IL',{day:'numeric',month:'long'})}</span>`}
+  b.innerHTML=`<span class="ebn"><b>${dd}</b><i>.</i><b>${m}</b><i>.</i><b>${y}</b></span><span class="ebs">${dt.toLocaleDateString('he-IL',{weekday:'long'})} · ${B()?hebDate(dt):dt.toLocaleDateString('he-IL',{day:'numeric',month:'long'})}</span>`}
 $('#evBig').addEventListener('click',()=>calOpen($('#evDate'),'תאריך האירוע'));
 
 /* ---------- סימולציה 8.1: חבילות, לוח זמנים כדף, תאריכים, התראות ועוד (רק אצל המפתח עד אישור) ---------- */
@@ -3640,7 +3702,7 @@ $('#upList').addEventListener('click',async e=>{const b=e.target.closest('[data-
 // לוח המפתח: חבילה ותוספות לכל לקוח, ואישור בקשות שדרוג
 function pkgCtl(c){const ex=c.extras||{},rq=c.upreq,pk=c.pkg||'basic';
   return `<div class="pkctl" data-ph="${c.phone}"><div class="seg sm" role="group" aria-label="חבילה">${PKO.map(k=>`<button type="button" class="pk-${k}" data-cpk="${k}" aria-pressed="${pk===k}">${PKD[k][0]}</button>`).join('')}</div>
-  <div class="pkex"><span>תוספות:</span><label class="chk"><input type="checkbox" data-cex="calls"${ex.calls||(B2()&&pk!=='basic')?' checked':''}${pk!=='basic'?' disabled':''}> סבבי טלפונים${B2()&&pk!=='basic'?' (בחבילה)':''}</label><label class="chk"><input type="checkbox" data-cex="manager"${ex.manager||(B2()&&pk==='premium')?' checked':''}${pk==='premium'?' disabled':''}> דיילת${B2()&&pk==='premium'?' (בחבילה)':''}</label></div>${B2()&&(pk==='premium'||ex.manager)?hostBlock(c):''}
+  <div class="pkex"><span>תוספות:</span><label class="chk"><input type="checkbox" data-cex="calls"${ex.calls||(B()&&pk!=='basic')?' checked':''}${pk!=='basic'?' disabled':''}> סבבי טלפונים${B()&&pk!=='basic'?' (בחבילה)':''}</label><label class="chk"><input type="checkbox" data-cex="manager"${ex.manager||(B()&&pk==='premium')?' checked':''}${pk==='premium'?' disabled':''}> דיילת${B()&&pk==='premium'?' (בחבילה)':''}</label></div>${B()&&(pk==='premium'||ex.manager)?hostBlock(c):''}
   ${rq?`<div class="upreq"><span><b>ביקש/ה לשדרג לחבילת ${esc(PKD[rq.pkg]?.[0]||rq.pkg)}</b><small>${esc(ago(rq.t))}</small></span><button type="button" class="pri" data-cupok="${rq.pkg}">אישור השדרוג</button><button type="button" data-cupno>דחייה</button></div>`:''}</div>`}
 $('#clList').addEventListener('click',async e=>{const b=e.target.closest('[data-cpk],[data-cupok],[data-cupno]');if(!b)return;const ph=b.closest('[data-ph]').dataset.ph,body={phone:ph};
   if(b.dataset.cpk)body.pkg=b.dataset.cpk;else if(b.dataset.cupok)body.pkg=b.dataset.cupok;else body.dismiss=1;
@@ -3692,8 +3754,8 @@ let calIn=null,calY=0,calM=0;
 function calOpen(input,title){calIn=input;const v=/^\d{4}-\d{2}-\d{2}$/.test(input?.value||'')?input.value:'',d=v?new Date(v+'T12:00'):new Date();calY=d.getFullYear();calM=d.getMonth();
   $('#calT').textContent=title||(input&&input.id==='evDate'?'תאריך האירוע':input?.closest('label')?.childNodes[0]?.textContent?.trim()||input?.getAttribute('aria-label')||'בחירת תאריך');calDraw();$('#dCal').showModal()}
 function calDraw(){const sel=calIn?.value||'',start=new Date(calY,calM,1).getDay(),days=new Date(calY,calM+1,0).getDate(),tk=isoD(new Date());
-  $('#calM').textContent=`${HM[calM]} ${calY}`;if(B2()){const a=new Date(calY,calM,1,12),z=new Date(calY,calM+1,0,12),mf=new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{month:'long'}),yf={format:x=>gem(+new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{year:'numeric'}).format(x).replace(/\D/g,''))};$('#calM').innerHTML=`${HM[calM]} ${calY}<small class="hm">${mf.format(a)}${mf.format(a)!==mf.format(z)?'–'+mf.format(z):''} ${yf.format(z)}</small>`}let h=['א','ב','ג','ד','ה','ו','ש'].map(x=>`<span class="cw">${x}׳</span>`).join('')+'<span></span>'.repeat(start);
-  for(let d=1;d<=days;d++){const k=`${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;h+=`<button type="button" data-cd="${k}" class="${k===sel?'on':''}${k===tk?' td':''}${k<tk?' pa':''}" aria-label="${d} ב${HM[calM]}">${d}${B2()?`<small class="hd">${gem(+hebDay.format(new Date(calY,calM,d,12)).replace(/\D/g,'')).replace(/[״׳]/g,'')}</small>`:''}</button>`}
+  $('#calM').textContent=`${HM[calM]} ${calY}`;if(B()){const a=new Date(calY,calM,1,12),z=new Date(calY,calM+1,0,12),mf=new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{month:'long'}),yf={format:x=>gem(+new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{year:'numeric'}).format(x).replace(/\D/g,''))};$('#calM').innerHTML=`${HM[calM]} ${calY}<small class="hm">${mf.format(a)}${mf.format(a)!==mf.format(z)?'–'+mf.format(z):''} ${yf.format(z)}</small>`}let h=['א','ב','ג','ד','ה','ו','ש'].map(x=>`<span class="cw">${x}׳</span>`).join('')+'<span></span>'.repeat(start);
+  for(let d=1;d<=days;d++){const k=`${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;h+=`<button type="button" data-cd="${k}" class="${k===sel?'on':''}${k===tk?' td':''}${k<tk?' pa':''}" aria-label="${d} ב${HM[calM]}">${d}${B()?`<small class="hd">${gem(+hebDay.format(new Date(calY,calM,d,12)).replace(/\D/g,'')).replace(/[״׳]/g,'')}</small>`:''}</button>`}
   $('#calG').innerHTML=h}
 function calSet(v){if(calIn){calIn.value=v;calIn.dispatchEvent(new Event('input',{bubbles:true}));calIn.dispatchEvent(new Event('change',{bubbles:true}))}$('#dCal').close()}
 $('#calG').addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(b)calSet(b.dataset.cd)});
